@@ -1,0 +1,10 @@
+Componentes de terceiros usados neste app
+
+stretch.js     Signalsmith Stretch 1.3.2, licença MIT
+               https://www.npmjs.com/package/signalsmith-stretch
+lame.js        @breezystack/lamejs 1.2.7, licença LGPL-3.0 (arquivo sem alterações)
+               https://www.npmjs.com/package/@breezystack/lamejs
+archivo.woff2  Archivo, Copyright 2020 The Archivo Project Authors, licença SIL Open Font License 1.1
+               https://github.com/Omnibus-Type/Archivo
+
+Os modelos de IA usados pelo separador.ipynb não estão incluídos aqui: são baixados na hora do uso e têm termos próprios.

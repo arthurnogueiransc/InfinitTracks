@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "InfinitTracks",
+  "short_name": "InfinitTracks",
+  "description": "Toque, mixe e estude com as faixas separadas de uma música.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#211a22",
+  "theme_color": "#211a22",
+  "categories": [
+    "music"
+  ],
+  "icons": [
+    {
+      "src": "icone-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icone-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icone-mascara.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
