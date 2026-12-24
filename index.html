@@ -7,198 +7,204 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icone-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icone-180.png">
-<meta name="theme-color" content="#211a22">
+<meta name="theme-color" content="#19151a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="InfinitTracks">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:dark;--fundo:#211a22;--placa:#30272f;--linha:#4b3e4a;--txt:#f7f1f4;--suave:#c5b7c1;--tinta:#1d141b}
+:root{color-scheme:dark;--fundo:#19151a;--placa:#262027;--linha:#3a323b;--txt:#f3eef2;--suave:#afa5ae;--tinta:#19151a;--ouro:#f6be3b}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--fundo);color:var(--txt);font:16px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;display:flex;flex-direction:column;overflow-x:clip}
 button,select,input{font:inherit;color:inherit}
-button,select,.arq{min-height:44px;border:1px solid var(--linha);background:var(--placa);border-radius:8px;padding:0 14px;cursor:pointer;white-space:nowrap}
-.arq{display:inline-flex;align-items:center}
-button:hover,.arq:hover{border-color:var(--suave)}
-:focus-visible,.arq:focus-within{outline:3px solid #fff;outline-offset:2px}
-button:disabled{opacity:.45;cursor:default}
+button,select,.arq{min-height:44px;border:0;background:var(--placa);border-radius:10px;padding:0 16px;cursor:pointer;white-space:nowrap}
+.arq{display:inline-flex;align-items:center;justify-content:center}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--placa);border-radius:10px;padding:0 16px;white-space:nowrap;color:inherit;text-decoration:none}.bt:hover{background:var(--linha)}
+#gaveta li a{color:inherit;font-weight:700}#gaveta .itens a.bt{color:inherit;background:var(--linha);font-weight:inherit}
+button:hover,.arq:hover,select:hover{background:var(--linha)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled{opacity:.4;cursor:default}
 [hidden]{display:none!important}
-input[type=range]{accent-color:currentColor;width:100%;height:44px;margin:0;cursor:pointer}
+input[type=text]{min-height:44px;border:1px solid var(--linha);background:var(--fundo);border-radius:10px;padding:0 12px}
+input[type=checkbox]{width:20px;height:20px;margin:0;accent-color:var(--ouro);flex:none}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;width:100%;height:32px;margin:0;cursor:pointer;--c:var(--txt)}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:var(--linha)}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:var(--linha)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:-5.5px}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--c)}
+.oculto{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding:14px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));padding-top:max(14px,env(safe-area-inset-top))}
-h1{margin:0;font-size:clamp(24px,4.4vw,36px);line-height:1.05;font-weight:800;font-stretch:85%;overflow-wrap:anywhere}
-.tit{flex:1 1 220px}.tit p{margin:4px 0 0;color:var(--suave)}.tit .marca{margin:0 0 4px;color:#f6be3b;font-weight:800;font-stretch:85%}
-.arq.leve{background:var(--placa);color:var(--txt);border-color:var(--linha);font-weight:400}
-.acoes{display:flex;flex-wrap:wrap;gap:8px}.acoes select{max-width:210px}
-.arq{background:var(--txt);color:var(--tinta);border-color:var(--txt);font-weight:700}
-#aviso{margin:0;padding:10px 16px;background:var(--txt);color:var(--tinta);font-weight:600}
+header{display:flex;align-items:center;gap:8px;padding:12px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));padding-top:max(12px,env(safe-area-inset-top))}
+.tit{flex:1;position:relative}.tit:focus-within{outline:3px solid #fff;outline-offset:4px;border-radius:4px}
+.marca{margin:0;font-size:13px;font-weight:700;color:var(--ouro)}
+h1{margin:0;font-size:24px;line-height:1.15;font-weight:750;font-stretch:90%;display:flex;align-items:center;gap:8px}
+#titulo{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#seta{flex:none;width:14px;height:14px;opacity:.7}.tit:has(#musicas[hidden]) #seta{display:none}
+#dados{margin:0;color:var(--suave);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#musicas{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#mais,.quad{width:44px;padding:0;font-size:22px}
+header .arq{background:var(--txt);color:var(--tinta);font-weight:700}header .arq:hover{background:#fff}
+header:has(#abrir:focus-visible) [for=abrir]{outline:3px solid #fff;outline-offset:2px}
 </style>
 <header>
-  <div class="tit"><p class="marca">InfinitTracks</p><h1 id="titulo">Demonstração</h1><p id="dados">Carregando as faixas…</p></div>
-  <div class="acoes">
-    <select id="musicas" aria-label="Músicas guardadas neste aparelho"></select>
-    <button id="apagar" hidden>Apagar música</button>
-    <button id="baixar" hidden>Salvar mix em MP3</button>
-    <label class="arq leve" id="somarl" for="somar">Adicionar faixa</label>
-    <button id="instalar" hidden>Instalar app</button>
-    <button id="nova">Montar do zero</button>
-    <label class="arq" for="abrir">Abrir ZIP ou arquivos</label>
-    <input class="oculto" id="somar" type="file" multiple aria-label="Adicionar faixa" accept="audio/*,.flac,.mp3,.wav,.m4a,.ogg">
-    <input class="oculto" id="abrir" type="file" multiple aria-label="Abrir ZIP ou arquivos" accept=".zip,audio/*,.flac,.mp3,.wav,.m4a,.ogg">
-  </div>
+  <div class="tit"><p class="marca">InfinitTracks</p><h1><span id="titulo">Demonstração</span><svg id="seta" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5l5 5 5-5"/></svg></h1><p id="dados">Carregando as faixas…</p>
+    <select id="musicas" aria-label="Trocar de música"></select></div>
+  <a class="colab bt" href="https://colab.research.google.com/" target="_blank" rel="noopener">Separar música</a>
+  <label class="arq" for="abrir">Abrir</label>
+  <button id="mais" data-g="menu" aria-label="Mais opções">⋯</button>
+  <input class="oculto" id="somar" type="file" multiple aria-label="Adicionar faixa" accept="audio/*,.flac,.mp3,.wav,.m4a,.ogg">
+  <input class="oculto" id="abrir" type="file" multiple aria-label="Abrir projeto, ZIP ou áudios" accept=".zip,audio/*,.flac,.mp3,.wav,.m4a,.ogg">
 </header>
-<p id="aviso" role="status" hidden></p>
 <style>
-.oculto{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
-header:has(#somar:focus-visible) [for=somar],header:has(#abrir:focus-visible) [for=abrir]{outline:3px solid #fff;outline-offset:2px}
-#aviso button{min-height:36px;margin-left:12px;background:var(--tinta);color:var(--txt)}
-#manual{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:12px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));background:#f2674a;color:var(--tinta)}
-#manual label:first-child{display:grid;gap:4px;flex:0 1 320px;font-weight:700}
-#nomemus{min-height:44px;border:2px solid var(--tinta);border-radius:8px;padding:0 12px;background:#fff;color:var(--tinta);width:100%}
-#manual .arq{background:var(--tinta);color:var(--txt);border-color:var(--tinta)}
+main{flex:1 0 auto;display:flex;flex-direction:column;border-top:1px solid var(--linha)}
+#manual{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:12px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));border-bottom:1px solid var(--linha)}
+#manual label:first-child{display:grid;gap:4px;flex:0 1 320px;color:var(--suave);font-size:14px}#nomemus{width:100%;color:var(--txt);font-size:16px}
 #manual div{display:none}
-#manual.vazia{flex:1 0 auto;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;padding-block:32px}
-#manual.vazia label:first-child{flex:none;width:min(100%,360px)}
-#manual.vazia div{display:block;max-width:58ch}#manual h2{margin:0 0 6px;font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;font-stretch:85%}#manual p{margin:0}
-main:has(.vazia) #guia,main:has(.vazia) #guiaop,main:has(.vazia) #met,main:has(.vazia) #metop,main:has(.vazia) #pistas{display:none}
-</style>
-<style>
-main{flex:1 0 auto;display:flex;flex-direction:column}
-.pista{flex:1 0 96px;max-height:190px;display:grid;grid-template-columns:270px minmax(0,1fr);background:var(--cor);color:var(--tinta);transition:background .15s,color .15s}
-.pista.muda{background:#3b313a;color:#a797a3}
-.ctl{display:grid;grid-template-columns:minmax(0,1fr) 40px 44px 44px;gap:0 6px;align-content:center;padding:6px 14px 2px max(16px,env(safe-area-inset-left))}
-.ctl b{font-size:19px;font-weight:800;font-stretch:85%;align-self:center;line-height:1;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
-.ctl .mais{border-color:transparent;font-size:22px;line-height:1}
-.menu{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--placa);padding:10px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}
-.menu button,.menu input{background:var(--fundo)}.menu{scroll-margin-bottom:180px}
-.menu input{min-height:44px;border:1px solid var(--linha);border-radius:8px;padding:0 12px;flex:0 1 220px}
-.menu p{margin:0;flex:1 0 100%;color:var(--suave);max-width:75ch}
-.ctl button{padding:0;background:transparent;border:2px solid currentColor;font-weight:800;border-radius:6px}
-.ctl button[aria-pressed=true]{background:var(--tinta);color:var(--cor);border-color:var(--tinta)}
-.muda .ctl button[aria-pressed=true]{background:#a797a3;color:#2b222a;border-color:#a797a3}
-.ctl input{grid-column:1/-1}
-.onda{position:relative;overflow:hidden;cursor:pointer;touch-action:pan-y}
+#manual.vazia{flex:1 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-block:32px;text-align:center;border:0}
+#manual.vazia label:first-child{flex:none;width:min(100%,360px);text-align:left}
+#manual.vazia div{display:block;max-width:46ch}#manual h2{margin:0 0 6px;font-size:32px;line-height:1.05;font-weight:750;font-stretch:90%}#manual p{margin:0;color:var(--suave)}
+#manual.vazia .arq{background:var(--ouro);color:var(--tinta);font-weight:700}
+main:has(.vazia) :is(#guia,#pistas){display:none}
+.pista,#guia{display:grid;grid-template-columns:264px minmax(0,1fr);border-bottom:1px solid var(--linha)}
+.pista{flex:1 0 72px;max-height:132px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) 36px 36px 36px;gap:0 4px;align-content:center;align-items:center;padding:4px 12px 4px max(16px,env(safe-area-inset-left))}
+.ctl b{font-size:16px;font-weight:650;line-height:1.1;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
+.ctl button{padding:0;min-height:36px;background:transparent;color:var(--suave);font-weight:700;border-radius:8px;font-size:15px}
+.ctl button:hover{background:var(--placa)}
+.ctl .mais svg{width:18px;height:18px;display:block;margin:auto}.ctl .mais.usa{color:var(--ouro)}
+.ctl .m[aria-pressed=true]{background:var(--txt);color:var(--tinta)}.ctl .s[aria-pressed=true]{background:var(--ouro);color:var(--tinta)}
+.ctl input{grid-column:1/-1;height:26px;--c:var(--cor)}
+.muda b{color:var(--suave)}.muda .ctl input{--c:#6d636c}
+.onda{position:relative;overflow:hidden;cursor:pointer;touch-action:pan-y;color:var(--cor)}.muda .onda{color:#4d444d}
 .onda canvas{position:absolute;inset:0;width:100%;height:100%}
-.trecho{position:absolute;inset:0 auto 0 0;background:#fff5;border-inline:2px solid var(--tinta);pointer-events:none}
+.trecho{position:absolute;inset:0 auto 0 0;background:#fff1;border-inline:1px solid #fff8;pointer-events:none}
 .agulha{position:absolute;inset:0 auto 0 0;width:100%;pointer-events:none;will-change:transform}
-.agulha::before{content:"";position:absolute;inset:0 auto 0 -1px;width:3px;background:#fff;box-shadow:0 0 0 1px #0005}
-#met{flex:0 0 auto;min-height:60px;background:var(--placa);color:var(--txt);--cor:var(--placa)}
-#met .ctl{grid-template-columns:minmax(0,1fr) 96px}
-#met .ctl button{border-width:2px}#met .ctl button[aria-pressed=true]{background:var(--txt);color:var(--tinta);border-color:var(--txt)}
-#met .trecho{background:#fff3;border-color:var(--txt)}
-#metop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--placa);padding:4px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}
-#metop button,#metop select,#metop label{background:var(--fundo)}
-#metop label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--linha);border-radius:8px;cursor:pointer}
-#metop label input{width:20px;height:20px;margin:0;accent-color:var(--txt)}
-#guia{flex:0 0 auto;min-height:64px;background:#2a2129;color:var(--txt);--cor:#2a2129}
-#guia .ctl{grid-template-columns:minmax(0,1fr) 64px 94px}#guia .ctl b{-webkit-line-clamp:1;overflow-wrap:normal}
-#guia .ctl button,#guiaop button{border:2px solid var(--linha)}#guia .ctl button[aria-pressed=true]{background:var(--txt);color:var(--tinta);border-color:var(--txt)}
-#guia .onda{min-height:64px}
-#blocos button{position:absolute;top:9px;bottom:9px;min-height:0;padding:0 6px;border:0;border-radius:5px;background:var(--b,#c5b7c1);color:var(--tinta);font-weight:700;font-size:15px;text-align:left;overflow:hidden;text-overflow:clip;min-width:4px}
-#blocos button[aria-current=true]{box-shadow:0 0 0 3px #fff inset}
-#semparte{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--suave)}#semparte button{color:var(--txt)}
-#guiaop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#2a2129;padding:4px max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}
-#guiaop b{margin-inline:10px 2px}
-.teclas{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:6px 0 12px}.teclas dt{font-weight:700}.teclas dd{margin:0}
-kbd{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--linha);border-bottom-width:3px;border-radius:5px;padding:1px 7px;background:var(--placa)}
+.agulha::before{content:"";position:absolute;inset:0 auto 0 -1px;width:2px;background:#fff}
+#guia .ctl{grid-template-columns:minmax(0,1fr) 72px}#guia b{color:var(--suave);font-weight:500}
+#gonda{height:44px}
+#blocos button{position:absolute;top:6px;bottom:6px;min-height:0;padding:0 7px;border-radius:6px;background:color-mix(in srgb,var(--b,#c5b7c1) 20%,var(--fundo));color:color-mix(in srgb,var(--b,#c5b7c1) 80%,#fff);font-weight:650;font-size:14px;text-align:left;overflow:hidden;min-width:4px}
+#blocos button.agora{background:var(--b);color:var(--tinta)}
+#blocos button[aria-current=true]{box-shadow:0 0 0 2px #fff inset}
+#semparte{position:absolute;inset:0;display:flex;align-items:center;padding-inline:8px}#semparte button{min-height:32px;background:transparent;color:var(--suave);padding-inline:8px;text-decoration:underline;text-underline-offset:4px}
+#monda{grid-column:2;height:14px}
 #pistas{flex:1 0 auto;display:flex;flex-direction:column}
-@media(max-width:640px){
- #met{flex-basis:auto;grid-template-rows:auto}#met .ctl{grid-template-columns:112px minmax(0,1fr) 92px}#met .ctl button{grid-column:3}#met .onda{height:36px}
- #guia{grid-template-rows:auto}#guia .ctl{grid-template-columns:minmax(0,1fr) 74px 92px}#guia .ctl input{grid-column:1/-1;grid-row:2}#guia .onda{height:52px;min-height:52px}#blocos button{font-size:13px;padding:0 4px}
- #metop button,#metop select,#metop label{padding-inline:10px}
- .pista{grid-template-columns:minmax(0,1fr);grid-template-rows:44px minmax(44px,1fr);flex-basis:92px}
- .ctl{grid-template-columns:88px minmax(0,1fr) 32px 40px 40px;gap:0 5px;padding-block:2px 0;align-items:center}
- .ctl b{font-size:17px}.ctl input{grid-column:2;grid-row:1}.ctl button{min-height:38px}
+@media(max-width:640px){header .colab{display:none}
+ h1{font-size:21px}
+ .pista{grid-template-columns:minmax(0,1fr);grid-template-rows:40px minmax(34px,1fr);flex-basis:78px}
+ .ctl{grid-template-columns:96px minmax(0,1fr) 36px 36px 36px;gap:0 3px;padding-block:2px 0;padding-right:max(10px,env(safe-area-inset-right))}
+ .ctl input{grid-column:2;grid-row:1}.ctl b{font-size:15px}
+ #guia{grid-template-columns:minmax(0,1fr)}#guia .ctl{display:none}#gonda{height:42px}#monda{grid-column:1}
+ #blocos button{font-size:12.5px;padding:0 4px}
 }
 </style>
 <main>
 <section id="manual" aria-label="Música montada por você" hidden>
   <label for="nomemus">Nome da música<input id="nomemus" type="text" maxlength="80" autocomplete="off"></label>
-  <div><h2>Coloque suas faixas aqui</h2><p>Escolha um ou vários arquivos MP3, WAV ou FLAC. Cada arquivo vira uma faixa, e todas começam juntas.</p></div>
+  <div><h2>Coloque suas faixas aqui</h2><p>Cada arquivo MP3, WAV ou FLAC vira uma faixa, e todas começam juntas.</p></div>
   <label class="arq" for="somar">Adicionar faixas</label>
 </section>
-<section id="guia" class="pista" aria-label="Partes da música">
-  <div class="ctl"><b>Partes</b><button id="gedita" aria-expanded="false">Editar</button><button id="gliga" aria-pressed="false" aria-label="Voz guia">Voz guia</button><input id="gvol" type="range" min="0" max="120" step="1" value="100" aria-label="Volume da voz guia" hidden></div>
-  <div class="onda" id="gonda"><div id="blocos"></div><div id="semparte"><span>Nenhuma parte marcada.</span><button id="gsug1">Sugerir partes</button></div><div class="agulha"></div></div>
-</section>
-<div id="guiaop" hidden>
-  <select id="gtipo" aria-label="Nome da parte"><option value="introducao">Introdução</option><option value="estrofe">Estrofe</option><option value="precoro">Pré-coro</option><option value="coro">Coro</option><option value="ponte">Ponte</option><option value="solo">Solo</option><option value="instrumental">Instrumental</option><option value="interludio">Interlúdio</option><option value="ultimocoro">Último coro</option><option value="final">Final</option><option value="fim">Fim</option></select>
-  <button id="gmarca">Marcar aqui</button><button id="gsug">Sugerir partes</button>
-  <b id="gsel" hidden></b><button id="gtroca" hidden>Trocar nome</button><button id="gmove" hidden>Mover para cá</button><button id="gapaga" hidden>Apagar parte</button>
-</div>
-<section id="met" class="pista" aria-label="Metrônomo">
-  <div class="ctl"><b>Metrônomo</b><button id="mliga" aria-pressed="false" aria-label="Metrônomo">Ligar</button><input id="mvol" type="range" min="0" max="120" step="1" value="80" aria-label="Volume do metrônomo" hidden></div>
+<section id="guia" aria-label="Partes da música">
+  <div class="ctl"><b>Partes</b><button id="gedita" data-g="partes">Editar</button></div>
+  <div class="onda" id="gonda"><div id="blocos"></div><div id="semparte"><button id="gsug1">Marcar introdução, estrofes e coros</button></div><div class="agulha"></div></div>
   <div class="onda" id="monda" hidden><canvas></canvas><div class="trecho" hidden></div><div class="agulha"></div></div>
 </section>
-<div id="metop" hidden>
-  <select id="mcomp" aria-label="Batidas por compasso"><option value="2">2 por compasso</option><option value="3">3 por compasso</option><option value="4" selected>4 por compasso</option><option value="6">6 por compasso</option><option value="1">Sem acento</option></select>
-  <button id="mum">O 1 é aqui</button>
-  <button id="mmeio" aria-label="Metade das batidas">÷2</button><button id="mdobro" aria-label="Dobro de batidas">×2</button>
-  <button id="mbater">Bater no tempo</button>
-  <label><input id="mcont" type="checkbox">Contagem antes de tocar</label>
-</div>
 <div id="pistas" aria-label="Faixas da música"></div>
 </main>
 <style>
-#mesa{position:sticky;bottom:0;background:var(--fundo);padding:10px max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;z-index:2}
-#tocar{width:64px;height:56px;padding:0;background:var(--txt);color:var(--tinta);border-color:var(--txt)}
-#tocar svg{width:26px;height:26px;display:block;margin:auto}
-.rel{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums;min-width:138px}.rel small{font-size:16px;font-weight:400;color:var(--suave)}
-.grp{display:flex;align-items:center;gap:8px}.grp>span,.grp>label{color:var(--suave)}
-.grp output{min-width:48px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
-#vel{width:120px}
-.grp button[aria-pressed=true]{background:var(--txt);color:var(--tinta)}
-.quad{width:44px;padding:0;font-size:20px}
-details{padding:0 max(16px,env(safe-area-inset-right)) 18px max(16px,env(safe-area-inset-left));max-width:78ch}
-summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:4px}
-details li{margin:6px 0}details ol,details p{margin:6px 0}#colab a{color:inherit;font-weight:700}
-@media(max-width:640px){#mesa{gap:6px 10px}#tocar{height:48px}.rel{flex:1 0 calc(100% - 80px)}.grp{gap:6px}#vel{width:64px}.grp button{padding-inline:9px}.quad{width:40px}.grp output{min-width:32px}#velv{min-width:46px}.fx{order:2}.longo{display:none}}
+#base{position:sticky;bottom:0;z-index:2;background:var(--fundo);border-top:1px solid var(--linha)}
+#mesa{padding:8px max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px 14px}
+#tocar{width:52px;height:52px;padding:0;border-radius:50%;background:var(--txt);color:var(--tinta);flex:none}#tocar:hover{background:#fff}
+#tocar svg{width:22px;height:22px;display:block;margin:auto}
+.rel{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}.rel small{font-size:14px;font-weight:400;color:var(--suave)}
+#abas{display:flex;gap:4px;margin-left:auto}
+#abas button{background:transparent;color:var(--suave);padding:0 14px;position:relative}
+#abas button:hover,#abas button[aria-expanded=true]{background:var(--placa);color:var(--txt)}
+#abas button.ativa{color:var(--ouro);font-weight:700}
+#aviso{margin:0;padding:10px 16px;background:var(--txt);color:var(--tinta);font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#aviso button{min-height:36px;background:var(--tinta);color:var(--txt);flex:none}
+#gaveta{max-height:min(56vh,560px);overflow-y:auto;overscroll-behavior:contain;background:var(--placa);padding:6px max(16px,env(safe-area-inset-right)) 16px max(16px,env(safe-area-inset-left))}
+#gaveta button,#gaveta select,#gaveta .arq,#gaveta .cx{background:var(--linha)}#gaveta button:hover,#gaveta .arq:hover{background:#4c424d}
+.gtop{display:flex;align-items:center;justify-content:space-between;position:sticky;top:-6px;background:var(--placa);z-index:1;padding-top:2px}.gtop b{font-size:18px;font-weight:700}
+#gaveta .gtop button{background:transparent;width:44px;padding:0;font-size:24px;margin-right:-12px}
+.lin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.cx{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:10px;cursor:pointer}
+.liga[aria-pressed=true],#gaveta .forte{background:var(--ouro)!important;color:var(--tinta);font-weight:700}
+.painel p{margin:8px 0 0;color:var(--suave);max-width:70ch;font-size:15px}
+.painel h3{margin:18px 0 0;font-size:16px;font-weight:700}
+.fad{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px 32px;margin-top:4px}
+.fad label,.umfad{display:grid;grid-template-columns:84px minmax(0,1fr) 62px;align-items:center;gap:10px;color:var(--suave);font-size:15px;min-height:40px}
+.fad output,.umfad output{color:var(--txt);text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.umfad{max-width:460px;flex:1 1 280px}
+#gaveta .itens{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:6px}.itens>*{justify-content:flex-start;text-align:left}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:6px;margin-top:8px}
+#gravar{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:6px;margin-top:8px}#gravar button{text-align:left;overflow:hidden;text-overflow:ellipsis}#gravar button.tem::after{content:" ✓";color:var(--ouro)}#gravar button.rec{background:#c8402c!important}
+.teclas{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:8px 0 0}.teclas dt{font-weight:700}.teclas dd{margin:0;color:var(--suave)}
+kbd{font:inherit;font-size:14px;font-weight:700;border-radius:5px;padding:1px 7px;background:var(--linha)}
+.painel ol{margin:8px 0 0;padding-left:22px;color:var(--suave);max-width:70ch}.painel li{margin:4px 0}.painel a{color:var(--ouro);font-weight:700}
+@media(max-width:760px){#mesa{flex-wrap:wrap}#abas{margin:0;width:100%;justify-content:space-between}#abas button{flex:1 1 auto;padding:0 6px;font-size:14.5px;min-height:40px}#tocar{width:46px;height:46px}}
 </style>
+<div id="base">
+<section id="gaveta" aria-labelledby="gtitulo" hidden>
+  <div class="gtop"><b id="gtitulo"></b><button id="gfecha" aria-label="Fechar">×</button></div>
+  <div class="painel" data-p="menu" data-t="Opções"><div class="itens">
+    <a class="colab bt" href="https://colab.research.google.com/" target="_blank" rel="noopener">Separar uma música</a>
+    <button id="nova">Montar do zero</button>
+    <label class="arq" id="somarl" for="somar">Adicionar faixa</label>
+    <button data-g="partes">Editar partes</button>
+    <button data-g="projeto">Salvar projeto</button>
+    <button data-g="baixar">Baixar faixas</button>
+    <button id="baixar" hidden>Salvar mix em MP3</button>
+    <button id="zerar">Zerar todos os ajustes</button>
+    <button id="apagar" hidden>Apagar música</button>
+    <button id="instalar" hidden>Instalar app</button>
+    <button data-g="ajuda">Ajuda e atalhos</button></div></div>
+  <div class="painel" data-p="partes" data-t="Partes da música">
+    <div class="lin"><select id="gtipo" aria-label="Nome da parte"><option value="introducao">Introdução</option><option value="estrofe">Estrofe</option><option value="precoro">Pré-coro</option><option value="coro">Coro</option><option value="ponte">Ponte</option><option value="solo">Solo</option><option value="instrumental">Instrumental</option><option value="interludio">Interlúdio</option><option value="ultimocoro">Último coro</option><option value="final">Final</option><option value="fim">Fim</option></select><button id="gmarca">Marcar aqui</button><button id="gsug">Marcar tudo sozinho</button></div>
+    <div class="lin"><b id="gsel" hidden></b><button id="gtroca" hidden>Trocar nome</button><button id="gmove" hidden>Mover para cá</button><button id="giguais" hidden>Achar iguais</button><button id="gapaga" hidden>Apagar parte</button></div>
+    <p id="gdica">Toque numa parte da linha do tempo para mudar o nome, mover, apagar ou achar os trechos iguais a ela.</p></div>
+  <div class="painel" data-p="loop" data-t="Loop"><div class="lin"><button id="lparte">Repetir a parte atual</button><button id="la">Começar aqui</button><button id="lb">Terminar aqui</button><button id="lx" hidden>Tirar loop</button></div></div>
+  <div class="painel" data-p="met" data-t="Metrônomo">
+    <div class="lin"><button id="mliga" class="liga" aria-pressed="false">Ligar</button><label class="umfad">Volume<input id="mvol" type="range" min="0" max="120" value="80"><output id="mvolv">80%</output></label></div>
+    <div class="lin"><select id="mcomp" aria-label="Batidas por compasso"><option value="2">2 por compasso</option><option value="3">3 por compasso</option><option value="4" selected>4 por compasso</option><option value="6">6 por compasso</option><option value="1">Sem acento</option></select><button id="mum">O 1 é aqui</button><button id="mmeio" aria-label="Metade das batidas">÷2</button><button id="mdobro" aria-label="Dobro de batidas">×2</button><button id="mbater">Bater no tempo</button><label class="cx"><input id="mcont" type="checkbox">Contar antes de tocar</label></div></div>
+  <div class="painel" data-p="voz" data-t="Voz guia">
+    <div class="lin"><button id="gliga" class="liga" aria-pressed="false">Ligar</button><label class="umfad">Volume<input id="gvol" type="range" min="0" max="120" value="100"><output id="gvolv">100%</output></label></div>
+    <div class="lin"><select id="gvoz" aria-label="Escolher a voz"></select><button id="gouvir">Ouvir</button></div>
+    <div id="minha" hidden><p>Toque numa palavra, fale e toque de novo para parar. As que você não gravar usam a voz pronta.</p><div id="gravar"></div></div></div>
+  <div class="painel" data-p="tempo" data-t="Velocidade e tom">
+    <div class="lin"><label class="umfad">Velocidade<input id="vel" type="range" min="50" max="125" step="5" value="100"><output id="velv">100%</output></label></div>
+    <div class="lin"><span style="color:var(--suave);width:84px;font-size:15px">Tom</span><button class="quad" id="tm" aria-label="Meio tom abaixo">−</button><output id="tomv" style="min-width:36px;text-align:center;font-weight:700">0</output><button class="quad" id="tp" aria-label="Meio tom acima">+</button></div></div>
+  <div class="painel" data-p="geral" data-t="Som geral"><div class="fad" id="fgeral"></div><div class="lin"><select id="amb" aria-label="Ambiente do reverb"><option value="sala">Reverb de sala</option><option value="salao">Reverb de salão</option><option value="igreja">Reverb de igreja</option></select><button id="gzera">Zerar som geral</button></div></div>
+  <div class="painel" data-p="faixa" data-t="Faixa"><div class="fad" id="ffaixa"></div><div class="lin" id="acoesf"></div></div>
+  <div class="painel" data-p="projeto" data-t="Salvar projeto">
+    <p>Guarda num ZIP as faixas separadas e tudo o que você ajustou: volumes, efeitos, partes, metrônomo, voz e loop. Envie ao Google Drive e, no outro aparelho, toque em Abrir e escolha o arquivo. Lá ele continua editável.</p>
+    <div class="lin"><button id="pleve" class="forte">Leve, para celular</button><button id="pcheio">Completo, sem perda</button></div>
+    <div class="lin" id="ppronto" hidden><b id="pnome"></b><button id="pbaixa" class="forte">Baixar</button><button id="penvia" hidden>Enviar para…</button></div></div>
+  <div class="painel" data-p="baixar" data-t="Baixar faixas"><div id="lista"></div>
+    <div class="lin"><button id="btodas">Marcar todas</button><select id="bmodo" aria-label="Como baixar"><option value="original">Som original</option><option value="ajustes">Com volume e efeitos, em MP3</option></select><button id="bvai" class="forte">Baixar</button></div></div>
+  <div class="painel" data-p="ajuda" data-t="Ajuda e atalhos">
+    <dl class="teclas" id="atalhos">
+      <dt><kbd>Espaço</kbd></dt><dd>Tocar e pausar</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>5 segundos</dd><dt><kbd>Shift</kbd> <kbd>←</kbd> <kbd>→</kbd></dt><dd>Parte anterior e próxima</dd><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Volume geral</dd><dt><kbd>Home</kbd></dt><dd>Voltar ao começo</dd><dt><kbd>L</kbd></dt><dd>Repetir a parte atual</dd><dt><kbd>-</kbd> <kbd>+</kbd></dt><dd>Velocidade</dd><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Tom</dd><dt><kbd>T</kbd> <kbd>V</kbd></dt><dd>Metrônomo e voz guia</dd><dt><kbd>1</kbd> a <kbd>9</kbd></dt><dd>Silenciar cada faixa. Com Shift, ouvir só ela</dd><dt><kbd>Esc</kbd></dt><dd>Fechar este painel</dd></dl>
+    <h3>Separar uma música</h3>
+    <ol><li><a class="colab" href="https://colab.research.google.com/" target="_blank" rel="noopener">Abra o separador no Google Colab</a>, e escolha a GPU T4, que é gratuita.</li><li>Rode as células, envie a música e baixe o ZIP.</li><li>Aqui, toque em Abrir e escolha o ZIP.</li></ol>
+    <h3>Instalar</h3><p>No Android e no computador, use Instalar app no menu ⋯. No iPhone, abra no Safari, toque em Compartilhar e em Adicionar à Tela de Início. Depois da primeira abertura, funciona sem internet.</p>
+    <h3>Faixas</h3><p>M silencia e S deixa só aquela faixa. O botão ao lado do nome abre agudo, grave, reverb, eco, divisão pelo estéreo, nome e download. Dois toques num controle voltam ao normal.</p>
+    <h3>Voz guia e partes</h3><p>Antes de cada parte, a voz diz o nome e conta os tempos até a entrada. As partes seguem o metrônomo: se o acento estiver no lugar errado, use O 1 é aqui na hora do primeiro tempo. Marque uma parte certa e use Achar iguais para ele encontrar as repetições.</p>
+    <h3>Onde ficam as músicas</h3><p>Só neste navegador. Para levar a outro aparelho ou ter cópia, use Salvar projeto. Tom e BPM são estimativas.</p>
+    <h3>Vozes</h3><p>Clara: Supertonic 3, da Supertone. Cadu: Piper. Dii: OpenVoiceOS, licença CC BY-NC-SA 4.0, só para uso não comercial.</p></div>
+</section>
+<p id="aviso" role="status" hidden></p>
 <section id="mesa" aria-label="Controles">
   <button id="tocar" aria-label="Tocar"><svg viewBox="0 0 24 24" fill="currentColor"><path id="icone" d="M6 3l15 9-15 9z"/></svg></button>
   <div class="rel"><span id="agora">0:00</span> <small id="total">/ 0:00</small></div>
-  <div class="grp"><button id="la">Início do loop</button><button id="lb">Fim</button><button id="lx" hidden>Tirar<span class="longo"> loop</span></button></div>
-  <div class="grp fx" hidden><label for="vel">Vel<span class="longo">ocidade</span></label><input id="vel" type="range" min="50" max="125" step="5" value="100"><output id="velv">100%</output></div>
-  <div class="grp fx" hidden><span>Tom</span><button class="quad" id="tm" aria-label="Meio tom abaixo">−</button><output id="tomv">0</output><button class="quad" id="tp" aria-label="Meio tom acima">+</button></div>
-  <div class="grp"><button id="zerar">Zerar<span class="longo"> tudo</span></button></div>
+  <nav id="abas" aria-label="Ferramentas"><button data-g="loop">Loop</button><button data-g="met">Metrônomo</button><button data-g="voz">Voz</button><button data-g="tempo" class="fx" hidden>Tempo</button><button data-g="geral">Som</button></nav>
 </section>
-<details>
-  <summary>Como separar uma música e usar aqui</summary>
-  <ol>
-    <li><span id="colab">Abra o arquivo separador.ipynb no Google Colab</span> e escolha a GPU T4, que é gratuita.</li>
-    <li>Rode as células, envie a música e baixe o ZIP com as faixas.</li>
-    <li>Toque em Abrir ZIP ou arquivos e escolha o ZIP. As faixas são montadas sozinhas, com nome e cor. Também dá para selecionar vários arquivos de áudio da mesma música.</li>
-  </ol>
-  <p>M silencia a faixa e S deixa só ela. Toque na onda para pular para aquele ponto.</p>
-  <p>Para instalar: no Android e no computador, toque em Instalar app ou use a opção de instalar no menu do navegador. No iPhone, abra no Safari, toque em Compartilhar e em Adicionar à Tela de Início. Depois da primeira abertura, funciona sem internet.</p>
-  <p>Montar do zero cria uma música vazia para você colocar as suas próprias faixas. Dê um nome a ela e toque em Adicionar faixas.</p>
-  <p>O botão ⋯ de cada faixa serve para dividir, renomear ou apagar só aquela faixa. A divisão usa a posição no estéreo: funciona quando os instrumentos foram gravados em lados diferentes, como duas guitarras, uma em cada ouvido. Se os dois estão no centro, ela não consegue separá-los.</p>
-  <p>Adicionar faixa inclui um áudio na música aberta, como a sua própria guitarra gravada. Ele começa junto com a música, no segundo zero.</p>
-  <p>Voz guia: antes de cada parte, uma voz diz o nome dela e conta os tempos até a entrada. Na introdução, ela conta um compasso em branco antes. Marque as partes em Editar, ou toque em Sugerir partes e corrija o que estiver errado. A posição segue o metrônomo: se o 1 estiver no lugar errado, acerte-o primeiro. Com a voz ligada, ela também entra no MP3 salvo.</p>
-  <p id="atalhos"><b>Atalhos do teclado</b></p>
-  <dl class="teclas">
-    <dt><kbd>Espaço</kbd></dt><dd>Tocar e pausar</dd>
-    <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Voltar e avançar 5 segundos</dd>
-    <dt><kbd>Shift</kbd> <kbd>←</kbd> <kbd>→</kbd></dt><dd>Parte anterior e próxima parte</dd>
-    <dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Volume geral</dd>
-    <dt><kbd>Home</kbd></dt><dd>Voltar ao começo</dd>
-    <dt><kbd>L</kbd></dt><dd>Repetir a parte atual, ou tirar o loop</dd>
-    <dt><kbd>-</kbd> <kbd>+</kbd></dt><dd>Velocidade</dd>
-    <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Tom, meio tom por vez</dd>
-    <dt><kbd>T</kbd></dt><dd>Metrônomo</dd>
-    <dt><kbd>V</kbd></dt><dd>Voz guia</dd>
-    <dt><kbd>1</kbd> a <kbd>9</kbd></dt><dd>Silenciar cada faixa. Com Shift, deixar só ela</dd>
-    <dt><kbd>?</kbd></dt><dd>Mostrar estes atalhos</dd>
-  </dl>
-  <p>O metrônomo procura as batidas da gravação e segue a música, inclusive no loop e com a velocidade alterada. Se o acento cair no lugar errado, toque em O 1 é aqui na hora do primeiro tempo. Se ele se perder, toque em Bater no tempo junto com a música, pelo menos 4 vezes. Com ele ligado, o clique também entra no MP3 salvo.</p>
-  <p>A mudança de tom não mexe na bateria. As músicas ficam guardadas só neste navegador, então conserve os ZIPs. Tom e BPM são estimativas: confira de ouvido.</p>
-</details>
+</div>
 <script src="stretch.js"></script>
 <script src="lame.js" defer></script>
 <script>
@@ -218,11 +224,12 @@ const rotulo = p => { const b = p.pai || p.nome, r = atual?.rotulos?.[p.nome]; i
 const ordenar = v => v.map((x, i) => [x, ORDEM.indexOf(tipo(x.pai || x.nome)) + 1 || 99, i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]);
 const NOTAS = ['Dó', 'Dó♯', 'Ré', 'Mi♭', 'Mi', 'Fá', 'Fá♯', 'Sol', 'Lá♭', 'Lá', 'Si♭', 'Si'];
 
-let ctx, mestre, seco, tonal, ritmo, fxT, fxR, fxPronto = null;
+const SOM0 = { g: 0, m: 0, a: 0, rev: 0, eco: 0, pan: 0 }, GERAL0 = { g: 0, m: 0, a: 0, rev: 0, amb: 'salao' };
+let ctx, mestre, seco, tonal, ritmo, fxT, fxR, fxPronto = null, geral, barraT, barraR;
 let pistas = [], dur = 0, atual = null, geracao = 0;
 let tocando = false, ancoraT = 0, ancoraP = 0, pos = 0;
-const MET = { on: false, vol: 80, comp: 4, um: null, mult: 1, cont: false }, GUIA = { on: false, vol: 100 };
-let ajuste = { vel: 100, tom: 0, a: null, b: null, met: { ...MET }, guia: { ...GUIA }, geral: 100 };
+const MET = { on: false, vol: 80, comp: 4, um: null, mult: 1, cont: false }, GUIA = { on: false, vol: 100, voz: '' };
+let ajuste = { vel: 100, tom: 0, a: null, b: null, met: { ...MET }, guia: { ...GUIA }, geral: 100, som: { ...GERAL0 } };
 
 const mm = s => { s = Math.max(0, Math.floor(s + 1e-6)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 let tAviso; const avisar = (t, some, acao) => { clearTimeout(tAviso); $('aviso').textContent = t; if (acao) { const b = document.createElement('button'); b.textContent = acao[0]; b.onclick = () => { $('aviso').hidden = true; acao[1](); }; $('aviso').append(b); } $('aviso').hidden = !t; if (some) tAviso = setTimeout(() => $('aviso').hidden = true, some); };
@@ -234,9 +241,44 @@ function motor() {
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch {}
   mestre = ctx.createGain(); mestre.connect(ctx.destination);
   tonal = ctx.createGain(); ritmo = ctx.createGain(); seco = ctx.createGain();
-  tonal.connect(seco); ritmo.connect(seco); seco.connect(mestre);
+  tonal.connect(seco); ritmo.connect(seco); barraT = barra(ctx, tonal); barraR = barra(ctx, ritmo);
+  geral = saidaGeral(ctx, mestre); seco.connect(geral.entra);
   return ctx;
 }
+// ---------- agudo, grave, reverb e eco ----------
+const BANDAS = [['g', 'lowshelf', 180], ['m', 'peaking', 1200], ['a', 'highshelf', 4500]], AMBIENTES = { sala: [.7, .012], salao: [1.9, .022], igreja: [3.8, .035] }, irs = {};
+// Ao vivo o valor desliza, para não estalar. Ao gerar arquivo, já entra pronto.
+const fixar = (p, v, c) => c === ctx ? p.setTargetAtTime(v, c.currentTime, .02) : p.value = v;
+function equalizador(c) {
+  const f = BANDAS.map(([, tipo, hz]) => { const b = c.createBiquadFilter(); b.type = tipo; b.frequency.value = hz; b.Q.value = .7; b.gain.value = 0; return b; }); f[0].connect(f[1]); f[1].connect(f[2]);
+  return { entra: f[0], sai: f[2], por: s => BANDAS.forEach(([k], i) => fixar(f[i].gain, s[k] || 0, c)) };
+}
+function impulso(c, amb) {
+  const k = amb + c.sampleRate; if (irs[k]) return irs[k]; const [T, pre] = AMBIENTES[amb] || AMBIENTES.salao, sr = c.sampleRate, n = Math.round((T + pre) * sr), b = c.createBuffer(2, n, sr); let s = 12345;
+  for (let q = 0; q < 2; q++) { const d = b.getChannelData(q); let y = 0; for (let i = Math.round(pre * sr); i < n; i++) { const t = i / sr - pre; s = (s * 16807) % 2147483647; const x = s / 1073741823.5 - 1, w = .75 * Math.exp(-t * 2.2 / T) + .08; y += w * (x - y); d[i] = y * Math.exp(-6.9 * t / T) * Math.min(1, t * 300 + .2); } }
+  return irs[k] = b;
+}
+const tempoEco = () => { const p = grade.length > 2 ? passo(0) : atual?.info?.bpm ? 60 / atual.info.bpm : .5; let t = p * .75 / (ajuste.vel / 100); while (t > .7) t /= 2; return t; };
+// Reverb e eco são um só por grupo de faixas; cada faixa manda para lá a quantidade que quiser.
+function barra(c, saida) {
+  const b = { entra: saida, conv: null, atraso: null };
+  b.rev = () => { if (!b.conv) { b.conv = c.createConvolver(); b.conv.buffer = impulso(c, ajuste.som.amb); b.conv.connect(saida); } return b.conv; };
+  b.eco = () => { if (!b.atraso) { const d = b.atraso = c.createDelay(2), f = c.createGain(), l = c.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = 3800; d.delayTime.value = tempoEco(); f.gain.value = .38; d.connect(l); l.connect(f).connect(d); l.connect(saida); } return b.atraso; };
+  return b;
+}
+function canal(c, b) {
+  const ganho = c.createGain(), e = equalizador(c), pan = c.createStereoPanner?.(); let r = null, k = null; ganho.connect(e.entra);
+  if (pan) { pan.channelCount = 2; pan.channelCountMode = 'explicit'; e.sai.connect(pan); } const fim = pan || e.sai; fim.connect(b.entra);
+  const mandar = (v, no, para) => { if (v > 0 && !no) { no = c.createGain(); no.gain.value = 0; fim.connect(no).connect(para()); } if (no) fixar(no.gain, (v / 100) ** 1.6 * 2, c); return no; };
+  return { ganho, por(s) { e.por(s); if (pan) fixar(pan.pan, (s.pan || 0) / 100, c); r = mandar(s.rev, r, b.rev); k = mandar(s.eco, k, b.eco); }, soltar() { for (const n of [ganho, e.sai, fim, r, k]) n?.disconnect(); } };
+}
+function saidaGeral(c, destino) {
+  const e = equalizador(c); let r = null, conv = null, amb; e.sai.connect(destino);
+  return { entra: e.entra, por(s) { e.por(s); if (s.rev > 0 && !r) { r = c.createGain(); r.gain.value = 0; conv = c.createConvolver(); e.sai.connect(r).connect(conv).connect(destino); } if (conv && amb !== s.amb) { conv.buffer = impulso(c, amb = s.amb); } if (r) fixar(r.gain, (s.rev / 100) ** 1.6 * 2, c); } };
+}
+const temCauda = ps => ajuste.som.rev > 0 || ps.some(p => p.som.rev > 0 || p.som.eco > 0);
+const mexido = s => Object.keys(SOM0).some(k => s[k]);
+function aplicarSom() { if (!ctx) return; geral.por(ajuste.som); for (const b of [barraT, barraR]) { if (b.conv && b.amb !== ajuste.som.amb) { b.conv.buffer = impulso(ctx, b.amb = ajuste.som.amb); } if (b.atraso) fixar(b.atraso.delayTime, tempoEco(), ctx); } for (const p of pistas) p.canal.por(p.som); }
 async function criarFx(c) {
   const op = { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2] };
   SignalsmithStretch.moduleUrl = new URL('stretch.js', document.baseURI).href;
@@ -248,7 +290,7 @@ function garantirFx() {
   return fxPronto ??= (async () => {
     fxT = await criarFx(motor()); fxR = await criarFx(ctx);
     fxT.saida = ctx.createGain(); fxT.saida.gain.value = 0;
-    tonal.connect(fxT).connect(fxT.saida); ritmo.connect(fxR).connect(fxT.saida); fxT.saida.connect(mestre);
+    tonal.connect(fxT).connect(fxT.saida); ritmo.connect(fxR).connect(fxT.saida); fxT.saida.connect(geral.entra);
     fxT.atraso = await fxT.latency();
   })();
 }
@@ -278,7 +320,8 @@ function ganhos() {
   for (const p of pistas) {
     const on = audivel(p);
     if (p.ganho) p.ganho.gain.setTargetAtTime(on ? (p.vol / 100) ** 2 : 0, ctx.currentTime, .012);
-    p.el.classList.toggle('muda', !on);
+    if (p.el.classList.contains('muda') === on) { p.el.classList.toggle('muda', !on); desenharOnda(p); }
+    p.el.querySelector('.mais').classList.toggle('usa', mexido(p.som));
     p.el.querySelector('.m').setAttribute('aria-pressed', p.mudo); p.el.querySelector('.s').setAttribute('aria-pressed', p.solo);
   }
 }
@@ -320,6 +363,7 @@ function desenharAgulha() {
   for (const q of pistas) q.agulha.style.transform = `translateX(${x}%)`;
   $('monda').lastElementChild.style.transform = $('gonda').lastElementChild.style.transform = `translateX(${x}%)`;
   const t = mm(p); if ($('agora').textContent !== t) $('agora').textContent = t;
+  const ps = atual?.partes, i = ps ? ps.findLastIndex(q => q.t <= p + .05) : -1; if (i !== parteAgora) { const bs = $('blocos').children; bs[parteAgora]?.classList.remove('agora'); bs[i]?.classList.add('agora'); parteAgora = i; }
 }
 
 // ---------- metrônomo ----------
@@ -400,7 +444,9 @@ async function acharBatidas(batidos) {
   } else P = periodo(env, m.info?.bpm);
   m.batidas = seguir(e, P); if (batidos) ajuste.met.mult = 1;
   if (ajuste.met.um == null || batidos) ajuste.met.um = primeiroTempo(m.batidas);
-  avisar(''); montarGrade(); guardarAjuste();
+  // O separador já trouxe os primeiros tempos: escolhe a fase que mais coincide com eles.
+  const uns = m.info?.uns; if (uns?.length > 3 && !batidos) { const n = ajuste.met.comp = [2, 3, 4, 6].includes(m.info.compasso) ? m.info.compasso : ajuste.met.comp, voto = new Array(n).fill(0); for (const u of uns) { let k = 0; m.batidas.forEach((x, i) => { if (Math.abs(x - u) < Math.abs(m.batidas[k] - u)) k = i; }); if (Math.abs(m.batidas[k] - u) < .12) voto[k % n]++; } if (Math.max(...voto) > uns.length * .4) ajuste.met.um = m.batidas[voto.indexOf(Math.max(...voto))]; }
+  avisar(''); montarGrade(); if (m.encaixe) { delete m.encaixe; m.partes = m.partes.map(p => ({ ...p, t: encaixar(p.t) })); mostrarGuia(); } guardarAjuste();
 }
 function montarGrade() {
   const { met } = ajuste, b = atual?.batidas; if (!b?.length) { grade = []; return; }
@@ -448,34 +494,40 @@ function antes(de) {
 function entrada(de, t) { const e = antes(de); if (!e) return t; t += .1; for (const x of e.ev) soar(ctx, mestre, t + atrasoFx() + x.dt, x); return t + e.seg; }
 function desenharGrade() {
   const o = $('monda'), c = o.querySelector('canvas'), w = o.clientWidth, h = o.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (!w || !h) return;
-  c.width = w * d; c.height = h * d; const g = c.getContext('2d'); g.scale(d, d); g.fillStyle = '#f7f1f4';
-  const cheio = grade.length / w > .25; for (const x of grade) { if (cheio && !x.forte) continue; const y = x.forte ? h * .62 : h * .26; g.globalAlpha = x.forte ? 1 : .6; g.fillRect(x.t / dur * w, (h - y) / 2, x.forte ? 2 : 1, y); }
+  c.width = w * d; c.height = h * d; const g = c.getContext('2d'); g.scale(d, d); g.fillStyle = '#afa5ae';
+  const cheio = grade.length / w > .25; for (const x of grade) { if (cheio && !x.forte) continue; const y = x.forte ? h * .8 : h * .35; g.globalAlpha = x.forte ? 1 : .6; g.fillRect(x.t / dur * w, (h - y) / 2, x.forte ? 2 : 1, y); }
 }
 new ResizeObserver(desenharGrade).observe($('monda'));
 function mostrarMet() {
-  const { met } = ajuste; $('mliga').setAttribute('aria-pressed', met.on); $('mliga').textContent = met.on ? 'Ligado' : 'Ligar';
-  $('mvol').hidden = $('monda').hidden = $('metop').hidden = !met.on; $('mvol').value = met.vol; $('mcomp').value = met.comp; $('mcont').checked = met.cont; $('mmeio').disabled = met.mult <= .5; $('mdobro').disabled = met.mult >= 2;
+  const { met } = ajuste; $('mliga').setAttribute('aria-pressed', met.on); $('mliga').textContent = met.on ? 'Ligado' : 'Ligar'; $('mvolv').textContent = met.vol + '%'; mostrarAbas();
+  $('monda').hidden = !met.on; $('mvol').value = met.vol; $('mcomp').value = met.comp; $('mcont').checked = met.cont; $('mmeio').disabled = met.mult <= .5; $('mdobro').disabled = met.mult >= 2;
 }
 const mudarMet = n => { Object.assign(ajuste.met, n); mostrarMet(); montarGrade(); reagendar(); guardarAjuste(); };
 async function ligarMet() { if (!atual || !pistas.length || $('mliga').disabled) return; const on = !ajuste.met.on; if (on && !grade.length) { $('mliga').disabled = true; try { await acharBatidas(); } finally { $('mliga').disabled = false; } } mudarMet({ on }); }
 
 // ---------- partes e voz guia ----------
 const NUM = ['um', 'dois', 'três', 'quatro', 'cinco', 'seis'], ORDINAL = ['Primeira', 'Segunda', 'Terceira', 'Quarta'];
-const CORTES = {"um":[0.2,0.581],"dois":[1.031,0.577],"três":[1.857,0.566],"quatro":[2.673,0.602],"cinco":[3.525,0.656],"seis":[4.432,0.601],"introducao":[5.283,0.909],"estrofe1":[6.442,1.229],"estrofe2":[7.92,1.216],"estrofe3":[9.387,1.237],"estrofe4":[10.873,1.116],"estrofe":[12.239,0.802],"precoro":[13.291,0.737],"coro":[14.278,0.576],"ultimocoro":[15.103,1.022],"ponte":[16.375,0.607],"solo":[17.232,0.53],"instrumental":[18.012,1.027],"interludio":[19.289,0.928],"final":[20.466,0.592],"fim":[21.309,0.54]};
+const VOZES = {"super":{"nome":"Clara (feminina)","arquivo":"voz-super.mp3","cortes":{"um":[0.2,0.238],"dois":[0.688,0.446],"três":[1.384,0.334],"quatro":[1.967,0.24],"cinco":[2.458,0.387],"seis":[3.095,0.447],"introducao":[3.792,0.777],"estrofe1":[4.819,0.878],"estrofe2":[5.948,0.918],"estrofe3":[7.115,0.802],"estrofe4":[8.168,0.833],"estrofe":[9.25,0.658],"precoro":[10.158,0.55],"coro":[10.958,0.355],"ultimocoro":[11.563,0.753],"ponte":[12.565,0.391],"solo":[13.207,0.515],"instrumental":[13.972,0.814],"interludio":[15.036,0.69],"final":[15.976,0.467],"fim":[16.693,0.365]}},"cadu":{"nome":"Cadu (masculina, brasileira)","arquivo":"voz-cadu.mp3","cortes":{"um":[0.2,0.28],"dois":[0.73,0.329],"três":[1.308,0.269],"quatro":[1.827,0.232],"cinco":[2.309,0.466],"seis":[3.025,0.488],"introducao":[3.764,0.849],"estrofe1":[4.863,0.951],"estrofe2":[6.064,1.089],"estrofe3":[7.403,0.995],"estrofe4":[8.648,0.982],"estrofe":[9.88,0.725],"precoro":[10.855,0.564],"coro":[11.669,0.318],"ultimocoro":[12.237,0.774],"ponte":[13.262,0.498],"solo":[14.009,0.443],"instrumental":[14.702,0.794],"interludio":[15.746,0.752],"final":[16.748,0.437],"fim":[17.436,0.187]}},"dii":{"nome":"Dii (feminina, brasileira)","arquivo":"voz-dii.mp3","cortes":{"um":[0.2,0.313],"dois":[0.763,0.388],"três":[1.401,0.338],"quatro":[1.989,0.399],"cinco":[2.638,0.437],"seis":[3.325,0.388],"introducao":[3.963,0.793],"estrofe1":[5.006,0.926],"estrofe2":[6.182,1.025],"estrofe3":[7.457,0.887],"estrofe4":[8.594,0.864],"estrofe":[9.708,0.483],"precoro":[10.441,0.667],"coro":[11.358,0.358],"ultimocoro":[11.966,0.87],"ponte":[13.086,0.468],"solo":[13.804,0.492],"instrumental":[14.546,0.957],"interludio":[15.753,0.863],"final":[16.866,0.437],"fim":[17.553,0.23]}}};
 const PARTE = { introducao: 'Introdução', estrofe: 'Estrofe', precoro: 'Pré-coro', coro: 'Coro', ponte: 'Ponte', solo: 'Solo', instrumental: 'Instrumental', interludio: 'Interlúdio', ultimocoro: 'Último coro', final: 'Final', fim: 'Fim' };
 const CORPARTE = { introducao: '#9fd4e8', estrofe: '#c5b7c1', precoro: '#f0c9a0', coro: '#f6be3b', ultimocoro: '#f6be3b', ponte: '#f093bb', solo: '#e8a24c', instrumental: '#8fd3c9', interludio: '#8fd3c9', final: '#9fd4e8', fim: '#f7f1f4' };
-let voz = null, vozPronta = null, parteSel = null;
-const carregarVoz = () => vozPronta ??= fetch('voz-guia.mp3').then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => motor().decodeAudioData(b)).then(b => { voz = b; }).catch(e => { console.warn(e); vozPronta = null; avisar('Não consegui carregar a voz guia. Confira a internet.', 6000); });
+let voz = null, vozPronta = null, parteSel = null, parteAgora = -1, minha = {};
+const vozes = {}, vozPadrao = () => { let v = ''; try { v = localStorage.getItem('multipista-voz') || ''; } catch {} return v; };
+const vozAtual = () => { const v = ajuste.guia.voz || vozPadrao(); return v === 'minha' || VOZES[v] ? v : Object.keys(VOZES)[0]; }, base = () => VOZES[vozAtual()] ? vozAtual() : Object.keys(VOZES)[0];
+const corteDe = f => { const m = vozAtual() === 'minha' && minha[f]; return m ? [0, m.duration, m] : [...VOZES[base()].cortes[f], vozes[base()]]; };
+async function carregarVoz() {
+  const id = base(); if (!vozes[id]) { try { const x = await fetch(VOZES[id].arquivo); if (!x.ok) throw 0; vozes[id] = await motor().decodeAudioData(await x.arrayBuffer()); } catch (e) { console.warn(e); avisar('Não consegui carregar a voz guia. Confira a internet.', 6000); return; } }
+  voz = vozes[id];
+}
 function falar(c, dest, t, x) {
-  const [ini, d] = CORTES[x.fala], n = x.per && NUM.includes(x.fala) ? Math.min(d, x.per / (ajuste.vel / 100) * .98) : d, s = c.createBufferSource(), g = c.createGain(), v = (ajuste.guia.vol / 100) ** 2;
-  s.buffer = voz; g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + Math.max(0, n - .03)); g.gain.linearRampToValueAtTime(0, t + n); s.connect(g).connect(dest); s.start(t, ini, n); return { s, g, t };
+  const [ini, d, buf] = corteDe(x.fala), n = x.per && NUM.includes(x.fala) ? Math.min(d, x.per / (ajuste.vel / 100) * .98) : d, s = c.createBufferSource(), g = c.createGain(), v = (ajuste.guia.vol / 100) ** 2;
+  s.buffer = buf; g.gain.setValueAtTime(v, t); g.gain.setValueAtTime(v, t + Math.max(0, n - .03)); g.gain.linearRampToValueAtTime(0, t + n); s.connect(g).connect(dest); s.start(t, ini, n); return { s, g, t };
 }
 const nomeParte = p => { if (p.k !== 'estrofe') return [PARTE[p.k], p.k]; const i = atual.partes.filter(q => q.k === 'estrofe').indexOf(p); return i < 4 ? [ORDINAL[i] + ' estrofe', 'estrofe' + (i + 1)] : ['Estrofe', 'estrofe']; };
 // Falas de cada parte: o nome no começo do compasso anterior e, depois dele, os números que ainda couberem.
 function deixas() {
   const r = ajuste.vel / 100, n = ajuste.met.comp > 1 ? ajuste.met.comp : 4, out = [];
   for (const p of atual?.partes || []) {
-    const fala = nomeParte(p)[1], d = CORTES[fala][1];
+    const fala = nomeParte(p)[1], d = corteDe(fala)[1];
     if (!grade.length) { out.push({ t: p.t - (d + .5) * r, fala, dono: p.t, per: .5 }); continue; }
     const i = grade.reduce((m, x, j) => Math.abs(x.t - p.t) < Math.abs(grade[m].t - p.t) ? j : m, 0), per = i > 0 ? grade[i].t - grade[i - 1].t : passo(p.t);
     const em = j => grade[i - j] ? grade[i - j].t : grade[0].t - (j - i) * per, comp = Math.max(1, Math.ceil(1.7 * r / (n * per))), ini = em(comp * n);
@@ -485,13 +537,13 @@ function deixas() {
 }
 const encaixar = t => { if (!grade.length) return t; const f = grade.filter(x => x.forte), perto = v => v.reduce((m, x) => Math.abs(x.t - t) < Math.abs(m.t - t) ? x : m, v[0]), a = f.length && perto(f); return a && Math.abs(a.t - t) <= passo(t) * 1.6 ? a.t : perto(grade).t; };
 function desenharPartes() {
-  const ps = atual?.partes || [], c = $('blocos'); c.replaceChildren(); $('semparte').hidden = !!ps.length;
-  ps.forEach((p, i) => { const b = document.createElement('button'), fim = ps[i + 1]?.t ?? dur, nome = nomeParte(p)[0]; b.textContent = p.k === 'estrofe' ? `${ps.filter(q => q.k === 'estrofe').indexOf(p) + 1}ª estrofe` : nome; b.setAttribute('aria-label', nome); b.title = `${nome}, ${mm(p.t)}`; b.style.left = p.t / dur * 100 + '%'; b.style.width = `calc(${Math.max(0, fim - p.t) / dur * 100}% - 2px)`; b.style.setProperty('--b', CORPARTE[p.k]); b.setAttribute('aria-current', p === parteSel); b.onclick = e => { e.stopPropagation(); parteSel = p; ir(p.t); mostrarGuia(); }; c.append(b); });
+  const ps = atual?.partes || [], c = $('blocos'); c.replaceChildren(); parteAgora = -1; $('semparte').hidden = !!ps.length;
+  ps.forEach((p, i) => { const b = document.createElement('button'), fim = ps[i + 1]?.t ?? dur, nome = nomeParte(p)[0]; b.textContent = p.k === 'estrofe' ? `${ps.filter(q => q.k === 'estrofe').indexOf(p) + 1}ª estrofe` : nome; b.setAttribute('aria-label', nome); b.title = `${nome}, ${mm(p.t)}`; b.style.left = p.t / dur * 100 + '%'; b.style.width = `calc(${Math.max(0, fim - p.t) / dur * 100}% - 2px)`; b.style.setProperty('--b', CORPARTE[p.k]); b.setAttribute('aria-current', p === parteSel); b.onclick = e => { e.stopPropagation(); parteSel = p; $('gtipo').value = p.k; ir(p.t); mostrarGuia(); desenharAgulha(); }; c.append(b); });
 }
 function mostrarGuia() {
   const { guia } = ajuste, ps = atual?.partes || []; if (!ps.includes(parteSel)) parteSel = null;
-  $('gliga').setAttribute('aria-pressed', guia.on); $('gliga').textContent = guia.on ? 'Voz ligada' : 'Voz guia'; $('gvol').hidden = !guia.on; $('gvol').value = guia.vol;
-  for (const i of ['gsel', 'gtroca', 'gmove', 'gapaga']) $(i).hidden = !parteSel; if (parteSel) $('gsel').textContent = nomeParte(parteSel)[0] + ':'; desenharPartes();
+  $('gliga').setAttribute('aria-pressed', guia.on); $('gliga').textContent = guia.on ? 'Ligada' : 'Ligar'; $('gvol').value = guia.vol; $('gvolv').textContent = guia.vol + '%'; $('gvoz').value = vozAtual(); $('minha').hidden = vozAtual() !== 'minha'; mostrarAbas(); $('gdica').hidden = !!parteSel;
+  for (const i of ['gsel', 'gtroca', 'gmove', 'gapaga', 'giguais']) $(i).hidden = !parteSel; if (parteSel) $('gsel').textContent = nomeParte(parteSel)[0] + ':'; desenharPartes();
 }
 function mudarPartes(f) { atual.partes = f([...(atual.partes || [])]).sort((a, b) => a.t - b.t); mostrarGuia(); reagendar(); guardarAjuste(); }
 const comBatidas = async () => { if (!grade.length) await acharBatidas(); return grade.length; };
@@ -499,40 +551,73 @@ async function marcarParte() {
   if (!pistas.length) return; const t0 = ouvido(), k = $('gtipo').value; await comBatidas(); const t = encaixar(t0), p = { t, k };
   mudarPartes(v => [...v.filter(x => Math.abs(x.t - t) > .3), p]); parteSel = p; mostrarGuia(); avisar(`${nomeParte(p)[0]} marcada em ${mm(t)}.`, 2500);
 }
-async function ligarGuia() { if (!pistas.length) return; const on = !ajuste.guia.on; ajuste.guia.on = on; mostrarGuia(); if (on) { await carregarVoz(); if (!voz) { ajuste.guia.on = false; return mostrarGuia(); } if (atual.partes?.length) await comBatidas(); else avisar('Marque as partes em Editar, ou toque em Sugerir partes, para a voz saber o que dizer.', 7000); } reagendar(); guardarAjuste(); }
+async function ligarGuia() { if (!pistas.length) return; const on = !ajuste.guia.on; ajuste.guia.on = on; mostrarGuia(); if (on) { await carregarVoz(); if (!voz) { ajuste.guia.on = false; return mostrarGuia(); } if (atual.partes?.length) await comBatidas(); else avisar('Falta marcar as partes, para a voz saber o que dizer.', 7000, ['Marcar', () => sugerir()]); } reagendar(); guardarAjuste(); }
 
-// Sugere as partes comparando harmonia, energia e presença de voz, compasso a compasso.
+// Acha as partes comparando harmonia, energia e presença de voz, batida a batida.
 async function sugerir() {
-  if (!pistas.length) return; if (atual.partes?.length) { const v = atual.partes, m = atual; avisar('Partes trocadas pela sugestão. Confira e corrija.', 9000, ['Desfazer', () => { if (m === atual) mudarPartes(() => v); }]); } else avisar('Ouvindo a música…');
-  const g = geracao; if (!await comBatidas() || g !== geracao) return; await new Promise(r => setTimeout(r, 20));
-  const ps = analisarPartes(); if (!ps.length) return avisar('Não consegui achar as partes desta música. Marque em Editar.', 7000);
-  const havia = !!atual.partes?.length; mudarPartes(() => ps); if (!havia) avisar('Sugestão pronta. Confira e corrija o que estiver errado em Editar.', 8000);
+  if (!pistas.length) return; const m = atual, g = geracao, v = m.partes, doSeparador = partesDe(m.info?.partes);
+  avisar('Ouvindo a música…'); if (!await comBatidas() || g !== geracao) return; await new Promise(r => setTimeout(r, 20));
+  const ps = doSeparador.length ? doSeparador.map(p => ({ ...p, t: encaixar(p.t) })) : analisarPartes(true); if (!ps.length) return avisar('Não consegui achar as partes desta música. Marque uma a uma em Editar.', 7000);
+  mudarPartes(() => ps); avisar('Partes marcadas. Confira e corrija o que estiver errado.', 9000, v?.length ? ['Desfazer', () => { if (m === atual) mudarPartes(() => v); }] : null);
 }
-function analisarPartes() {
-  const sr = ctx.sampleRate, n = ajuste.met.comp > 1 ? ajuste.met.comp : 4, bs = grade.filter((x, i) => ajuste.met.comp > 1 ? x.forte : i % 4 === 0).map(x => x.t).filter(t => t < dur - .3), N = 8192, Q = bs.length; if (Q < 8) return [];
-  const eVoz = p => tipo(p.pai || p.nome) === 'voz' && !/apoio|back/i.test(p.nome), vz = pistas.filter(eVoz).flatMap(canais), rt = pistas.filter(p => p.rit).flatMap(canais), hm = pistas.filter(p => !p.rit && !eVoz(p)).flatMap(canais);
-  const nivel = (cs, a, b) => { let s = 0; for (const c of cs) for (let i = a; i < b && i < c.length; i += 5) s += c[i] * c[i]; return Math.sqrt(s * 5 / Math.max(1, b - a)); };
-  const B = bs.map((t, i) => { const a = Math.round(t * sr), b = Math.round((bs[i + 1] ?? Math.min(dur, t + n * passo(t))) * sr), cr = []; for (let m = 0; m < 2; m++) { const re = new Float64Array(N), im = new Float64Array(N), v = new Float64Array(12), o = a + Math.round((b - a) * (m * .5 + .06)); for (const c of hm.length ? hm : vz) for (let k = 0; k < N && o + k < c.length; k++) re[k] += c[o + k] * (.5 - .5 * Math.cos(2 * Math.PI * k / N)); fft(re, im); for (let k = Math.ceil(60 * N / sr); k < 1500 * N / sr; k++) v[((Math.round(12 * Math.log2(k * sr / N / 440)) % 12) + 12) % 12] += Math.hypot(re[k], im[k]); const q = Math.hypot(...v) || 1; cr.push(...v.map(x => x / q)); } return { v: nivel(vz, a, b), r: nivel(rt, a, b), h: nivel(hm, a, b), cr }; });
-  const mx = k => Math.max(...B.map(b => b[k])) || 1, M = { v: mx('v'), r: mx('r'), h: mx('h') }, db = (x, m) => Math.max(0, 1 + 20 * Math.log10(x / m + 1e-6) / 30), tot = B.map(b => Math.hypot(b.v, b.r, b.h)), mt = Math.max(...tot);
-  const F = B.map((b, i) => ({ v: b.v > M.v * .12 && vz.length ? 1 : 0, r: db(b.r, M.r), h: db(b.h, M.h), e: db(tot[i], mt), cr: b.cr }));
-  const media = (a, b, k) => { let s = 0; for (let i = a; i < b; i++) s += F[i][k]; return s / Math.max(1, b - a); }, cos = (x, y) => x.reduce((s, v, i) => s + v * y[i], 0) / 2, soma = (a, b) => { const o = new Array(24).fill(0); for (let i = a; i < b; i++) F[i].cr.forEach((v, k) => o[k % 12] += v); const q = Math.hypot(...o) || 1; return o.map(v => v / q); };
-  let i0 = F.findIndex(f => f.e > .15), i1 = Q; if (i0 < 0) return []; while (i1 > i0 + 1 && F[i1 - 1].e < .12) i1--;
-  // Fronteiras: onde os 4 compassos seguintes mais diferem dos 4 anteriores.
-  const nov = F.map((_, i) => { if (i < i0 + 2 || i > i1 - 2) return 0; const a = Math.max(i0, i - 4), b = Math.min(i1, i + 4), d = k => Math.abs(media(a, i, k) - media(i, b, k)), c1 = soma(a, i), c2 = soma(i, b); return .9 * d('v') + .9 * d('r') + .7 * d('h') + 1.1 * d('e') + 1.6 * (1 - c1.reduce((s, v, k) => s + v * c2[k], 0)) + ((i - i0) % 8 === 0 ? .1 : (i - i0) % 4 === 0 ? .06 : (i - i0) % 2 ? -.08 : 0); });
-  const cand = nov.map((v, i) => [v, i]).filter(([v, i]) => v > .2 && v >= (nov[i - 1] ?? 0) && v >= (nov[i + 1] ?? 0)).sort((a, b) => b[0] - a[0]), cor = [i0, i1]; for (const [, i] of cand) if (cor.every(c => Math.abs(c - i) >= (c === i0 ? 2 : 4))) cor.push(i); cor.sort((a, b) => a - b);
-  let S = cor.slice(0, -1).map((a, i) => ({ a, b: cor[i + 1] })).map(s => ({ ...s, v: media(s.a, s.b, 'v'), e: media(s.a, s.b, 'e'), h: media(s.a, s.b, 'h'), r: media(s.a, s.b, 'r') }));
-  const igual = (x, y) => { const q = Math.min(x.b - x.a, y.b - y.a, 8); let s = 0; for (let i = 0; i < q; i++) s += cos(F[x.a + i].cr, F[y.a + i].cr); return s / q - .9 * Math.abs(x.e - y.e) - .3 * Math.abs(x.r - y.r); };
-  const cant = S.filter(s => s.v >= .4), G = []; for (const s of cant) { const g = G.map(g => [g, Math.max(...g.map(x => igual(x, s)))]).sort((a, b) => b[1] - a[1])[0]; if (g && g[1] > .8) g[0].push(s); else G.push([s]); }
-  const forca = g => g.reduce((s, x) => s + x.e, 0) / g.length + (g.length > 1 ? .22 : 0) - (g[0] === cant[0] && G.length > 1 ? .12 : 0), coro = G.length > 1 ? G.reduce((a, b) => forca(b) > forca(a) ? b : a) : null;
-  for (const s of S) {
-    const g = G.find(g => g.includes(s)), pc = coro?.[0].a ?? 1e9;
-    if (!g) s.k = s === S[0] ? 'introducao' : s === S.at(-1) ? 'final' : s.b - s.a <= 4 ? 'interludio' : 'instrumental';
-    else if (g === coro) s.k = 'coro'; else if (g[0].a < pc || g.length > 1) s.k = 'estrofe'; else s.k = 'ponte';
+const partesDe = v => Array.isArray(v) ? v.filter(p => p && Number.isFinite(p.t) && p.t >= 0 && PARTE[p.k]).map(p => ({ t: p.t, k: p.k })).slice(0, 200) : [];
+// Retrato de cada batida: quanto há de voz, bateria e harmonia, e quais notas soam.
+function batidasOuvidas() {
+  const sr = ctx.sampleRate, N = 8192, ts = grade.map(x => x.t).filter(t => t < dur - .15), eVoz = p => tipo(p.pai || p.nome) === 'voz' && !/apoio|back/i.test(p.nome);
+  const vz = pistas.filter(eVoz).flatMap(canais), rt = pistas.filter(p => p.rit).flatMap(canais), hm = pistas.filter(p => !p.rit && !eVoz(p)).flatMap(canais), nivel = (cs, a, b) => { let s = 0; for (const c of cs) for (let i = a; i < b && i < c.length; i += 5) s += c[i] * c[i]; return s * 5 / Math.max(1, b - a); };
+  const re = new Float64Array(N), im = new Float64Array(N), jan = Float32Array.from({ length: N }, (_, k) => .5 - .5 * Math.cos(2 * Math.PI * k / N)), nota = Array.from({ length: N / 2 }, (_, k) => k ? ((Math.round(12 * Math.log2(k * sr / N / 440)) % 12) + 12) % 12 : 0);
+  const X = ts.map((t, i) => { const a = Math.round(t * sr), b = Math.round((ts[i + 1] ?? Math.min(dur, t + passo(t))) * sr), v = new Float64Array(12), o = a + Math.round(.03 * sr); re.fill(0); im.fill(0); for (const c of hm.length ? hm : vz) for (let k = 0; k < N && o + k < c.length; k++) re[k] += c[o + k] * jan[k]; fft(re, im); for (let k = Math.ceil(60 * N / sr); k < 1500 * N / sr; k++) v[nota[k]] += Math.hypot(re[k], im[k]); return { t, v: nivel(vz, a, b), r: nivel(rt, a, b), h: nivel(hm, a, b), cr: v }; });
+  return { X, temVoz: vz.length > 0 };
+}
+function compassos({ X, temVoz }, n, fase) {
+  const bs = [], B = []; for (let i = fase; i + Math.ceil(n / 2) <= X.length; i += n) { const g = X.slice(i, i + n), s = k => Math.sqrt(g.reduce((a, b) => a + b[k], 0) / g.length), cr = [], q = Math.ceil(g.length / 2); for (const p of [g.slice(0, q), g.slice(q)]) { const v = new Array(12).fill(0); for (const x of p) x.cr.forEach((y, k) => v[k] += y); const m = Math.hypot(...v) || 1; cr.push(...v.map(y => y / m)); } bs.push(g[0].t); B.push({ v: s('v'), r: s('r'), h: s('h'), cr }); }
+  const mx = k => Math.max(1e-9, ...B.map(b => b[k])), M = { v: mx('v'), r: mx('r'), h: mx('h') }, db = (x, m) => Math.max(0, 1 + 20 * Math.log10(x / m + 1e-6) / 30), tot = B.map(b => Math.hypot(b.v, b.r, b.h)), mt = Math.max(1e-9, ...tot);
+  return { bs, F: B.map((b, i) => ({ v: b.v > M.v * .12 && temVoz ? 1 : 0, r: db(b.r, M.r), h: db(b.h, M.h), e: db(tot[i], mt), cr: b.cr })) };
+}
+const mediaDe = (F, a, b, k) => { let s = 0; for (let i = a; i < b; i++) s += F[i][k]; return s / Math.max(1, b - a); }, cosCr = (x, y) => x.reduce((s, v, i) => s + v * y[i], 0) / 2;
+const parecido = (F, a, b, q) => { let s = 0; for (let i = 0; i < q; i++) s += cosCr(F[a + i].cr, F[b + i].cr); const d = k => Math.abs(mediaDe(F, a, a + q, k) - mediaDe(F, b, b + q, k)); return s / q - .9 * d('e') - .3 * d('r'); };
+function novidade(F, i0, i1) {
+  const soma = (a, b) => { const o = new Array(12).fill(0); for (let i = a; i < b; i++) F[i].cr.forEach((v, k) => o[k % 12] += v); const q = Math.hypot(...o) || 1; return o.map(v => v / q); };
+  return F.map((_, i) => { if (i < i0 + 1 || i > i1 - 2) return 0; let t = 0; for (const w of [2, 4]) { const a = Math.max(i0, i - w), b = Math.min(i1, i + w), d = k => Math.abs(mediaDe(F, a, i, k) - mediaDe(F, i, b, k)), x = soma(a, i), y = soma(i, b); t += (w === 4 ? .65 : .35) * (.9 * d('v') + .9 * d('r') + .7 * d('h') + 1.1 * d('e') + 1.6 * (1 - x.reduce((s, v, k) => s + v * y[k], 0))); } return t; });
+}
+// Escolhe o conjunto de fronteiras que melhor equilibra mudança na música e tamanhos de frase comuns (4, 8, 16 compassos).
+function fronteiras(nov, i0, i1) {
+  const L = i1 - i0, tam = n => (n % 8 === 0 ? .14 : n % 4 === 0 ? .08 : n % 2 ? -.16 : 0) - (n > 24 ? .02 * (n - 24) : 0), P = new Float64Array(L + 1).fill(-1e9), de = new Int32Array(L + 1); P[0] = 0;
+  for (let i = 2; i <= L; i++) for (let j = 0; j < i; j++) { const n = i - j; if (P[j] < -1e8 || n < (j === 0 ? 2 : 4)) continue; const q = P[j] + tam(n) + (i < L ? nov[i0 + i] - .3 : 0); if (q > P[i]) { P[i] = q; de[i] = j; } }
+  const c = []; if (P[L] < -1e8) return [i0, i1]; for (let i = L; i > 0; i = de[i]) c.push(i0 + i); c.push(i0); return c.reverse();
+}
+function analisarPartes(acertarUm) {
+  const n = ajuste.met.comp > 1 ? ajuste.met.comp : 4, Z = batidasOuvidas(); if (Z.X.length < n * 8) return [];
+  const limites = F => { let a = F.findIndex(f => f.e > .15), b = F.length; if (a < 0) return null; while (b > a + 1 && F[b - 1].e < .12) b--; return [a, b]; };
+  const daVez = grade.findIndex(x => x.forte), atualF = ajuste.met.comp > 1 && daVez >= 0 ? daVez % n : 0, testar = f => { const c = compassos(Z, n, f), l = limites(c.F); if (!l) return null; const nov = novidade(c.F, ...l), cor = fronteiras(nov, ...l); return { ...c, l, nov, cor, nota: cor.slice(1, -1).reduce((s, i) => s + nov[i], 0) / Math.max(1, cor.length - 2) }; };
+  let R = testar(atualF), fase = atualF; if (!R) return [];
+  // O 1 é onde os acordes costumam trocar e onde as partes começam. Se outra batida cumpre isso bem melhor, o 1 marcado está errado.
+  if (acertarUm && !ajuste.met.umMeu) {
+    const uni = v => { const m = Math.hypot(...v) || 1; return Array.from(v, x => x / m); }, cr = Z.X.map(x => uni(x.cr)), forte = Math.max(...Z.X.map(x => x.h)), troca = f => { let s = 0, q = 0; for (let i = f || n; i < cr.length; i += n) if (Math.min(Z.X[i].h, Z.X[i - 1].h) > forte * .001) { s += 1 - cosCr(cr[i], cr[i - 1]) * 2; q++; } return s / Math.max(1, q); };
+    const T = Array.from({ length: n }, (_, f) => ({ f, r: f === atualF ? R : testar(f), tr: troca(f) })).filter(x => x.r), mn = Math.max(1e-9, ...T.map(x => x.r.cor.length > 3 ? x.r.nota : 0)), mt = Math.max(.08, ...T.map(x => x.tr)), pt = x => (x.r.cor.length > 3 ? x.r.nota / mn : 0) + x.tr / mt, eu = T.find(x => x.f === atualF), top = T.reduce((x, y) => pt(y) > pt(x) ? y : x);
+    if (top !== eu && pt(top) > pt(eu) + .15) { R = top.r; fase = top.f; }
   }
+  if (fase !== atualF) mudarMet({ um: Z.X[fase].t });
+  const { F, bs, l: [i0, i1], cor } = R, media = (a, b, k) => mediaDe(F, a, b, k);
+  let S = cor.slice(0, -1).map((a, i) => ({ a, b: cor[i + 1] })).map(s => ({ ...s, v: media(s.a, s.b, 'v'), e: media(s.a, s.b, 'e'), r: media(s.a, s.b, 'r') }));
+  const igual = (x, y) => parecido(F, x.a, y.a, Math.min(x.b - x.a, y.b - y.a, 8)), cant = S.filter(s => s.v >= .4), G = [];
+  for (const s of cant) { const g = G.map(g => [g, Math.max(...g.map(x => igual(x, s)))]).sort((a, b) => b[1] - a[1])[0]; if (g && g[1] > .8) g[0].push(s); else G.push([s]); }
+  const forca = g => g.reduce((s, x) => s + x.e, 0) / g.length + (g.length > 1 ? .22 : 0) - (g[0] === cant[0] && G.length > 1 ? .12 : 0), coro = G.length > 1 ? G.reduce((a, b) => forca(b) > forca(a) ? b : a) : null;
+  for (const s of S) { const g = G.find(g => g.includes(s)), pc = coro?.[0].a ?? 1e9; if (!g) s.k = s === S[0] ? 'introducao' : s === S.at(-1) ? 'final' : s.b - s.a <= 4 ? 'interludio' : 'instrumental'; else if (g === coro) s.k = 'coro'; else if (s === S.at(-1) && g.length === 1 && s.b - s.a <= 4) s.k = 'final'; else if (g[0].a < pc || g.length > 1) s.k = 'estrofe'; else s.k = 'ponte'; }
   // Trecho curto cantado que sempre desemboca no coro, depois de uma estrofe, é pré-coro.
   for (const g of G) if (g !== coro && g[0] !== cant[0] && g.every(s => { const i = S.indexOf(s); return s.b - s.a <= 8 && S[i + 1]?.k === 'coro' && S[i - 1]?.k === 'estrofe'; })) g.forEach(s => s.k = 'precoro');
-  S = S.filter((s, i) => !i || s.k !== S[i - 1].k || s.k === 'coro' && S[i - 1].b - S[i - 1].a >= 8 && false);
+  S = S.filter((s, i) => !i || s.k !== S[i - 1].k);
   const ps = S.map(s => ({ t: bs[s.a], k: s.k })), u = bs[i1 - 1]; if (u - ps.at(-1).t > 1.5) ps.push({ t: u, k: 'fim' }); return ps;
+}
+// A pessoa acerta uma parte e o app procura as repetições dela no resto da música.
+async function acharIguais() {
+  const p = parteSel, v = atual.partes, m = atual; if (!p || !await comBatidas()) return; avisar('Procurando trechos iguais…'); await new Promise(r => setTimeout(r, 20));
+  const n = ajuste.met.comp > 1 ? ajuste.met.comp : 4, f = grade.findIndex(x => x.forte), { F, bs } = compassos(batidasOuvidas(), n, f < 0 ? 0 : f % n), pos1 = t => bs.reduce((q, x, i) => Math.abs(x - t) < Math.abs(bs[q] - t) ? i : q, 0);
+  const a = pos1(p.t), prox = v[v.indexOf(p) + 1], tam = Math.max(2, (prox ? pos1(prox.t) : bs.length) - a), q = Math.min(8, tam), nota = bs.map((_, i) => i + q <= bs.length && Math.abs(i - a) >= Math.min(tam, 4) ? parecido(F, a, i, q) : 0), achados = [];
+  for (const [i, x] of nota.map((x, i) => [i, x]).sort((x, y) => y[1] - x[1])) { if (x < .84) break; if (achados.every(j => Math.abs(j - i) >= q) && (i + q <= a || i >= a + tam)) achados.push(i); }
+  if (!achados.length) return avisar(`Não achei outro trecho igual a ${nomeParte(p)[0]}.`, 6000);
+  const c = passo(p.t) * n; mudarPartes(w => { for (const i of achados) { const t = bs[i], junto = w.find(x => x !== p && Math.abs(x.t - t) <= c * 1.1); if (junto) { junto.k = p.k; junto.t = t; } else w.push({ t, k: p.k }); } return w.map(x => x); });
+  avisar(`${achados.length === 1 ? 'Achei 1 trecho igual' : `Achei ${achados.length} trechos iguais`}. Confira os lugares.`, 9000, ['Desfazer', () => { if (m === atual) mudarPartes(() => v); }]);
 }
 
 // ---------- pistas ----------
@@ -544,17 +629,17 @@ function picos(buf, n = 1600) {
 }
 function desenharOnda(p) {
   const c = p.onda.querySelector('canvas'), w = p.onda.clientWidth, h = p.onda.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (!w || !h) return;
-  c.width = w * d; c.height = h * d; const g = c.getContext('2d'); g.scale(d, d); g.fillStyle = 'rgba(29,20,27,.82)';
+  c.width = w * d; c.height = h * d; const g = c.getContext('2d'); g.scale(d, d); g.fillStyle = getComputedStyle(p.onda).color;
   const n = Math.floor(w / 3), mx = p.max || 1;
-  for (let i = 0; i < n; i++) { let m = 0; const a = Math.floor(i / n * p.picos.length), b = Math.max(a + 1, Math.floor((i + 1) / n * p.picos.length)); for (let j = a; j < b; j++) m = Math.max(m, p.picos[j]); const y = Math.max(1, (m / mx) ** .8 * (h * .84)); g.fillRect(i * 3, (h - y) / 2, 2, y); }
+  for (let i = 0; i < n; i++) { let m = 0; const a = Math.floor(i / n * p.picos.length), b = Math.max(a + 1, Math.floor((i + 1) / n * p.picos.length)); for (let j = a; j < b; j++) m = Math.max(m, p.picos[j]); const y = Math.max(1, (m / mx) ** .8 * (h * .8)); g.fillRect(i * 3, (h - y) / 2, 2, y); }
 }
 function montar() {
   $('pistas').replaceChildren(); obs.disconnect();
   const mx = Math.max(...pistas.map(p => p.picos.reduce((a, b) => Math.max(a, b), 0)));
   pistas.forEach((p, i) => {
     const el = p.el = document.createElement('section'), cor = COR[tipo(p.pai || p.nome)] || EXTRA[i % 6], irma = pistas.slice(0, i).filter(q => tipo(q.pai || q.nome) === tipo(p.pai || p.nome)).length; el.className = 'pista';
-    el.style.setProperty('--cor', irma ? `color-mix(in srgb, ${cor} ${irma % 2 ? 68 : 82}%, ${irma % 2 ? '#fff' : '#1d141b'})` : cor);
-    el.innerHTML = '<div class="ctl"><b></b><button class="mais" aria-expanded="false">⋯</button><button class="m">M</button><button class="s">S</button><input type="range" min="0" max="120" step="1"></div><div class="onda"><canvas></canvas><div class="trecho" hidden></div><div class="agulha"></div></div>';
+    el.style.setProperty('--cor', irma ? `color-mix(in srgb, ${cor} ${irma % 2 ? 68 : 82}%, ${irma % 2 ? '#fff' : '#5a4a58'})` : cor);
+    el.innerHTML = '<div class="ctl"><b></b><button class="mais" aria-expanded="false"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 5h6M12 5h4M2 13h3M9 13h7"/><circle cx="10" cy="5" r="2"/><circle cx="7" cy="13" r="2"/></svg></button><button class="m">M</button><button class="s">S</button><input type="range" min="0" max="120" step="1"></div><div class="onda"><canvas></canvas><div class="trecho" hidden></div><div class="agulha"></div></div>';
     const r = rotulo(p); el.setAttribute('aria-label', r); el.querySelector('b').textContent = r; el.querySelector('b').title = r;
     const [mais, m, s] = el.querySelectorAll('button'), v = el.querySelector('input');
     m.setAttribute('aria-label', 'Silenciar ' + r); s.setAttribute('aria-label', 'Só ' + r); v.setAttribute('aria-label', 'Volume de ' + r); v.value = p.vol;
@@ -569,18 +654,38 @@ function montar() {
   });
 }
 // ---------- dividir, renomear, adicionar ----------
-let menuDe = null;
-function fecharMenu() { document.querySelector('.menu')?.remove(); menuDe?.el?.querySelector('.mais').setAttribute('aria-expanded', false); menuDe = null; }
+let menuDe = null, painel = null;
+function abrirGaveta(nome, titulo) {
+  if (painel === nome && nome !== 'faixa') return fecharGaveta(); fecharGaveta(); painel = nome; $('gaveta').hidden = false; $('gaveta').scrollTop = 0;
+  for (const d of document.querySelectorAll('.painel')) { d.hidden = d.dataset.p !== nome; if (!d.hidden) $('gtitulo').textContent = titulo || d.dataset.t; }
+  for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-expanded', b.dataset.g === nome);
+  if (nome === 'baixar') listarFaixas(); if (nome === 'projeto') $('ppronto').hidden = true;
+}
+function fecharGaveta() { painel = null; $('gaveta').hidden = true; for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-expanded', false); menuDe?.el?.querySelector('.mais').setAttribute('aria-expanded', false); menuDe = null; }
+const fecharMenu = () => { if (painel === 'faixa') fecharGaveta(); };
+// Controles deslizantes de som, os mesmos para uma faixa e para o som geral.
+const db = v => (v > 0 ? '+' : '') + v + ' dB', pc = v => v + '%', FADERS = { geral: ['Volume', 0, 120, pc, 100], g: ['Grave', -12, 12, db, 0], m: ['Médio', -12, 12, db, 0], a: ['Agudo', -12, 12, db, 0], rev: ['Reverb', 0, 100, pc, 0], eco: ['Eco', 0, 100, pc, 0], pan: ['Lado', -100, 100, v => v ? (v < 0 ? 'Esq. ' : 'Dir. ') + Math.abs(v) : 'Centro', 0] };
+function faders(onde, chaves, ler, mudar) {
+  $(onde).replaceChildren(...chaves.map(k => { const [nome, a, b, f, zero] = FADERS[k], l = document.createElement('label'), i = document.createElement('input'), o = document.createElement('output'); i.type = 'range'; i.id = onde + '-' + k; i.min = a; i.max = b; i.step = k === 'pan' ? 5 : 1; i.value = ler(k); o.textContent = f(ler(k)); i.oninput = () => { o.textContent = f(+i.value); mudar(k, +i.value); }; i.ondblclick = () => { i.value = zero; i.oninput(); }; l.append(nome, i, o); return l; }));
+}
+function mostrarSom() {
+  if (painel !== 'geral' || !$('fgeral').contains(document.activeElement)) faders('fgeral', ['geral', 'g', 'm', 'a', 'rev'], k => k === 'geral' ? ajuste.geral : ajuste.som[k], (k, v) => { if (k === 'geral') { ajuste.geral = v; mestre.gain.setTargetAtTime((v / 100) ** 2, ctx.currentTime, .02); } else { ajuste.som[k] = v; geral.por(ajuste.som); } mostrarAbas(); guardarAjuste(); });
+  $('amb').value = ajuste.som.amb; mostrarAbas();
+}
+function mostrarAbas() {
+  const on = { loop: ajuste.a != null, met: ajuste.met.on, voz: ajuste.guia.on, tempo: comFx(), geral: ajuste.geral !== 100 || ['g', 'm', 'a', 'rev'].some(k => ajuste.som[k]) };
+  for (const b of $('abas').children) b.classList.toggle('ativa', !!on[b.dataset.g]);
+}
 function abrirMenu(p) {
-  const era = menuDe === p; fecharMenu(); if (era) return; menuDe = p; p.el.querySelector('.mais').setAttribute('aria-expanded', true);
-  const d = document.createElement('div'); d.className = 'menu'; const bt = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; d.append(b); };
+  if (menuDe === p) return fecharGaveta(); abrirGaveta('faixa', rotulo(p)); menuDe = p; p.el.querySelector('.mais').setAttribute('aria-expanded', true);
+  const mudou = () => { p.canal.por(p.som); p.el.querySelector('.mais').classList.toggle('usa', mexido(p.som)); guardarAjuste(); }, desenhar = () => faders('ffaixa', ['g', 'm', 'a', 'rev', 'eco', 'pan'], k => p.som[k], (k, v) => { p.som[k] = v; mudou(); }); desenhar();
+  const d = $('acoesf'); d.replaceChildren(); const bt = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.onclick = f; d.append(b); };
+  bt('Zerar som', () => { p.som = { ...SOM0 }; mudou(); desenhar(); }); bt('Baixar esta faixa', () => baixarFaixas([p], 'original'));
   if (p.pai) bt('Juntar de volta', () => juntar(p));
   else if (p.buf.numberOfChannels > 1) { bt('Dividir em 2: esquerda e direita', () => dividir(p, 'lr')); bt('Dividir em 3: esquerda, centro e direita', () => dividir(p, 'lcr')); }
-  const n = document.createElement('input'); n.type = 'text'; n.id = 'novonome'; n.maxLength = 40; n.value = rotulo(p); n.setAttribute('aria-label', 'Nome da faixa');
+  const n = document.createElement('input'); n.type = 'text'; n.id = 'novonome'; n.maxLength = 40; n.value = rotulo(p); n.style.width = '180px'; n.setAttribute('aria-label', 'Nome da faixa');
   const dar = () => { const v = n.value.trim(); atual.rotulos = { ...atual.rotulos }; if (v) atual.rotulos[p.nome] = v; else delete atual.rotulos[p.nome]; refazer(); }; n.onkeydown = e => { if (e.key === 'Enter') dar(); };
-  d.append(n); bt('Renomear', dar);
-  bt('Apagar faixa', () => apagarFaixa(p));
-  bt('Fechar', fecharMenu); p.el.after(d); d.scrollIntoView({ block: 'nearest' });
+  d.append(n); bt('Renomear', dar); bt('Apagar faixa', () => apagarFaixa(p)); p.el.scrollIntoView({ block: 'nearest' });
 }
 // Apaga só a faixa escolhida. Uma parte dividida leva junto as outras partes, porque todas saem do mesmo arquivo.
 function apagarFaixa(p) {
@@ -588,7 +693,7 @@ function apagarFaixa(p) {
   if (!f) return; m.faixas = m.faixas.filter(x => x !== f); trocar(ps, []); salvarJa();
   avisar(`Faixa apagada: ${nome}.`, 9000, ['Desfazer', () => {
     if (g !== geracao) return; m.faixas.splice(i, 0, f);
-    for (const q of ps) { q.ganho = ctx.createGain(); q.ganho.connect(q.rit ? ritmo : tonal); } pistas.splice(pos0, 0, ...ps); refazer(); salvarJa();
+    for (const q of ps) { q.canal = canal(ctx, q.rit ? barraR : barraT); q.ganho = q.canal.ganho; q.canal.por(q.som); } pistas.splice(pos0, 0, ...ps); refazer(); salvarJa();
   }]);
 }
 function salvarJa() { const m = atual; clearTimeout(tG); if (m?.id) return banco('readwrite', s => s.put(m)).catch(e => { console.warn(e); avisar('Sem espaço para guardar neste navegador. A mudança vale só até fechar a página.', 9000); }); }
@@ -606,7 +711,7 @@ function refazer() {
   $('total').textContent = '/ ' + mm(dur); montar(); ganhos(); mostrarAjuste(); desenharGrade(); guardarAjuste(); if (tocando) largar(pp); else desenharAgulha();
 }
 function trocar(velhas, novas) {
-  const i = Math.max(0, pistas.indexOf(velhas[0])); for (const p of velhas) { if (p.fonte) { try { p.fonte.stop(); } catch {} p.fonte.disconnect(); p.fonte = null; } p.ganho.disconnect(); }
+  const i = Math.max(0, pistas.indexOf(velhas[0])); for (const p of velhas) { if (p.fonte) { try { p.fonte.stop(); } catch {} p.fonte.disconnect(); p.fonte = null; } p.canal.soltar(); }
   pistas = pistas.filter(p => !velhas.includes(p)); pistas.splice(i, 0, ...novas); refazer();
 }
 let ocupado = false;
@@ -616,7 +721,7 @@ async function dividir(p, modo) {
     const partes = await cortar(p.buf, modo, g); if (g !== geracao) return;
     if (!partes) return avisar(`${rotulo(p)} está toda no centro do estéreo, então não dá para dividir pela posição.`, 9000);
     avisar(''); m.cortes = { ...m.cortes, [p.nome]: modo }; const f = m.faixas.find(f => f.nome === p.nome);
-    trocar([p], partes.map(q => { const n = novaPista(m, f, q); if (!m.mix?.[n.nome]) { n.vol = p.vol; n.mudo = p.mudo; n.solo = p.solo; } return n; }));
+    trocar([p], partes.map(q => { const n = novaPista(m, f, q); if (!m.mix?.[n.nome]) { n.vol = p.vol; n.mudo = p.mudo; n.solo = p.solo; n.som = { ...p.som }; n.canal.por(n.som); } return n; }));
   } catch (e) { console.error(e); avisar('Não consegui dividir. Pode ter faltado memória neste aparelho.', 8000); } finally { ocupado = false; }
 }
 function juntar(p) {
@@ -668,10 +773,10 @@ function mostrarTom() {
 }
 function mostrarAjuste() {
   $('vel').value = ajuste.vel; $('velv').textContent = ajuste.vel + '%'; $('tomv').textContent = (ajuste.tom > 0 ? '+' : '') + ajuste.tom;
-  $('la').setAttribute('aria-pressed', ajuste.a != null); $('lb').setAttribute('aria-pressed', ajuste.b != null); $('lx').hidden = ajuste.a == null;
-  $('la').textContent = ajuste.a != null ? 'Loop de ' + mm(ajuste.a) : 'Início do loop'; $('lb').textContent = ajuste.b != null ? 'até ' + mm(ajuste.b) : 'Fim'; $('lb').disabled = ajuste.a == null;
+  $('lx').hidden = ajuste.a == null;
+  $('la').textContent = ajuste.a != null ? 'De ' + mm(ajuste.a) : 'Começar aqui'; $('lb').textContent = ajuste.b != null ? 'até ' + mm(ajuste.b) : 'Terminar aqui'; $('lb').disabled = ajuste.a == null;
   for (const o of [$('monda'), ...pistas.map(p => p.onda)]) { const t = o.querySelector('.trecho'); t.hidden = ajuste.a == null; if (ajuste.a != null) { t.style.left = ajuste.a / dur * 100 + '%'; t.style.width = ajuste.b != null ? (ajuste.b - ajuste.a) / dur * 100 + '%' : '0'; } }
-  mostrarMet(); mostrarGuia(); mostrarTom();
+  mostrarMet(); mostrarGuia(); mostrarTom(); mostrarSom();
 }
 
 // ---------- abrir ----------
@@ -699,15 +804,15 @@ function identificar(arquivos) {
 }
 function novaPista(m, f, { buf, lado }) {
   const nome = lado ? f.nome + '/' + lado : f.nome, e = m.mix?.[nome] || {}, rit = RITMO.test(f.nome);
-  const p = { nome, lado, pai: lado && f.nome, extra: f.extra, rit, buf, picos: picos(buf), vol: e.vol ?? 100, mudo: !!e.mudo, solo: !!e.solo, ganho: ctx.createGain() };
-  p.ganho.connect(rit ? ritmo : tonal); return p;
+  const p = { nome, lado, pai: lado && f.nome, extra: f.extra, rit, buf, picos: picos(buf), vol: e.vol ?? 100, mudo: !!e.mudo, solo: !!e.solo, som: { ...SOM0, ...e.som }, canal: canal(ctx, rit ? barraR : barraT) };
+  p.ganho = p.canal.ganho; p.canal.por(p.som); return p;
 }
 async function carregar(m) {
-  const g = ++geracao; if (tocando) pausar(0); motor();
+  const g = ++geracao; if (tocando) pausar(0); fecharGaveta(); motor();
   const novas = []; let i = 0;
   fecharMenu(); $('manual').hidden = true;
   // solta a música anterior antes de decodificar: as faixas abertas ocupam muita memória
-  for (const p of pistas) { p.ganho?.disconnect(); } pistas = []; obs.disconnect(); $('pistas').replaceChildren(); $('tocar').disabled = true;
+  for (const p of pistas) { p.canal?.soltar(); } pistas = []; obs.disconnect(); $('pistas').replaceChildren(); $('tocar').disabled = true;
   $('titulo').textContent = m.titulo;
   for (const f of m.faixas) {
     $('dados').textContent = `Abrindo ${m.rotulos?.[f.nome] || ROTULO[f.nome] || f.nome} (${++i} de ${m.faixas.length})…`;
@@ -718,8 +823,8 @@ async function carregar(m) {
   }
   if (!novas.length && !m.manual) { $('dados').textContent = 'Nenhuma faixa de áudio pôde ser aberta.'; return; }
   grade = []; env = null; toques = []; pistas = novas; atual = m; dur = Math.max(0, ...novas.map(p => p.buf.duration)); pos = 0;
-  ajuste = { vel: 100, tom: 0, a: null, b: null, ...m.ajuste, met: { ...MET, ...m.ajuste?.met }, guia: { ...GUIA, ...m.ajuste?.guia }, geral: m.ajuste?.geral ?? 100 }; mestre.gain.value = (ajuste.geral / 100) ** 2; parteSel = null; montarGrade(); if (ajuste.guia.on) carregarVoz(); $('tocar').disabled = !novas.length; mostrarManual(); $('total').textContent = '/ ' + mm(dur);
-  montar(); ganhos(); mostrarAjuste(); desenharAgulha(); if (fxT?.saida) aplicarFx(); if (ajuste.met.on && !grade.length) acharBatidas();
+  ajuste = { vel: 100, tom: 0, a: null, b: null, ...m.ajuste, met: { ...MET, ...m.ajuste?.met }, guia: { ...GUIA, ...m.ajuste?.guia }, geral: m.ajuste?.geral ?? 100, som: { ...GERAL0, ...m.ajuste?.som } }; mestre.gain.value = (ajuste.geral / 100) ** 2; parteSel = null; montarGrade(); if (ajuste.guia.on) carregarVoz(); $('tocar').disabled = !novas.length; mostrarManual(); $('total').textContent = '/ ' + mm(dur);
+  montar(); ganhos(); aplicarSom(); mostrarAjuste(); desenharAgulha(); if (fxT?.saida) aplicarFx(); if (ajuste.met.on && !grade.length) acharBatidas();
   $('apagar').hidden = !m.id; try { localStorage.setItem('multipista-ultima', m.id || ''); } catch {}
 }
 async function abrirArquivos(lista) {
@@ -731,12 +836,13 @@ async function abrirArquivos(lista) {
     if (soltos.length) conj.push([soltos.length > 1 ? 'Música sem título' : semExt(soltos[0].nome), soltos]);
     let ultima, falhou = false;
     for (const [tit, arqs] of conj) {
+      const pj = arqs.find(a => a.nome === 'projeto.json'); if (pj) { const m = await lerProjeto(pj, arqs, tit); if (m) { try { await banco('readwrite', s => s.put(m)); } catch (e) { console.warn(e); m.id = null; falhou = true; } ultima = m; continue; } }
       let info = {}; const j = arqs.find(a => /info\.json$/i.test(a.nome)); if (j) try { info = JSON.parse(await j.blob.text()); } catch {}
       const faixas = identificar(arqs.filter(a => /\.(flac|mp3|wav|m4a|ogg|opus|aac|aiff?)$/i.test(a.nome))); if (!faixas.length) continue;
-      const t = info.tom, m = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), titulo: String(info.titulo || tit).slice(0, 120), info: { bpm: +info.bpm || 0, tom: t && Number.isInteger(t.tonica) ? { tonica: t.tonica, menor: !!t.menor } : null }, faixas };
+      const t = info.tom, m = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), titulo: String(info.titulo || tit).slice(0, 120), info: { bpm: +info.bpm || 0, tom: t && Number.isInteger(t.tonica) ? { tonica: t.tonica, menor: !!t.menor } : null }, faixas }; const pp = partesDe(info.partes); if (pp.length) { m.partes = pp; m.encaixe = true; m.info.partes = pp; } if (Array.isArray(info.uns)) { m.info.uns = info.uns.filter(Number.isFinite).slice(0, 2000); m.info.compasso = info.compasso; }
       try { await banco('readwrite', s => s.put(m)); } catch (e) { console.warn(e); m.id = null; falhou = true; } ultima = m;
     }
-    if (!ultima) return avisar('Não achei áudio aí dentro. Escolha o ZIP do separador ou arquivos FLAC, MP3 ou WAV.', 8000);
+    if (!ultima) return avisar('Não achei áudio aí dentro. Escolha um projeto, o ZIP do separador ou arquivos FLAC, MP3 ou WAV.', 8000);
     await listar(ultima.id); avisar(falhou ? 'Aberta, mas sem espaço para guardar neste navegador.' : '', 6000); await carregar(ultima);
   } catch (e) { console.error(e); avisar(e.message || 'Não consegui abrir esse arquivo.', 8000); }
 }
@@ -750,47 +856,132 @@ const DEMO = { id: null, demo: true, titulo: 'Demonstração', partes: [{ t: 0, 
 async function abrirDemo() { DEMO.faixas ??= await Promise.all(['voz', 'bateria', 'baixo', 'guitarra', 'piano', 'outros'].map(async nome => { const r = await fetch('demo-' + nome + '.mp3'); if (!r.ok) throw new Error('Demonstração indisponível.'); return { nome, blob: await r.blob() }; })); await carregar(DEMO); }
 async function listar(sel) {
   let ms = []; try { ms = await banco('readonly', s => s.getAll()); } catch {}
-  ms.sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR')); $('musicas').replaceChildren(new Option('Demonstração', ''), ...ms.map(m => new Option(m.titulo, m.id))); $('musicas').value = sel || ''; $('musicas').hidden = !ms.length; return ms;
+  minha = await abrirMinha(ms.find(m => m.id === '__voz')); mostrarPalavras(); ms = ms.filter(m => !m.id.startsWith('__')); ms.sort((a, b) => a.titulo.localeCompare(b.titulo, 'pt-BR')); $('musicas').replaceChildren(new Option('Demonstração', ''), ...ms.map(m => new Option(m.titulo, m.id))); $('musicas').value = sel || ''; $('musicas').hidden = !ms.length; return ms;
 }
 let tG; function guardarAjuste() {
-  if (!atual) return; atual.mix = Object.fromEntries(pistas.map(p => [p.nome, { vol: p.vol, mudo: p.mudo, solo: p.solo }])); atual.ajuste = { ...ajuste, met: { ...ajuste.met }, guia: { ...ajuste.guia } };
+  if (!atual) return; atual.mix = Object.fromEntries(pistas.map(p => [p.nome, { vol: p.vol, mudo: p.mudo, solo: p.solo, som: { ...p.som } }])); atual.ajuste = { ...ajuste, met: { ...ajuste.met }, guia: { ...ajuste.guia }, som: { ...ajuste.som } };
   clearTimeout(tG); const m = atual; if (m.id) tG = setTimeout(() => banco('readwrite', s => s.put(m)).catch(() => {}), 500);
 }
 
-// ---------- salvar o mix ----------
-async function renderizar() {
-  const r = ajuste.vel / 100, fx = comFx(); let atraso = 0, o = new OfflineAudioContext(2, 128, ctx.sampleRate);
-  if (fx) atraso = fxT.atraso;
-  if (ajuste.guia.on) await carregarVoz(); const pre = ajuste.guia.on && voz ? antes(0) : null, ini = pre?.seg || 0;
-  const n = Math.ceil((ini + dur / r + atraso) * ctx.sampleRate); o = new OfflineAudioContext(2, n, ctx.sampleRate);
-  let bt = o.destination, br = o.destination;
-  if (fx) { bt = await criarFx(o); br = await criarFx(o); bt.connect(o.destination); br.connect(o.destination); await bt.schedule({ active: true, semitones: ajuste.tom + semis(r), output: 0 }); await br.schedule({ active: true, semitones: semis(r), output: 0 }); }
-  for (const p of pistas) if (audivel(p) && p.vol) { const s = o.createBufferSource(), g = o.createGain(); s.buffer = p.buf; s.playbackRate.value = r; g.gain.value = (p.vol / 100) ** 2; s.connect(g).connect(p.rit ? br : bt); s.start(ini); }
-  if (ajuste.met.on) for (const x of grade) clicar(o, o.destination, ini + atraso + x.t / r, x.forte, ajuste.met.vol);
-  if (ajuste.guia.on && voz) for (const x of deixas()) if (x.t >= 0) falar(o, o.destination, ini + atraso + x.t / r, x); if (pre) for (const x of pre.ev) if (x.t == null || x.t < 0) soar(o, o.destination, atraso + x.dt, x);
+// ---------- salvar mix, faixas e projeto ----------
+const nomeArq = t => t.replace(/[^\p{L}\d ._-]+/gu, ' ').replace(/ +/g, ' ').trim().slice(0, 90) || 'musica';
+// op.faixas: só essas, sem o som geral, o metrônomo e a voz. op.cru: também sem ajustes.
+async function renderizar(op = {}) {
+  const cru = !!op.cru, r = cru ? 1 : ajuste.vel / 100, fx = !cru && comFx(), so = op.faixas, ps = so || pistas.filter(p => audivel(p) && p.vol); if (fx) await garantirFx(); let atraso = fx ? fxT.atraso : 0;
+  if (!so && ajuste.guia.on) await carregarVoz(); const pre = !so && ajuste.guia.on && voz ? antes(0) : null, ini = pre?.seg || 0, total = so && ps.length === 1 ? ps[0].buf.duration : dur, cauda = !cru && temCauda(ps) ? 3 : 0;
+  const o = new OfflineAudioContext(2, Math.ceil((ini + total / r + atraso + cauda) * ctx.sampleRate), ctx.sampleRate); let sai = o.destination;
+  if (!so) { const s = saidaGeral(o, o.destination); s.por(ajuste.som); sai = s.entra; }
+  const bT = o.createGain(), bR = o.createGain();
+  if (fx) { const t = await criarFx(o), x = await criarFx(o); bT.connect(t); bR.connect(x); t.connect(sai); x.connect(sai); await t.schedule({ active: true, semitones: ajuste.tom + semis(r), output: 0 }); await x.schedule({ active: true, semitones: semis(r), output: 0 }); } else { bT.connect(sai); bR.connect(sai); }
+  const bbT = barra(o, bT), bbR = barra(o, bR);
+  for (const p of ps) { const s = o.createBufferSource(); s.buffer = p.buf; s.playbackRate.value = r; if (cru) s.connect(bT); else { const c = canal(o, p.rit ? bbR : bbT); c.ganho.gain.value = (p.vol / 100) ** 2; c.por(p.som); s.connect(c.ganho); } s.start(ini); }
+  if (!so) {
+    if (ajuste.met.on) for (const x of grade) clicar(o, o.destination, ini + atraso + x.t / r, x.forte, ajuste.met.vol);
+    if (ajuste.guia.on && voz) for (const x of deixas()) if (x.t >= 0) falar(o, o.destination, ini + atraso + x.t / r, x); if (pre) for (const x of pre.ev) if (x.t == null || x.t < 0) soar(o, o.destination, atraso + x.dt, x);
+  }
   const b = await o.startRendering(), c = Math.round(atraso * ctx.sampleRate); return [b.getChannelData(0).subarray(c), b.getChannelData(1).subarray(c)];
 }
-async function mp3(L, R, sr, andar) {
-  const enc = new lamejs.Mp3Encoder(2, sr, 320), partes = []; let mx = 0; for (let i = 0; i < L.length; i++) mx = Math.max(mx, Math.abs(L[i]), Math.abs(R[i]));
-  const g = 32767 * Math.min(1, .98 / (mx || 1)), Q = 1152 * 40;
-  for (let i = 0; i < L.length; i += Q) { const n = Math.min(Q, L.length - i), a = new Int16Array(n), b = new Int16Array(n); for (let j = 0; j < n; j++) { a[j] = L[i + j] * g; b[j] = R[i + j] * g; } const x = enc.encodeBuffer(a, b); if (x.length) partes.push(new Uint8Array(x)); andar(i / L.length); await new Promise(r => setTimeout(r)); }
-  const f = enc.flush(); if (f.length) partes.push(new Uint8Array(f)); return new Blob(partes, { type: 'audio/mpeg' });
+// O codificador atrasa o som alguns milésimos. Esta etiqueta diz ao navegador quanto cortar, e as faixas voltam no lugar exato.
+function etiquetaMp3(quadro, quadros, bytes, atraso, sobra) {
+  const kb = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320][quadro[2] >> 4], sr = [44100, 48000, 32000][quadro[2] >> 2 & 3], n = Math.floor(144000 * kb / sr), q = new Uint8Array(n), d = new DataView(q.buffer), tx = (p, t) => { for (let i = 0; i < t.length; i++) q[p + i] = t.charCodeAt(i); };
+  q.set(quadro.subarray(0, 4)); q[1] |= 1; q[2] &= ~2; let p = 36; tx(p, 'Info'); d.setUint32(p + 4, 15); d.setUint32(p + 8, quadros); d.setUint32(p + 12, bytes + n); for (let i = 0; i < 100; i++) q[p + 16 + i] = Math.floor(i * 2.56); d.setUint32(p + 116, 80);
+  p += 120; tx(p, 'LAME3.100'); q[p + 9] = 1; q[p + 10] = 200; q[p + 20] = Math.min(255, kb); q[p + 21] = atraso >> 4; q[p + 22] = (atraso & 15) << 4 | sobra >> 8; q[p + 23] = sobra & 255; d.setUint32(p + 28, bytes + n);
+  let c = 0; for (let i = 0; i < 190; i++) { c ^= q[i]; for (let k = 0; k < 8; k++) c = c & 1 ? c >> 1 ^ 0xA001 : c >> 1; } d.setUint16(190, c); return q;
 }
+async function mp3(L, R, sr, andar, kb = 320, ganho) {
+  const N = L.length, enc = new lamejs.Mp3Encoder(2, sr, kb), partes = []; let mx = 0; if (ganho == null) for (let i = 0; i < N; i++) mx = Math.max(mx, Math.abs(L[i]), Math.abs(R[i]));
+  const g = 32767 * (ganho ?? Math.min(1, .98 / (mx || 1))), Q = 1152 * 40, fim = N + 1152 * 2, lim = v => v > 32767 ? 32767 : v < -32768 ? -32768 : v; let bytes = 0; const por = x => { if (x.length) { partes.push(new Uint8Array(x)); bytes += x.length; } };
+  for (let i = 0; i < fim; i += Q) { const n = Math.min(Q, fim - i), a = new Int16Array(n), b = new Int16Array(n); for (let j = 0; j < n && i + j < N; j++) { a[j] = lim(L[i + j] * g); b[j] = lim(R[i + j] * g); } por(enc.encodeBuffer(a, b)); andar?.(i / fim); await new Promise(r => setTimeout(r)); }
+  por(enc.flush()); const cab = partes[0], quadros = Math.round(bytes / (144000 * kb / sr)), sobra = Math.max(0, Math.min(4095, quadros * 1152 - N - ATRASOMP3)); return new Blob([etiquetaMp3(cab, quadros, bytes, ATRASOMP3, sobra), ...partes], { type: 'audio/mpeg' });
+}
+const ATRASOMP3 = 576;
+const crcT = Uint32Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? n >>> 1 ^ 0xEDB88320 : n >>> 1; return n >>> 0; }), crc32 = b => { let c = ~0; for (let i = 0; i < b.length; i++) c = c >>> 8 ^ crcT[(c ^ b[i]) & 255]; return ~c >>> 0; };
+async function zipar(arqs) {
+  const te = new TextEncoder(), partes = [], indice = []; let pos = 0, tam = 0; const h = new Date(), dt = (h.getFullYear() - 1980) << 9 | h.getMonth() + 1 << 5 | h.getDate(), hr = h.getHours() << 11 | h.getMinutes() << 5 | h.getSeconds() >> 1;
+  for (const { nome, blob } of arqs) {
+    const n = te.encode(nome), c = crc32(new Uint8Array(await blob.arrayBuffer())), cab = (sig, x) => { const d = new DataView(new ArrayBuffer(sig ? 46 : 30)), o = sig ? 2 : 0; d.setUint32(0, sig ? 0x02014b50 : 0x04034b50, true); if (sig) d.setUint16(4, 20, true); d.setUint16(4 + o, 20, true); d.setUint16(6 + o, 0x800, true); d.setUint16(10 + o, hr, true); d.setUint16(12 + o, dt, true); d.setUint32(14 + o, c, true); d.setUint32(18 + o, blob.size, true); d.setUint32(22 + o, blob.size, true); d.setUint16(26 + o, n.length, true); if (sig) d.setUint32(42, x, true); return d.buffer; };
+    partes.push(cab(0), n, blob); indice.push(cab(1, pos), n); pos += 30 + n.length + blob.size; tam += 46 + n.length;
+  }
+  const f = new DataView(new ArrayBuffer(22)); f.setUint32(0, 0x06054b50, true); f.setUint16(8, arqs.length, true); f.setUint16(10, arqs.length, true); f.setUint32(12, tam, true); f.setUint32(16, pos, true); return new Blob([...partes, ...indice, f.buffer], { type: 'application/zip' });
+}
+async function extDe(blob) { const b = new Uint8Array(await blob.slice(0, 12).arrayBuffer()), t = String.fromCharCode(...b); return t.startsWith('fLaC') ? 'flac' : t.startsWith('RIFF') ? 'wav' : t.startsWith('OggS') ? 'ogg' : t.slice(4, 8) === 'ftyp' ? 'm4a' : 'mp3'; }
 let baixador = null;
-async function salvarMix() {
+const noClaude = () => !!window.claude, mostrarErro = (e, oque) => { console.error(e); avisar(e?.code === 'declined' ? '' : e?.code === 'host_unavailable' ? 'Este app não salva arquivos. Abra a página no navegador.' : `Não consegui salvar ${oque}. Pode ter faltado memória. Tente de novo.`, 7000); };
+let salvando = false; const comTrava = async (oque, f) => { if (salvando) return avisar('Espere o arquivo anterior terminar.', 3000); salvando = true; try { await f(); } catch (e) { mostrarErro(e, oque); } finally { salvando = false; } };
+const salvarMix = () => comTrava('o mix', async () => {
   if (!pistas.some(p => audivel(p) && p.vol)) return avisar('Todas as faixas estão mudas.', 4000);
-  $('baixar').disabled = true;
-  try {
-    if (comFx()) await garantirFx(); avisar('Juntando as faixas…'); const [L, R] = await renderizar();
-    const blob = await mp3(L, R, ctx.sampleRate, k => avisar(`Gerando o MP3… ${Math.round(k * 100)}%`)); avisar('');
-    await baixador?.save({ filename: `${atual.titulo.replace(/[^\p{L}\d ._-]+/gu, ' ').trim() || 'mix'} - mix.mp3`, data: blob });
-  } catch (e) { console.error(e); avisar(e.code === 'declined' ? '' : e.code === 'host_unavailable' ? 'Este app não salva arquivos. Abra a página no navegador.' : 'Não consegui salvar o mix. Tente de novo.', 6000); }
-  $('baixar').disabled = false;
+  avisar('Juntando as faixas…'); const [L, R] = await renderizar(), blob = await mp3(L, R, ctx.sampleRate, k => avisar(`Gerando o MP3… ${Math.round(k * 100)}%`)); avisar('');
+  await baixador?.save({ filename: `${nomeArq(atual.titulo)} - mix.mp3`, data: blob });
+});
+function listarFaixas() { $('lista').replaceChildren(...pistas.map(p => { const l = document.createElement('label'), i = document.createElement('input'); l.className = 'cx'; i.type = 'checkbox'; i.dataset.n = p.nome; i.onchange = contarFaixas; l.append(i, rotulo(p)); return l; })); contarFaixas(); }
+const marcadas = () => [...$('lista').querySelectorAll('input:checked')].map(i => pistas.find(p => p.nome === i.dataset.n)).filter(Boolean);
+function contarFaixas() { const n = marcadas().length; $('bvai').disabled = !n; $('bvai').textContent = n > 1 ? `Baixar ${n} faixas` : 'Baixar'; $('btodas').textContent = n === pistas.length && n ? 'Desmarcar todas' : 'Marcar todas'; }
+const baixarFaixas = (lista, modo) => comTrava('as faixas', async () => {
+  const arqs = [], usados = new Set(), m = atual;
+  for (const [i, p] of lista.entries()) {
+    const nome = rotulo(p), f = m.faixas.find(f => f.nome === p.nome), diz = k => avisar(`Preparando ${nome} (${i + 1} de ${lista.length})… ${Math.round((k || 0) * 100)}%`); diz(); let blob, ext = 'mp3';
+    if (modo === 'original' && f && !p.pai) { blob = f.blob; ext = await extDe(blob); } else { const [L, R] = await renderizar({ faixas: [p], cru: modo === 'original' }); blob = await mp3(L, R, ctx.sampleRate, diz); }
+    arqs.push({ nome: unico(nomeArq(nome), usados) + '.' + ext, blob });
+  }
+  avisar(''); const um = arqs.length === 1 && !(noClaude() && !/mp3|m4a/.test(arqs[0].nome.split('.').pop()));
+  if (um) await baixador?.save({ filename: `${nomeArq(m.titulo)} - ${arqs[0].nome}`, data: arqs[0].blob }); else await baixador?.save({ filename: `${nomeArq(m.titulo)} - ${arqs.length > 1 ? 'faixas escolhidas' : arqs[0].nome.replace(/\.\w+$/, '')}.zip`, data: await zipar(arqs) });
+});
+// ---------- projeto: as faixas e tudo o que foi ajustado, num arquivo só ----------
+let pronto = null;
+const salvarProjeto = leve => comTrava('o projeto', async () => {
+  $('ppronto').hidden = true; guardarAjuste(); const m = atual, arqs = [], faixas = [], usados = new Set(), n = m.faixas.length;
+  for (const [i, f] of m.faixas.entries()) {
+    const diz = k => avisar(`Preparando ${m.rotulos?.[f.nome] || ROTULO[f.nome] || f.nome} (${i + 1} de ${n})… ${Math.round((k || 0) * 100)}%`); diz(); let blob = f.blob, ext = await extDe(blob);
+    if (leve && ext !== 'mp3' && ext !== 'm4a') { const b = await ctx.decodeAudioData(await blob.arrayBuffer()), L = b.getChannelData(0), R = b.numberOfChannels > 1 ? b.getChannelData(1) : L; blob = await mp3(L, R, b.sampleRate, diz, 192, 1); ext = 'mp3'; }
+    const arquivo = unico(nomeArq(f.nome), usados) + '.' + ext; arqs.push({ nome: arquivo, blob }); faixas.push({ nome: f.nome, arquivo, extra: !!f.extra });
+  }
+  const p = { app: 'InfinitTracks', versao: 1, titulo: m.titulo, info: m.info || {}, manual: !!m.manual, faixas, mix: m.mix, ajuste: m.ajuste, partes: m.partes, batidas: m.batidas, cortes: m.cortes, rotulos: m.rotulos }, js = o => new Blob([JSON.stringify(o)], { type: 'application/json' });
+  if (vozAtual() === 'minha') for (const [k, b] of Object.entries(minha)) arqs.push({ nome: `minha voz ${k}.wav`, blob: wav(b) });
+  avisar('Fechando o arquivo…'); const zip = await zipar([{ nome: 'projeto.json', blob: js(p) }, { nome: 'info.json', blob: js({ titulo: m.titulo, ...m.info }) }, ...arqs]); avisar('');
+  pronto = { nome: `${nomeArq(m.titulo)} - projeto.zip`, blob: zip }; $('pnome').textContent = `Pronto, ${Math.max(1, Math.round(zip.size / 1e6))} MB`; $('ppronto').hidden = false; let envia = false; try { envia = !!navigator.canShare?.({ files: [new File([zip], pronto.nome, { type: 'application/zip' })] }); } catch {} $('penvia').hidden = !envia; $('ppronto').scrollIntoView({ block: 'nearest' });
+});
+const num = (v, a, b, z) => Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : z, somDe = (s, z) => ({ ...z, g: num(s?.g, -12, 12, 0), m: num(s?.m, -12, 12, 0), a: num(s?.a, -12, 12, 0), rev: num(s?.rev, 0, 100, 0), ...('pan' in z ? { eco: num(s?.eco, 0, 100, 0), pan: num(s?.pan, -100, 100, 0) } : { amb: AMBIENTES[s?.amb] ? s.amb : z.amb }) });
+async function lerProjeto(arq, arqs, tit) {
+  let p; try { p = JSON.parse(await arq.blob.text()); } catch { return null; } if (p?.app !== 'InfinitTracks' || !Array.isArray(p.faixas)) return null;
+  const faixas = p.faixas.map(f => ({ nome: String(f.nome).slice(0, 80), extra: !!f.extra, blob: arqs.find(a => a.nome === f.arquivo)?.blob })).filter(f => f.blob); if (!faixas.length && !p.manual) return null;
+  const a = p.ajuste || {}, usados = new Set([...$('musicas').options].map(o => o.text)), t = p.info?.tom, mix = {}, rot = {}, cor = {}, met = a.met || {}, g = a.guia || {}; for (const [k, v] of Object.entries(p.mix || {})) mix[k] = { vol: num(v?.vol, 0, 120, 100), mudo: !!v?.mudo, solo: !!v?.solo, som: somDe(v?.som, SOM0) };
+  for (const [k, v] of Object.entries(p.rotulos || {})) rot[k] = String(v).slice(0, 40); for (const [k, v] of Object.entries(p.cortes || {})) if (v === 'lr' || v === 'lcr') cor[k] = v;
+  const proprias = {}; for (const x of arqs) { const k = x.nome.match(/^minha voz (.+)\.wav$/)?.[1]; if (k && !minha[k]) try { proprias[k] = await motor().decodeAudioData(await x.blob.arrayBuffer()); } catch {} } if (Object.keys(proprias).length) { Object.assign(minha, proprias); await guardarMinha(); }
+  return { id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), titulo: unico(String(p.titulo || tit).slice(0, 120), usados), manual: !!p.manual, faixas, mix, rotulos: rot, cortes: cor, partes: partesDe(p.partes), batidas: Array.isArray(p.batidas) && p.batidas.length > 2 && p.batidas.every(Number.isFinite) ? p.batidas : null,
+    info: { bpm: num(p.info?.bpm, 0, 400, 0), tom: t && Number.isInteger(t.tonica) ? { tonica: t.tonica, menor: !!t.menor } : null, partes: partesDe(p.info?.partes), uns: Array.isArray(p.info?.uns) ? p.info.uns.filter(Number.isFinite) : undefined, compasso: p.info?.compasso },
+    ajuste: { vel: num(a.vel, 50, 125, 100), tom: Math.round(num(a.tom, -12, 12, 0)), a: Number.isFinite(a.a) ? a.a : null, b: Number.isFinite(a.b) ? a.b : null, geral: num(a.geral, 0, 120, 100), som: somDe(a.som, GERAL0), met: { on: !!met.on, vol: num(met.vol, 0, 120, 80), comp: [1, 2, 3, 4, 6].includes(met.comp) ? met.comp : 4, um: Number.isFinite(met.um) ? met.um : null, umMeu: !!met.umMeu, mult: [.5, 1, 2].includes(met.mult) ? met.mult : 1, cont: !!met.cont }, guia: { on: !!g.on, vol: num(g.vol, 0, 120, 100), voz: String(g.voz || '') } } };
+}
+// ---------- minha voz ----------
+function wav(b) { const x = b.getChannelData(0), d = new DataView(new ArrayBuffer(44 + x.length * 2)), t = (p, s) => { for (let i = 0; i < 4; i++) d.setUint8(p + i, s.charCodeAt(i)); }; t(0, 'RIFF'); d.setUint32(4, 36 + x.length * 2, true); t(8, 'WAVE'); t(12, 'fmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, b.sampleRate, true); d.setUint32(28, b.sampleRate * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); t(36, 'data'); d.setUint32(40, x.length * 2, true); for (let i = 0; i < x.length; i++) d.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true); return new Blob([d.buffer], { type: 'audio/wav' }); }
+const guardarMinha = () => banco('readwrite', s => s.put({ id: '__voz', titulo: '', clips: Object.fromEntries(Object.entries(minha).map(([k, b]) => [k, wav(b)])) })).catch(e => { console.warn(e); avisar('Não consegui guardar a gravação neste navegador.', 6000); });
+async function abrirMinha(r) { if (Object.keys(minha).length || !r) return minha; const o = {}; for (const [k, b] of Object.entries(r.clips || {})) try { o[k] = await motor().decodeAudioData(await b.arrayBuffer()); } catch {} return o; }
+// Corta o silêncio das pontas e iguala o volume da gravação.
+function aparar(b) {
+  const x = b.getChannelData(0), sr = b.sampleRate, q = Math.round(sr * .01), e = []; for (let i = 0; i + q <= x.length; i += q) { let s = 0; for (let j = 0; j < q; j++) s += x[i + j] ** 2; e.push(Math.sqrt(s / q)); } const mx = Math.max(0, ...e), lim = Math.max(.004, mx * .08); if (mx < .008) return null;
+  const a = Math.max(0, e.findIndex(v => v > lim) - 2) * q, f = Math.min(x.length, (e.findLastIndex(v => v > lim) + 6) * q), n = Math.min(f - a, Math.round(sr * 2)), o = ctx.createBuffer(1, n, sr), y = o.getChannelData(0); let s = 0, k = 0, p = 0; for (let i = 0; i < n; i++) { y[i] = x[a + i]; p = Math.max(p, Math.abs(y[i])); if (Math.abs(y[i]) > lim) { s += y[i] ** 2; k++; } }
+  const g = Math.min(.16 / Math.sqrt(s / (k || 1)), .95 / p); for (let i = 0; i < n; i++) y[i] *= g * Math.min(1, i / (sr * .005), (n - i) / (sr * .03)); return o;
+}
+const PALAVRAS = [...NUM.map(n => [n, n[0].toUpperCase() + n.slice(1)]), ['introducao', 'Introdução'], ...ORDINAL.map((o, i) => ['estrofe' + (i + 1), o + ' estrofe']), ['precoro', 'Pré-coro'], ['coro', 'Coro'], ['ultimocoro', 'Último coro'], ['ponte', 'Ponte'], ['solo', 'Solo'], ['instrumental', 'Instrumental'], ['interludio', 'Interlúdio'], ['final', 'Final'], ['fim', 'Fim']];
+let gravador = null;
+function mostrarPalavras() { $('gravar').replaceChildren(...PALAVRAS.map(([k, t]) => { const b = document.createElement('button'); b.textContent = t; b.classList.toggle('tem', !!minha[k]); b.onclick = () => gravarPalavra(k, b, t); return b; })); }
+async function gravarPalavra(k, b, t) {
+  if (gravador) return gravador.stop(); if (tocando) pausar(); let fluxo; try { fluxo = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: true } }); } catch (e) { console.warn(e); return avisar('Sem acesso ao microfone. Permita o microfone para esta página e tente de novo.', 7000); }
+  const g = gravador = new MediaRecorder(fluxo), ped = []; g.ondataavailable = e => ped.push(e.data); b.classList.add('rec'); b.textContent = 'Fale: ' + t; const lim = setTimeout(() => g.state !== 'inactive' && g.stop(), 4000);
+  g.onstop = async () => { clearTimeout(lim); gravador = null; fluxo.getTracks().forEach(x => x.stop()); b.classList.remove('rec'); b.textContent = t; try { const c = aparar(await motor().decodeAudioData(await new Blob(ped, { type: g.mimeType }).arrayBuffer())); if (!c) avisar('Não ouvi nada. Fale mais perto do microfone.', 5000); else { minha[k] = c; await guardarMinha(); await ctx.resume(); falar(ctx, mestre, ctx.currentTime + .05, { fala: k }); } } catch (e) { console.warn(e); avisar('A gravação não funcionou. Tente de novo.', 5000); } b.classList.toggle('tem', !!minha[k]); };
+  g.start();
 }
 
 // ---------- controles ----------
-$('gliga').onclick = ligarGuia; $('gvol').oninput = e => { ajuste.guia.vol = +e.target.value; reagendar(); guardarAjuste(); };
-$('gedita').onclick = () => { const v = $('guiaop').hidden; $('guiaop').hidden = !v; $('gedita').setAttribute('aria-expanded', v); };
+for (const b of document.querySelectorAll('[data-g]')) b.onclick = () => abrirGaveta(b.dataset.g); $('gfecha').onclick = fecharGaveta;
+$('amb').onchange = e => { ajuste.som.amb = e.target.value; aplicarSom(); guardarAjuste(); }; $('gzera').onclick = () => { ajuste.som = { ...GERAL0 }; ajuste.geral = 100; mestre.gain.setTargetAtTime(1, ctx.currentTime, .02); aplicarSom(); mostrarSom(); guardarAjuste(); };
+$('pleve').onclick = () => salvarProjeto(true); $('pcheio').onclick = () => salvarProjeto(false); $('pbaixa').onclick = () => pronto && Promise.resolve(baixador?.save({ filename: pronto.nome, data: pronto.blob })).catch(e => mostrarErro(e, 'o projeto')); $('penvia').onclick = () => pronto && navigator.share({ files: [new File([pronto.blob], pronto.nome, { type: 'application/zip' })], title: pronto.nome }).catch(e => { if (e.name !== 'AbortError') avisar('Este aparelho não deixou enviar direto. Use Baixar.', 6000); });
+$('btodas').onclick = () => { const v = marcadas().length < pistas.length; for (const i of $('lista').querySelectorAll('input')) i.checked = v; contarFaixas(); }; $('bvai').onclick = () => baixarFaixas(marcadas(), $('bmodo').value);
+$('gvoz').replaceChildren(...Object.entries(VOZES).map(([k, v]) => new Option(v.nome, k)), ...(noClaude() || !navigator.mediaDevices || !window.MediaRecorder ? [] : [new Option('Minha voz (gravar)', 'minha')])); mostrarPalavras();
+$('gvoz').onchange = async e => { ajuste.guia.voz = e.target.value; try { localStorage.setItem('multipista-voz', ajuste.guia.voz); } catch {} mostrarPalavras(); await carregarVoz(); mostrarGuia(); reagendar(); guardarAjuste(); if (ajuste.guia.voz !== 'minha') ouvirVoz(); };
+async function ouvirVoz() { if (tocando) pausar(); motor(); await ctx.resume(); await carregarVoz(); calarCliques(); let t = ctx.currentTime + .1; for (const [f, d] of [['estrofe2', 1.35], ['três', .6], ['quatro', .9], ['coro', .9]]) { cliques.push(falar(ctx, mestre, t, { fala: f })); t += d; } }
+$('gouvir').onclick = ouvirVoz;
+$('gliga').onclick = ligarGuia; $('gvol').oninput = e => { ajuste.guia.vol = +e.target.value; $('gvolv').textContent = ajuste.guia.vol + '%'; reagendar(); guardarAjuste(); };
+$('lparte').onclick = () => { if (ajuste.a != null) loop({ a: null, b: null }); repetirParte(); }; $('giguais').onclick = acharIguais;
 $('gmarca').onclick = marcarParte; $('gsug').onclick = $('gsug1').onclick = e => { e.stopPropagation(); sugerir(); };
 $('gtroca').onclick = () => { parteSel.k = $('gtipo').value; mudarPartes(v => v); };
 $('gmove').onclick = () => { parteSel.t = encaixar(ouvido()); mudarPartes(v => v); };
@@ -799,17 +990,17 @@ $('gonda').onclick = e => { const q = $('gonda').getBoundingClientRect(); ir((e.
 const irParte = d => { const ps = atual?.partes || []; if (!ps.length) return avisar('Nenhuma parte marcada ainda.', 3000); const p = posicao(), alvo = d > 0 ? ps.find(x => x.t > p + .1) : [...ps].reverse().find(x => x.t < p - (tocando ? 1.5 : .1)); if (d < 0 && !alvo) return ir(0); if (alvo) { ir(alvo.t); avisar(nomeParte(alvo)[0], 1500); } };
 function repetirParte() {
   if (ajuste.a != null) { loop({ a: null, b: null }); return avisar('Loop desligado.', 2000); }
-  const ps = atual?.partes || [], p = posicao(), i = ps.findLastIndex(x => x.t <= p + .1); if (i < 0) return avisar('Marque as partes para repetir com a tecla L, ou use Início do loop.', 5000);
+  const ps = atual?.partes || [], p = posicao(), i = ps.findLastIndex(x => x.t <= p + .1); if (i < 0) return avisar('Marque as partes da música para repetir uma delas.', 5000);
   const b = ps[i + 1]?.t ?? dur; if (b - ps[i].t < .5) return; loop({ a: ps[i].t, b }); avisar('Repetindo: ' + nomeParte(ps[i])[0], 2500);
 }
-function volumeGeral(d) { ajuste.geral = Math.max(0, Math.min(120, ajuste.geral + d)); if (ctx) mestre.gain.setTargetAtTime((ajuste.geral / 100) ** 2, ctx.currentTime, .02); avisar(`Volume geral: ${ajuste.geral}%`, 1500); guardarAjuste(); }
+function volumeGeral(d) { ajuste.geral = Math.max(0, Math.min(120, ajuste.geral + d)); mostrarSom(); if (ctx) mestre.gain.setTargetAtTime((ajuste.geral / 100) ** 2, ctx.currentTime, .02); avisar(`Volume geral: ${ajuste.geral}%`, 1500); guardarAjuste(); }
 // Depois de um clique, solta o foco: assim o espaço e as setas voltam a comandar a música.
-addEventListener('click', e => { if (e.detail > 0 && document.activeElement?.matches('button,input[type=range],input[type=checkbox],summary')) document.activeElement.blur(); });
+addEventListener('click', e => { if (e.detail > 0 && document.activeElement?.matches('button,input[type=range],input[type=checkbox]')) document.activeElement.blur(); });
 addEventListener('change', e => { if (e.target.matches('select,input[type=range],input[type=checkbox],input[type=file]')) e.target.blur(); });
 $('mliga').onclick = ligarMet;
 $('mvol').oninput = e => mudarMet({ vol: +e.target.value }); $('mcomp').onchange = e => mudarMet({ comp: +e.target.value }); $('mcont').onchange = e => mudarMet({ cont: e.target.checked });
 const ouvido = () => Math.max(0, posicao() - (tocando ? (atrasoFx() + (ctx.outputLatency || 0)) * ajuste.vel / 100 : 0));
-$('mum').onclick = () => mudarMet({ um: ouvido() });
+$('mum').onclick = () => mudarMet({ um: ouvido(), umMeu: true });
 $('mmeio').onclick = () => mudarMet({ mult: ajuste.met.mult / 2 }); $('mdobro').onclick = () => mudarMet({ mult: ajuste.met.mult * 2 });
 let tB; $('mbater').onpointerdown = $('mbater').onkeydown = e => {
   if (e.type === 'keydown') { if (e.repeat || !/^( |Enter)$/.test(e.key)) return; e.preventDefault(); }
@@ -825,6 +1016,7 @@ $('monda').onclick = e => { const q = $('monda').getBoundingClientRect(); ir((e.
 $('tocar').onclick = () => tocando ? pausar() : tocar();
 $('abrir').onchange = e => { abrirArquivos(e.target.files).then(() => e.target.value = ''); };
 $('nova').onclick = async () => {
+  fecharGaveta();
   const usados = new Set([...$('musicas').options].map(o => o.text)), m = { id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), manual: true, titulo: unico('Minha música', usados), info: {}, faixas: [] };
   try { await banco('readwrite', s => s.put(m)); } catch (e) { console.warn(e); m.id = null; }
   await listar(m.id); avisar(''); await carregar(m); $('nomemus').focus(); $('nomemus').select();
@@ -836,7 +1028,7 @@ $('somar').onchange = e => { adicionar([...e.target.files]).then(() => e.target.
 $('musicas').onchange = async e => { const id = e.target.value; if (!id) return abrirDemo(); const m = await banco('readonly', s => s.get(id)); if (m) carregar(m); };
 let certeza; $('apagar').onclick = async () => {
   if (!certeza) { $('apagar').textContent = 'Apagar a música mesmo?'; certeza = setTimeout(() => { certeza = 0; $('apagar').textContent = 'Apagar música'; }, 4000); return; }
-  clearTimeout(certeza); certeza = 0; $('apagar').textContent = 'Apagar música'; clearTimeout(tG); const id = atual.id; atual.id = null; await banco('readwrite', s => s.delete(id)); await listar(); abrirDemo();
+  clearTimeout(certeza); certeza = 0; $('apagar').textContent = 'Apagar música'; clearTimeout(tG); const id = atual.id; atual.id = null; await banco('readwrite', s => s.delete(id)); await listar(); fecharGaveta(); abrirDemo();
 };
 $('baixar').onclick = salvarMix;
 async function mudar(novo) { const p = posicao(); Object.assign(ajuste, novo); mostrarAjuste(); guardarAjuste(); await aplicarFx(); if (tocando) largar(p); }
@@ -846,9 +1038,9 @@ const loop = n => { const p = posicao(); Object.assign(ajuste, n); mostrarAjuste
 $('la').onclick = () => { const p = posicao(); loop({ a: p, b: ajuste.b != null && ajuste.b > p + .2 ? ajuste.b : null }); };
 $('lb').onclick = () => { const p = posicao(); if (p < ajuste.a + .2) return avisar('Leve a música até depois do início do loop e marque o fim.', 5000); loop({ b: p }); };
 $('lx').onclick = () => loop({ a: null, b: null });
-$('zerar').onclick = () => { for (const p of pistas) { p.vol = 100; p.mudo = p.solo = false; p.el.querySelector('input').value = 100; } ganhos(); ajuste.guia.on = false; ajuste.geral = 100; volumeGeral(0); avisar(''); mudarMet({ on: false }); mudar({ vel: 100, tom: 0, a: null, b: null }); };
+$('zerar').onclick = () => { for (const p of pistas) { p.vol = 100; p.mudo = p.solo = false; p.som = { ...SOM0 }; p.el.querySelector('input').value = 100; } ajuste.som = { ...GERAL0 }; aplicarSom(); ganhos(); ajuste.guia.on = false; ajuste.geral = 100; volumeGeral(0); avisar(''); mudarMet({ on: false }); mudar({ vel: 100, tom: 0, a: null, b: null }); };
 addEventListener('keydown', e => {
-  const alvo = e.target, nativo = alvo.matches?.('button,summary,input,select,a'), k = e.key, d = (e.code || '').match(/^(?:Digit|Numpad)([1-9])$/)?.[1];
+  const alvo = e.target, nativo = alvo.matches?.('button,input,select,a'), k = e.key, d = (e.code || '').match(/^(?:Digit|Numpad)([1-9])$/)?.[1];
   if (e.ctrlKey || e.metaKey || e.altKey || alvo.type === 'text' || alvo.tagName === 'SELECT') return;
   if (alvo.type === 'range' && /^(Arrow|Home|End|Page)/.test(k)) return;
   let f;
@@ -858,8 +1050,8 @@ addEventListener('keydown', e => {
   else if (d) f = () => pistas[d - 1]?.el.querySelector(e.shiftKey ? '.s' : '.m').click();
   else if (/^l$/i.test(k)) f = repetirParte; else if (/^t$/i.test(k)) f = ligarMet; else if (/^v$/i.test(k)) f = ligarGuia;
   else if (k === '-' || k === '_') f = () => ajuste.vel > 50 && mudar({ vel: ajuste.vel - 5 }); else if (k === '+' || k === '=') f = () => ajuste.vel < 125 && mudar({ vel: ajuste.vel + 5 });
-  else if (k === '[') f = () => $('tm').click(); else if (k === ']') f = () => $('tp').click(); else if (k === 'Escape') f = fecharMenu;
-  else if (k === '?') f = () => { document.querySelector('details').open = true; $('atalhos').scrollIntoView({ block: 'start' }); };
+  else if (k === '[') f = () => $('tm').click(); else if (k === ']') f = () => $('tp').click(); else if (k === 'Escape') f = fecharGaveta;
+  else if (k === '?') f = () => { abrirGaveta('ajuda'); };
   if (!f || e.repeat && !/^Arrow/.test(k)) { if (f) e.preventDefault(); return; }
   e.preventDefault(); if (pistas.length || k === '?' || k === 'Escape') f();
 });
@@ -875,7 +1067,7 @@ addEventListener('appinstalled', () => $('instalar').hidden = true);
 // Pede ao navegador para não apagar as músicas guardadas quando faltar espaço.
 $('abrir').addEventListener('change', () => navigator.storage?.persist?.()); $('somar').addEventListener('change', () => navigator.storage?.persist?.());
 // No GitHub Pages, o separador abre direto no Colab a partir do próprio repositório.
-{ const u = location.hostname.match(/^([\w-]+)\.github\.io$/i)?.[1], rep = location.pathname.split('/')[1]; if (u) { const a = document.createElement('a'); a.href = `https://colab.research.google.com/github/${u}/${rep && !rep.includes('.') ? rep : u + '.github.io'}/blob/main/separador.ipynb`; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Abra o separador no Google Colab'; $('colab').replaceChildren(a); } }
+{ const u = location.hostname.match(/^([\w-]+)\.github\.io$/i)?.[1], rep = location.pathname.split('/')[1]; if (u) for (const a of document.querySelectorAll('.colab')) a.href = `https://colab.research.google.com/github/${u}/${rep && !rep.includes('.') ? rep : u + '.github.io'}/blob/main/separador.ipynb`; }
 (async () => {
   let u = ''; try { u = localStorage.getItem('multipista-ultima') || ''; } catch {}
   const m = (await listar(u)).find(x => x.id === u);

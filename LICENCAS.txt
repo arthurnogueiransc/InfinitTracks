@@ -7,7 +7,13 @@ lame.js        @breezystack/lamejs 1.2.7, licença LGPL-3.0 (arquivo sem altera�
 archivo.woff2  Archivo, Copyright 2020 The Archivo Project Authors, licença SIL Open Font License 1.1
                https://github.com/Omnibus-Type/Archivo
 
-voz-guia.mp3   Voz sintética gerada com o modelo Kokoro 82M, licença Apache-2.0
-               https://huggingface.co/hexgrad/Kokoro-82M
+voz-super.mp3  Fala sintética gerada com o modelo Supertonic 3, da Supertone (código MIT, pesos OpenRAIL-M)
+               https://huggingface.co/Supertone/supertonic-3
+voz-cadu.mp3   Fala sintética gerada com a voz Piper pt_BR cadu (dados CC0)
+               https://github.com/OHF-Voice/voice-datasets
+voz-dii.mp3    Fala sintética gerada com a voz pt-BR dii, da OpenVoiceOS, licença CC BY-NC-SA 4.0.
+               Uso não comercial; este arquivo segue a mesma licença.
+               https://huggingface.co/OpenVoiceOS/pipertts_pt-BR_dii
+               https://creativecommons.org/licenses/by-nc-sa/4.0/
 
 Os modelos de IA usados pelo separador.ipynb não estão incluídos aqui: são baixados na hora do uso e têm termos próprios.
