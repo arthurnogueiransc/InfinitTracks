@@ -7,4 +7,7 @@ lame.js        @breezystack/lamejs 1.2.7, licença LGPL-3.0 (arquivo sem altera�
 archivo.woff2  Archivo, Copyright 2020 The Archivo Project Authors, licença SIL Open Font License 1.1
                https://github.com/Omnibus-Type/Archivo
 
+voz-guia.mp3   Voz sintética gerada com o modelo Kokoro 82M, licença Apache-2.0
+               https://huggingface.co/hexgrad/Kokoro-82M
+
 Os modelos de IA usados pelo separador.ipynb não estão incluídos aqui: são baixados na hora do uso e têm termos próprios.

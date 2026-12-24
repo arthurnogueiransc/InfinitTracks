@@ -1,6 +1,6 @@
 // Guarda o app para abrir sem internet. As músicas não passam por aqui: ficam no próprio navegador.
-const CACHE = 'infinittracks-1';
-const ARQUIVOS = ['./', 'stretch.js', 'lame.js', 'archivo.woff2', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-180.png',
+const CACHE = 'infinittracks-2';
+const ARQUIVOS = ['./', 'stretch.js', 'lame.js', 'archivo.woff2', 'voz-guia.mp3', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-180.png',
   'demo-voz.mp3', 'demo-bateria.mp3', 'demo-baixo.mp3', 'demo-guitarra.mp3', 'demo-piano.mp3', 'demo-outros.mp3'];
 
 self.addEventListener('install', e => e.waitUntil(
