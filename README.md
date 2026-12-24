@@ -7,6 +7,8 @@ App para tocar, mixar e estudar com as faixas separadas de uma música. Funciona
 - Cada faixa tem grave, médio, agudo, reverb, eco e lado. O som geral também tem os seus.
 - Marca as partes da música e tem uma voz guia que conta e anuncia cada uma. Dá para escolher a voz ou gravar a sua.
 - **Salvar projeto** guarda faixas e ajustes num ZIP, que abre em outro aparelho e continua editável.
+- Acha os acordes sozinho, no próprio aparelho, e mostra as cifras no tempo da música. Dá para corrigir, usar capotraste e mudar o tom.
+- Tela de letra com cifra, que destaca a linha e o acorde do momento. A letra vem do separador ou pode ser colada.
 - Baixa uma faixa, várias ou o mix.
 - Atalhos de teclado: a lista está na ajuda do app, com a tecla `?`.
 
