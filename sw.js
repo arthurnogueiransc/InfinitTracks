@@ -1,5 +1,5 @@
 // Guarda o app para abrir sem internet. As músicas não passam por aqui: ficam no próprio navegador.
-const CACHE = 'infinittracks-4';
+const CACHE = 'infinittracks-8';
 const ARQUIVOS = ['./', 'stretch.js', 'lame.js', 'archivo.woff2', 'acordes.js', 'voz-super.mp3', 'voz-cadu.mp3', 'voz-dii.mp3', 'manifest.webmanifest', 'icone-192.png', 'icone-512.png', 'icone-180.png',
   'demo-voz.mp3', 'demo-bateria.mp3', 'demo-baixo.mp3', 'demo-guitarra.mp3', 'demo-piano.mp3', 'demo-outros.mp3'];
 

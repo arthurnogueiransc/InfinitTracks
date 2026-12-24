@@ -93,9 +93,12 @@ main:has(.vazia) :is(#guia,#pistas,#cifra){display:none}
 #cjan{position:relative;overflow:hidden;border-left:1px solid var(--linha);touch-action:pan-y;cursor:grab}
 #cfita{position:absolute;inset:0;will-change:transform}#cfita button{position:absolute;top:14px;height:62px;min-height:0;padding:0 2px 0 min(12px,12%);text-align:left;border-radius:10px;background:var(--linha);font-weight:700;overflow:hidden;text-overflow:clip}
 #cfita button:hover{background:#4c424d}#cfita button.nada{background:transparent;color:var(--suave)}#cfita button.agora{background:var(--ouro);color:var(--tinta)}#cfita button[aria-current=true]{box-shadow:0 0 0 3px #fff inset}
-#cfita svg{position:absolute;left:0;bottom:0}#cfita path{stroke:#6d636c;fill:none}
+#cfita svg{position:absolute;left:0;top:85px}.rl{display:none}
+#cifra.comletra{height:152px}.comletra .rl{display:block;align-self:center}#cifra.comletra .ctl{grid-template-rows:104px 48px;align-content:start}#cifra.comletra .ctl>:not(.rl){align-self:center}.comletra .cag+.cag{height:73px}
+#cvoz{position:absolute;left:0;top:104px;width:100%;height:48px;opacity:.45;pointer-events:none}#cifra:not(.comletra) #cvoz{display:none}
+#cfita .ll{top:108px;height:38px;font-size:14px;font-weight:600;padding:0 6px;background:#3a323bcc;border-radius:7px;white-space:nowrap;text-overflow:ellipsis}#cfita .ll.agora{background:#9ed3e8;color:var(--tinta)}#cfita .ll.fixa{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-color:var(--ouro)}#cfita [aria-current=true]{cursor:ew-resize;touch-action:none}#cfita .levando{opacity:.85;z-index:2}#cfita path{stroke:#6d636c;fill:none}
 .cag{position:absolute;width:2px;background:#fff;top:0;height:11px;pointer-events:none}.cag+.cag{top:auto;bottom:0;height:25px}.cag[hidden]{display:none}
-#cvazia{position:absolute;inset:0;display:flex;align-items:center;padding:0 16px;color:var(--suave)}#cvazia[hidden]{display:none}
+#cvazia{position:absolute;inset:0 0 auto;height:104px;display:flex;align-items:center;padding:0 16px;color:var(--suave)}#cvazia[hidden]{display:none}
 #blocos button{position:absolute;top:6px;bottom:6px;min-height:0;padding:0 7px;border-radius:6px;background:color-mix(in srgb,var(--b,#c5b7c1) 20%,var(--fundo));color:color-mix(in srgb,var(--b,#c5b7c1) 80%,#fff);font-weight:650;font-size:14px;text-align:left;overflow:hidden;min-width:4px}
 #blocos button.agora{background:var(--b);color:var(--tinta)}
 #blocos button[aria-current=true]{box-shadow:0 0 0 2px #fff inset}
@@ -109,7 +112,7 @@ main:has(.vazia) :is(#guia,#pistas,#cifra){display:none}
  .ctl input{grid-column:2;grid-row:1}.ctl b{font-size:15px}
  #guia{grid-template-columns:minmax(0,1fr)}#guia .ctl{display:none}#gonda{height:42px}#monda{grid-column:1}
  #blocos button{font-size:12.5px;padding:0 4px}
- #cifra{grid-template-columns:minmax(0,1fr);height:92px}#cifra .ctl{display:none}#cjan{border:0}#cfita button{top:12px;height:54px}
+ #cifra{grid-template-columns:minmax(0,1fr);height:92px}#cifra .ctl{display:none}#cjan{border:0}#cfita button{top:12px;height:54px}#cfita svg{top:73px}#cvazia{height:92px}#cifra.comletra{height:136px}#cvoz{top:92px;height:44px}#cfita .ll{top:95px;height:36px;font-size:13px}.comletra .cag+.cag{height:69px}
 }
 </style>
 <main>
@@ -119,8 +122,8 @@ main:has(.vazia) :is(#guia,#pistas,#cifra){display:none}
   <label class="arq" for="somar">Adicionar faixas</label>
 </section>
 <section id="cifra" aria-label="Cifras" hidden>
-  <div class="ctl"><div><p>Cifras</p><b id="cagora"></b></div><button id="cedita" data-g="cifras" hidden>Editar</button></div>
-  <div id="cjan"><div id="cfita"></div><i class="cag"></i><i class="cag"></i><div id="cvazia"><button id="cachar">Achar os acordes</button><span id="candar" role="status" hidden></span></div></div>
+  <div class="ctl"><div><p>Cifras</p><b id="cagora"></b></div><button id="cedita" data-g="cifras" hidden>Editar</button><p class="rl">Letra</p><button class="rl" data-g="letra">Editar</button></div>
+  <div id="cjan"><canvas id="cvoz" aria-hidden="true"></canvas><div id="cfita"></div><i class="cag"></i><i class="cag"></i><div id="cvazia"><button id="cachar">Achar os acordes</button><span id="candar" role="status" hidden></span></div></div>
 </section>
 <section id="guia" aria-label="Partes da música">
   <div class="ctl"><b>Partes</b><button id="gedita" data-g="partes">Editar</button></div>
@@ -170,6 +173,8 @@ kbd{font:inherit;font-size:14px;font-weight:700;border-radius:5px;padding:1px 7p
     <button id="nova">Montar do zero</button>
     <label class="arq" id="somarl" for="somar">Adicionar faixa</label>
     <button data-g="partes">Editar partes</button>
+    <button data-g="cifras">Editar cifras</button>
+    <button data-g="letra">Editar letra</button>
     <button data-g="projeto">Salvar projeto</button>
     <button data-g="baixar">Baixar faixas</button>
     <button id="baixar" hidden>Salvar mix em MP3</button>
@@ -183,9 +188,14 @@ kbd{font:inherit;font-size:14px;font-weight:700;border-radius:5px;padding:1px 7p
     <p id="gdica">Toque numa parte da linha do tempo para mudar o nome, mover, apagar ou achar os trechos iguais a ela.</p></div>
   <div class="painel" data-p="cifras" data-t="Cifras">
     <p id="cdica">Toque num acorde da linha para trocar ou apagar. Arraste a linha para andar na música.</p>
+    <div class="lin" id="cmover" hidden><button id="caqui" class="forte">Começa aqui</button><button id="cantes">◀ Uma batida</button><button id="cdepois">Uma batida ▶</button></div>
     <div class="lin" id="ctroca" hidden><div class="lin" id="cusados" style="margin:0"></div></div>
-    <div class="lin" id="ctipos" hidden><select id="craiz" aria-label="Nota do acorde"></select><select id="ctipo" aria-label="Tipo do acorde"></select><label class="cx"><input id="ctodos" type="checkbox" checked>Trocar em todos os iguais</label><button id="capaga">Apagar este</button></div>
-    <div class="lin"><button id="cpor">Pôr acorde aqui</button><label class="cx"><input id="ccheios" type="checkbox">Acordes completos (7, sus, m7)</label><span class="cx" style="cursor:default">Capotraste: <b id="ccapo">sem</b></span><button class="quad" id="cmenos" aria-label="Diminuir capotraste">−</button><button class="quad" id="cmais" aria-label="Aumentar capotraste">+</button><button id="crefaz">Achar de novo</button></div></div>
+    <div class="lin" id="ctipos" hidden><select id="craiz" aria-label="Nota do acorde"></select><select id="ctipo" aria-label="Tipo do acorde"></select><select id="cbaixo" aria-label="Nota do baixo"></select><label class="cx"><input id="ctodos" type="checkbox" checked>Trocar em todos os iguais</label><button id="capaga">Apagar este</button></div>
+    <div class="lin"><button id="cpor">Pôr acorde aqui</button><label class="cx"><input id="csimples" type="checkbox">Só acordes simples (C, Am, G)</label><span class="cx" style="cursor:default">Capotraste: <b id="ccapo">sem</b></span><button class="quad" id="cmenos" aria-label="Diminuir capotraste">−</button><button class="quad" id="cmais" aria-label="Aumentar capotraste">+</button><button id="crefaz">Achar de novo</button></div></div>
+  <div class="painel" data-p="letra" data-t="Letra">
+    <p id="leddica"></p>
+    <div class="lin" id="ledsel" hidden><button id="lcomeca" class="forte">Começa aqui</button><button id="lantes">◀ 0,1 s</button><button id="ldepois">0,1 s ▶</button><label class="cx"><input id="ljunto" type="checkbox" checked>Ajustar as próximas junto</label><button id="lsolta" hidden>Soltar linha</button></div>
+    <div class="lin"><button id="lprimeira">A letra começa aqui</button><button id="lrefaz">Recalcular pela voz</button><button id="ltextoab">Corrigir palavras</button><button id="labre">Ver letra e cifra</button></div></div>
   <div class="painel" data-p="loop" data-t="Loop"><div class="lin"><button id="lparte">Repetir a parte atual</button><button id="la">Começar aqui</button><button id="lb">Terminar aqui</button><button id="lx" hidden>Tirar loop</button></div></div>
   <div class="painel" data-p="met" data-t="Metrônomo">
     <div class="lin"><button id="mliga" class="liga" aria-pressed="false">Ligar</button><label class="umfad">Volume<input id="mvol" type="range" min="0" max="120" value="80"><output id="mvolv">80%</output></label></div>
@@ -209,11 +219,11 @@ kbd{font:inherit;font-size:14px;font-weight:700;border-radius:5px;padding:1px 7p
     <dl class="teclas" id="atalhos">
       <dt><kbd>Espaço</kbd></dt><dd>Tocar e pausar</dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>5 segundos</dd><dt><kbd>Shift</kbd> <kbd>←</kbd> <kbd>→</kbd></dt><dd>Parte anterior e próxima</dd><dt><kbd>↑</kbd> <kbd>↓</kbd></dt><dd>Volume geral</dd><dt><kbd>Home</kbd></dt><dd>Voltar ao começo</dd><dt><kbd>L</kbd></dt><dd>Repetir a parte atual</dd><dt><kbd>C</kbd></dt><dd>Abrir e fechar a letra com cifra</dd><dt><kbd>-</kbd> <kbd>+</kbd></dt><dd>Velocidade</dd><dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Tom</dd><dt><kbd>T</kbd> <kbd>V</kbd></dt><dd>Metrônomo e voz guia</dd><dt><kbd>1</kbd> a <kbd>9</kbd></dt><dd>Silenciar cada faixa. Com Shift, ouvir só ela</dd><dt><kbd>Esc</kbd></dt><dd>Fechar este painel</dd></dl>
     <h3>Separar uma música</h3>
-    <ol><li><a class="colab" href="https://colab.research.google.com/" target="_blank" rel="noopener">Abra o separador no Google Colab</a>, e escolha a GPU T4, que é gratuita.</li><li>Rode as células, envie a música e baixe o ZIP.</li><li>Aqui, toque em Abrir e escolha o ZIP.</li></ol>
+    <ol><li><a class="colab" href="https://colab.research.google.com/" target="_blank" rel="noopener">Abra o separador no Google Colab</a>, e escolha a GPU T4, que é gratuita.</li><li>Rode as células, envie a música, cole a letra na caixa que aparece e baixe o ZIP.</li><li>Aqui, toque em Abrir e escolha o ZIP.</li></ol>
     <h3>Instalar</h3><p>No Android e no computador, use Instalar app no menu ⋯. No iPhone, abra no Safari, toque em Compartilhar e em Adicionar à Tela de Início. Depois da primeira abertura, funciona sem internet.</p>
     <h3>Faixas</h3><p>M silencia e S deixa só aquela faixa. O botão ao lado do nome abre agudo, grave, reverb, eco, divisão pelo estéreo, nome e download. Dois toques num controle voltam ao normal.</p>
-    <h3>Cifras</h3><p>O app ouve a música e acha os acordes sozinho, neste aparelho. Ele acerta a maior parte, mas não tudo: toque num acorde para corrigir. As cifras seguem o tom que você escolher em Tempo.</p>
-    <h3>Letra e cifra</h3><p>Abre a letra com os acordes em cima e destaca a linha que está sendo cantada. A letra pode vir do separador, que ouve a voz e escreve, ou ser colada por você. Ao corrigir uma palavra, os tempos continuam no lugar.</p>
+    <h3>Cifras</h3><p>O app ouve a música e acha os acordes sozinho, neste aparelho. Ele acerta a maior parte, mas não tudo: toque num acorde para corrigir. A barra mostra o baixo: G/B é sol com baixo em si. As cifras seguem o tom que você escolher em Tempo.</p>
+    <h3>Letra e cifra</h3><p>Abre a letra com os acordes em cima e destaca a linha que está sendo cantada. A letra pode vir do separador, que ouve a voz e escreve, ou ser colada por você. Colada no separador, junto com a música, a letra vem com a hora exata de cada palavra. Colada aqui, o app só estima a hora de cada linha pela voz; se uma linha entrar cedo ou tarde, use Acertar tempo, ou arraste a linha na faixa da letra, na tela principal. A faixa mostra a voz em vermelho, para ver onde o canto entra. A letra respeita as partes: não anda na introdução, no solo nem no interlúdio. Ao corrigir uma palavra, os tempos continuam no lugar.</p>
     <h3>Voz guia e partes</h3><p>Antes de cada parte, a voz diz o nome e conta os tempos até a entrada. As partes seguem o metrônomo: se o acento estiver no lugar errado, use O 1 é aqui na hora do primeiro tempo. Marque uma parte certa e use Achar iguais para ele encontrar as repetições.</p>
     <h3>Onde ficam as músicas</h3><p>Só neste navegador. Para levar a outro aparelho ou ter cópia, use Salvar projeto. Tom e BPM são estimativas.</p>
     <h3>Vozes</h3><p>Clara: Supertonic 3, da Supertone. Cadu: Piper. Dii: OpenVoiceOS, licença CC BY-NC-SA 4.0, só para uso não comercial.</p>
@@ -238,13 +248,14 @@ kbd{font:inherit;font-size:14px;font-weight:700;border-radius:5px;padding:1px 7p
 .lin2 .pa{display:inline-flex;flex-direction:column;vertical-align:bottom}.lin2 .cf{min-height:1.25em;font-size:.82em;line-height:1.25;color:var(--ouro);font-weight:700;white-space:nowrap}.lin2 .cf b{font-weight:700;margin-right:.35em;border-radius:5px}.lin2 .cf b:last-child{margin-right:.1em}.semac .cf{display:none}.soac .cf b{margin-right:.7em}
 .lin2.agora{background:var(--placa);color:#fff}.lin2.agora .foi .pl,.lin2 .foi .pl{color:var(--azul,#9ed3e8)}.lin2 .cf b.toca{background:var(--ouro);color:var(--tinta);box-shadow:0 0 0 .16em var(--ouro)}
 [data-modo=sincro] .lin2.foi{color:#7d727b}
+.laprox{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;max-width:46rem;margin:0 auto 20px;font-size:15px;color:var(--suave)}.laprox p{margin:0;flex:1 1 260px}.laprox button{min-height:40px}
 .lvazia{max-width:32em;margin:0 auto 1.4em;font-size:17px}.lvazia p{margin:0 0 12px}.lvazia .mini{margin-top:14px;color:var(--suave);font-size:15px}#letra .forte{background:var(--ouro);color:var(--tinta);font-weight:700}
 #leditor{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:14px max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}#leditor[hidden]{display:none}#leditor p{margin:0;color:var(--suave);font-size:15px}
 #ltexto{flex:1;min-height:120px;width:100%;resize:none;font:inherit;font-size:17px;line-height:1.5;color:inherit;background:var(--placa);border:1px solid var(--linha);border-radius:10px;padding:12px}
 #lpe,#lsincro{flex:none;display:flex;align-items:center;gap:10px 14px;border-top:1px solid var(--linha);padding:8px max(16px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}#lpe[hidden],#lsincro[hidden]{display:none}#lsincro{flex-wrap:wrap}
 #lplay{width:52px;height:52px;padding:0;border-radius:50%;background:var(--txt);color:var(--tinta);flex:none}#lplay svg{width:22px;height:22px;display:block;margin:auto}#lhora{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}#lfim{flex:1}
-#lbate{flex:1 1 260px;min-height:60px;font-size:18px}#laviso:empty{display:none}
-@media(max-width:640px){#letra header{gap:6px}#letra header button{padding:0 10px}#lcorpo section{padding-left:12px}}
+#letra.acertando .lin2:not(.soac){outline:1px dashed #7d727b;outline-offset:-1px}#lbate{flex:1 1 260px;min-height:60px;font-size:18px}#laviso:empty{display:none}
+@media(max-width:640px){#lpe{flex-wrap:wrap}#lpe #lfim{order:9;flex:1 0 100%}#lhora{flex:1;font-size:14px}#lpe{gap:8px 10px}#lpe button:not(#lplay){padding:0 11px;font-size:15px}#letra header{gap:6px}#letra header button{padding:0 10px}#lcorpo section{padding-left:12px}}
 </style>
 <section id="letra" role="dialog" aria-modal="true" aria-labelledby="ltit" data-modo="ler" hidden>
   <header><div class="tit"><h2 id="ltit"></h2><p id="lcapo" hidden></p></div><button class="quad" id="lmenor" aria-label="Letra menor">A−</button><button class="quad" id="lmaior" aria-label="Letra maior">A+</button><button id="ledita">Corrigir letra</button><button class="quad" id="lfecha" aria-label="Fechar a letra">×</button></header>
@@ -252,7 +263,7 @@ kbd{font:inherit;font-size:14px;font-weight:700;border-radius:5px;padding:1px 7p
   <div id="leditor" hidden><p>Uma linha da música em cada linha do texto. Pode colar com cifras: elas são ignoradas, porque os acordes vêm do áudio.</p><textarea id="ltexto" aria-label="Letra da música" spellcheck="false"></textarea><div class="lin" style="margin:0"><button id="lguarda" class="forte">Guardar</button><button id="lcancela">Cancelar</button><button id="ltempo">Marcar o tempo das linhas</button><button id="lsem">Apagar letra</button></div></div>
   <div id="laviso"></div>
   <div id="lsincro" hidden><button id="lbate" class="forte">A linha destacada começou</button><button id="ldesf">Voltar uma linha</button><button id="lpara">Parar</button></div>
-  <div id="lpe"><button id="lplay" aria-label="Tocar"><svg viewBox="0 0 24 24" fill="currentColor"><path id="licone" d="M6 3l15 9-15 9z"/></svg></button><span id="lhora"></span><input id="lfim" type="range" min="0" step="0.1" value="0" aria-label="Posição na música"><button id="lvolta" hidden>Seguir a música</button></div>
+  <div id="lpe"><button id="lplay" aria-label="Tocar"><svg viewBox="0 0 24 24" fill="currentColor"><path id="licone" d="M6 3l15 9-15 9z"/></svg></button><span id="lhora"></span><input id="lfim" type="range" min="0" step="0.1" value="0" aria-label="Posição na música"><button id="lvolta" hidden>Seguir a música</button><button id="lacerta" hidden>Acertar tempo</button><button id="leditat" hidden>Editar</button></div>
 </section>
 <script src="stretch.js"></script>
 <script src="lame.js" defer></script>
@@ -278,7 +289,7 @@ let ctx, mestre, seco, tonal, ritmo, fxT, fxR, fxPronto = null, geral, barraT, b
 let pistas = [], dur = 0, atual = null, geracao = 0;
 let tocando = false, ancoraT = 0, ancoraP = 0, pos = 0;
 const MET = { on: false, vol: 80, comp: 4, um: null, mult: 1, cont: false }, GUIA = { on: false, vol: 100, voz: '' };
-let ajuste = { vel: 100, tom: 0, a: null, b: null, met: { ...MET }, guia: { ...GUIA }, geral: 100, som: { ...GERAL0 }, capo: 0, cheios: false };
+let ajuste = { vel: 100, tom: 0, a: null, b: null, met: { ...MET }, guia: { ...GUIA }, geral: 100, som: { ...GERAL0 }, capo: 0, simples: false };
 
 const mm = s => { s = Math.max(0, Math.floor(s + 1e-6)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 let tAviso; const avisar = (t, some, acao) => { clearTimeout(tAviso); $('aviso').textContent = t; if (acao) { const b = document.createElement('button'); b.textContent = acao[0]; b.onclick = () => { $('aviso').hidden = true; acao[1](); }; $('aviso').append(b); } $('aviso').hidden = !t; if (some) tAviso = setTimeout(() => $('aviso').hidden = true, some); };
@@ -407,8 +418,7 @@ function quadro() {
 // aba em segundo plano não roda quadros: garante o fim da música
 setInterval(() => { if (tocando && ajuste.b == null && posicao() >= dur) pausar(0); }, 500);
 function desenharAgulha() {
-  const atraso = tocando && comFx() && fxT?.atraso ? fxT.atraso * ajuste.vel / 100 : 0;
-  const p = Math.max(0, posicao() - atraso), x = dur ? p / dur * 100 : 0;
+  const p = ouvidoAgora(), x = dur ? p / dur * 100 : 0;
   for (const q of pistas) q.agulha.style.transform = `translateX(${x}%)`;
   $('monda').lastElementChild.style.transform = $('gonda').lastElementChild.style.transform = `translateX(${x}%)`;
   const t = mm(p); if ($('agora').textContent !== t) $('agora').textContent = t;
@@ -595,7 +605,7 @@ function mostrarGuia() {
   $('gliga').setAttribute('aria-pressed', guia.on); $('gliga').textContent = guia.on ? 'Ligada' : 'Ligar'; $('gvol').value = guia.vol; $('gvolv').textContent = guia.vol + '%'; $('gvoz').value = vozAtual(); $('minha').hidden = vozAtual() !== 'minha'; mostrarAbas(); $('gdica').hidden = !!parteSel;
   for (const i of ['gsel', 'gtroca', 'gmove', 'gapaga', 'giguais']) $(i).hidden = !parteSel; if (parteSel) $('gsel').textContent = nomeParte(parteSel)[0] + ':'; desenharPartes();
 }
-function mudarPartes(f) { atual.partes = f([...(atual.partes || [])]).sort((a, b) => a.t - b.t); mostrarGuia(); if (letraAberta) montarLetra(); reagendar(); guardarAjuste(); }
+function mudarPartes(f) { atual.partes = f([...(atual.partes || [])]).sort((a, b) => a.t - b.t); mostrarGuia(); if (atual.letraAprox && comTempo()) { const e = recalcular(atual.letra); if (e) atual.letra = e; mostrarLinhas(); } if (letraAberta) montarLetra(); reagendar(); guardarAjuste(); }
 const comBatidas = async () => { if (!grade.length) await acharBatidas(); return grade.length; };
 async function marcarParte() {
   if (!pistas.length) return; const t0 = ouvido(), k = $('gtipo').value; await comBatidas(); const t = encaixar(t0), p = { t, k };
@@ -674,7 +684,7 @@ async function acharIguais() {
 const SUST = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'], BEMOL = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'], MISTO = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
 const TIPOS = ['min', 'maj', 'dim', 'aug', 'min6', 'maj6', 'min7', 'minmaj7', 'maj7', '7', 'dim7', 'hdim7', 'sus2', 'sus4'], SUF = { maj: '', min: 'm', 7: '7', maj7: '7M', min7: 'm7', sus4: 'sus4', sus2: 'sus2', maj6: '6', min6: 'm6', dim: '°', dim7: '°7', hdim7: 'm7(b5)', aug: '(#5)', minmaj7: 'm(7M)' };
 const simples = q => /^min/.test(q) ? 'min' : /dim/.test(q) ? 'dim' : 'maj', mod12 = v => ((v % 12) + 12) % 12;
-const cifrasDe = v => Array.isArray(v) ? v.filter(c => c && Number.isFinite(c.t) && c.t >= 0 && Number.isInteger(c.r) && c.r >= -1 && c.r < 12 && SUF[c.q] !== undefined).map(c => ({ t: c.t, r: c.r, q: c.q })).sort((a, b) => a.t - b.t).slice(0, 5000) : null;
+const cifrasDe = v => Array.isArray(v) ? v.filter(c => c && Number.isFinite(c.t) && c.t >= 0 && Number.isInteger(c.r) && c.r >= -1 && c.r < 12 && SUF[c.q] !== undefined).map(c => ({ t: c.t, r: c.r, q: c.q, ...(Number.isInteger(c.b) && c.b >= 0 && c.b < 12 && c.b !== c.r && c.r >= 0 ? { b: c.b } : {}) })).sort((a, b) => a.t - b.t).slice(0, 5000) : null;
 // O tom é o que melhor explica os acordes. Serve para escolher entre sustenido e bemol.
 const tons = new WeakMap(); function tomDasCifras(cs) {
   if (tons.has(cs)) return tons.get(cs); const peso = {}; cs.forEach((c, i) => { if (c.r >= 0) { const k = c.r + simples(c.q); peso[k] = (peso[k] || 0) + (cs[i + 1]?.t ?? dur) - c.t; } });
@@ -682,22 +692,23 @@ const tons = new WeakMap(); function tomDasCifras(cs) {
 }
 const desvio = () => ajuste.tom - (ajuste.capo || 0);
 const nomes = () => { const cs = atual?.cifras, t = mod12((cs?.length ? tomDasCifras(cs) : 0) + desvio()); return [5, 10, 3, 8, 1].includes(t) ? BEMOL : t === 0 ? MISTO : SUST; };
-const nomeCifra = (c, cheio = ajuste.cheios, ns = nomes()) => c.r < 0 ? '–' : ns[mod12(c.r + desvio())] + SUF[cheio ? c.q : simples(c.q)];
+const nomeCifra = (c, ns = nomes()) => c.r < 0 ? '–' : ns[mod12(c.r + desvio())] + (ajuste.simples ? SUF[simples(c.q)] : SUF[c.q] + (c.b != null ? '/' + ns[mod12(c.b + desvio())] : ''));
 // O que aparece: acordes vizinhos que ficam com o mesmo nome viram um só.
-function vistas() { const cs = atual?.cifras || [], ns = nomes(), v = []; cs.forEach((c, i) => { const n = nomeCifra(c, ajuste.cheios, ns), f = cs[i + 1]?.t ?? dur; if (v.at(-1)?.n === n) v.at(-1).f = f; else v.push({ t: c.t, f, n, c }); }); return v; }
+function vistas() { const cs = atual?.cifras || [], ns = nomes(), v = []; cs.forEach((c, i) => { const n = nomeCifra(c, ns), f = cs[i + 1]?.t ?? dur; if (v.at(-1)?.n === n) v.at(-1).f = f; else v.push({ t: c.t, f, n, c }); }); return v; }
 let cifV = [], cifAgora = -1, cifSel = null, cifPx = 60, cifA = 140, ouvindo = null, operario = null, andamento = 0;
 function mostrarCifras() {
   const m = atual, tem = m?.cifras?.length, faixa = $('cfita'); cifV = tem ? vistas() : []; cifAgora = -1; if (!m?.cifras?.includes(cifSel)) cifSel = null; $('cifra').hidden = !pistas.length;
   $('cvazia').hidden = !!tem; $('cachar').hidden = ouvindo === m; $('cachar').textContent = m?.cifras ? 'Não achei acordes. Procurar de novo' : 'Achar os acordes'; $('candar').hidden = ouvindo !== m; $('candar').textContent = `Achando os acordes… ${Math.round(andamento * 100)}%`; $('cedita').hidden = !tem;
   cifA = $('cjan').clientWidth < 520 ? 76 : 140; const batida = grade.length > 2 ? (grade.at(-1).t - grade[0].t) / (grade.length - 1) : 60 / (m?.info?.bpm || 100); cifPx = Math.max(36, Math.min(130, (cifA < 100 ? 34 : 44) / batida));
-  for (const x of $('cjan').querySelectorAll('.cag')) { x.style.left = cifA + 'px'; x.hidden = !tem; }
-  faixa.replaceChildren(...cifV.map(v => { const b = document.createElement('button'), w = (v.f - v.t) * cifPx - 4; b.textContent = v.n; b.style.left = v.t * cifPx + 2 + 'px'; b.style.width = Math.max(6, w) + 'px'; b.style.fontSize = Math.max(12, Math.min(cifA < 100 ? 26 : 30, (w - 14) / (v.n.length * .62))) + 'px'; if (v.n === '–') b.className = 'nada'; if (cifSel && v.c === cifSel) b.setAttribute('aria-current', true); b.setAttribute('aria-label', 'Acorde ' + v.n); b.onclick = () => { if (arrastou) return; escolherCifra(v.c); }; return b; }));
+  for (const x of $('cjan').querySelectorAll('.cag')) { x.style.left = cifA + 'px'; x.hidden = !tem && !comTempo(); }
+  faixa.replaceChildren(...cifV.map(v => { const b = document.createElement('button'), w = (v.f - v.t) * cifPx - 4; b.textContent = v.n; b.style.left = v.t * cifPx + 2 + 'px'; b.style.width = Math.max(6, w) + 'px'; b.style.fontSize = Math.max(12, Math.min(cifA < 100 ? 26 : 30, (w - 14) / (v.n.length * .62))) + 'px'; if (v.n === '–') b.className = 'nada'; if (cifSel && v.c === cifSel) b.setAttribute('aria-current', true); b.dataset.c = ''; b.setAttribute('aria-label', 'Acorde ' + v.n); b.onclick = () => { if (arrastou) return; escolherCifra(v.c); }; return b; }));
   if (tem && grade.length > 1) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), p = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('width', Math.ceil(dur * cifPx)); s.setAttribute('height', 18); p.setAttribute('d', grade.map(x => `M${(x.t * cifPx).toFixed(1)} 18v-${x.forte ? 16 : 7}`).join('')); s.append(p); faixa.append(s); }
-  if (painel === 'cifras') mostrarEdicao(); andarCifra(posicao()); if (letraAberta) montarLetra();
+  if (painel === 'cifras') mostrarEdicao(); linEls = []; mostrarLinhas(); if (letraAberta && !sincro && $('letra').dataset.modo === 'ler') montarLetra();
 }
 function andarCifra(p) {
+  $('cfita').style.transform = `translateX(${(cifA - p * cifPx).toFixed(1)}px)`; andarLinha(p);
   if (!cifV.length) { if (cifAgora !== -2) { $('cagora').textContent = ''; cifAgora = -2; } return; }
-  $('cfita').style.transform = `translateX(${(cifA - p * cifPx).toFixed(1)}px)`; const i = cifV.findLastIndex(v => v.t <= p + .04); if (i === cifAgora) return;
+  const i = cifV.findLastIndex(v => v.t <= p + .04); if (i === cifAgora) return;
   const f = $('cfita').children; f[cifAgora]?.classList.remove('agora'); f[i]?.classList.add('agora'); cifAgora = i; $('cagora').textContent = cifV[i]?.n || '';
 }
 // ---------- achar os acordes ----------
@@ -725,109 +736,247 @@ async function acharCifras(sozinho) {
   const m = atual, g = geracao, vale = () => g === geracao && atual === m; if (!pistas.length || ouvindo === m) return; ouvindo = m; andamento = 0; mostrarCifras();
   try {
     await comBatidas(); if (!vale()) return; const y = await somMono(); if (!vale()) return;
-    const r = await escutar(y, k => { andamento = k; if (vale()) $('candar').textContent = `Achando os acordes… ${Math.round(k * 100)}%`; }, vale); if (!r || !vale()) return;
-    const v = m.cifras, n = decifrar(r); m.cifras = n.some(c => c.r >= 0) ? n : []; guardarAjuste(); if (!sozinho && v?.length) avisar('Acordes refeitos.', 7000, ['Desfazer', () => { if (m === atual) mudarCifras(() => v); }]);
+    const r = await escutar(y, k => { andamento = k; if (vale()) for (const x of [$('candar'), $('landar')]) if (x) x.textContent = `Achando os acordes… ${Math.round(k * 100)}%`; }, vale); if (!r || !vale()) return;
+    const v = m.cifras, n = decifrar(r); m.cifras = n.some(c => c.r >= 0) ? comBaixo(n) : []; m.baixos = true; guardarAjuste(); if (!sozinho && v?.length) avisar('Acordes refeitos.', 7000, ['Desfazer', () => { if (m === atual) mudarCifras(() => v); }]);
   } catch (e) { console.warn(e); if (vale() && !sozinho) avisar('Não consegui achar os acordes. Feche outras abas e tente de novo.', 6000); }
   finally { if (ouvindo === m) ouvindo = null; if (vale()) mostrarCifras(); }
 }
+// Nota do baixo em cada batida, para escrever G/B quando o baixo fica fora da nota principal do acorde.
+const TERCAS = { min: [3, 7], maj: [4, 7], dim: [3, 6], aug: [4, 8], min6: [3, 7, 9], maj6: [4, 7, 9], min7: [3, 7, 10], minmaj7: [3, 7, 11], maj7: [4, 7, 11], 7: [4, 7, 10], dim7: [3, 6, 9], hdim7: [3, 6, 10], sus2: [2, 7], sus4: [5, 7] };
+function notasDoBaixo() {
+  const cs = pistas.filter(p => tipo(p.pai || p.nome) === 'baixo').flatMap(canais); if (!cs.length || grade.length < 4) return null; const sr = ctx.sampleRate / 4, N = 8192, n = Math.round(sr * .3), re = new Float64Array(N), im = new Float64Array(N), mg = new Float64Array(N / 2), o = [];
+  for (const x of grade) {
+    re.fill(0); im.fill(0); const a = Math.round((x.t + .03) * ctx.sampleRate); let e = 0; for (const c of cs) for (let i = 0; i < n; i++) { let v = 0; for (let k = 0; k < 4; k++) v += c[a + i * 4 + k] || 0; re[i] += v * (.5 - .5 * Math.cos(2 * Math.PI * i / n)); } for (let i = 0; i < n; i++) e += re[i] ** 2; fft(re, im); for (let i = 0; i < N / 2; i++) mg[i] = Math.hypot(re[i], im[i]);
+    let m = [0, -1]; for (let k = 28; k <= 55; k++) { const f = 440 * 2 ** ((k - 69) / 12); let s = 0; [1, .8, .6, .45, .3].forEach((w, h) => { const c = f * (h + 1) * N / sr, d = Math.max(1, c * .012); let mx = 0; for (let i = Math.floor(c - d); i <= Math.ceil(c + d); i++) mx = Math.max(mx, mg[i] || 0); s += w * Math.sqrt(mx); }); if (k > 40) { const c = Math.round(f / 2 * N / sr); if (Math.max(mg[c - 1], mg[c], mg[c + 1]) > .35 * Math.max(...mg.subarray(Math.round(f * N / sr) - 1, Math.round(f * N / sr) + 2))) s *= .8; } if (s > m[0]) m = [s, k % 12]; } o.push({ t: x.t, n: m[1], e });
+  }
+  const forte = [...o].sort((a, b) => b.e - a.e)[Math.floor(o.length / 5)].e; for (const x of o) if (x.e < forte * .01) x.n = -1; return o;
+}
+function comBaixo(cs) {
+  const B = notasDoBaixo(); if (!B) return cs; const o = [];
+  cs.forEach((c, i) => {
+    const f = cs[i + 1]?.t ?? dur, x = B.filter(b => b.t > c.t - .08 && b.t < f - .08); if (c.r < 0 || !x.length) return o.push(c); const { b: _, ...base } = c, vale = n => TERCAS[c.q].some(d => (c.r + d) % 12 === n), por = (t, n) => o.push({ ...base, t, ...(n !== c.r && vale(n) ? { b: n } : {}) });
+    const g = []; for (const b of x) { if (g.length && (g.at(-1).n === b.n || b.n < 0)) g.at(-1).q++; else g.push({ t: b.t, n: b.n, q: 1 }); }
+    // Só conta o baixo que segura pelo menos duas batidas, ou o acorde inteiro quando ele é curto.
+    const fica = g.filter(y => y.n >= 0 && (y.q >= 2 || y.q === x.length)); if (!fica.length || fica[0] !== g[0]) { por(c.t, c.r); } else por(c.t, fica[0].n);
+    for (const y of fica) if (y !== g[0] && (y.n === c.r || vale(y.n)) && (o.at(-1).b ?? c.r) !== y.n) por(y.t, y.n);
+  });
+  return o.filter((c, i) => !i || !igualC(c, o[i - 1]));
+}
+async function porBaixos() { const m = atual, g = geracao; if (!m.cifras?.length || m.baixos || !await comBatidas() || g !== geracao) return; m.baixos = true; m.cifras = comBaixo(m.cifras); guardarAjuste(); mostrarCifras(); }
 // ---------- corrigir ----------
-function mudarCifras(f) { const v = f((atual.cifras || []).map(c => c)); v.sort((a, b) => a.t - b.t); atual.cifras = v.filter((c, i) => !i || c.r !== v[i - 1].r || c.q !== v[i - 1].q || c === cifSel); guardarAjuste(); mostrarCifras(); }
+function mudarCifras(f) { const v = f((atual.cifras || []).map(c => c)); v.sort((a, b) => a.t - b.t); atual.cifras = v.filter((c, i) => !i || !igualC(c, v[i - 1]) || c === cifSel); guardarAjuste(); mostrarCifras(); }
 function escolherCifra(c, nova) { $('ctodos').checked = !nova; if (tocando) pausar(); ir(c.t); if (painel !== 'cifras') abrirGaveta('cifras'); cifSel = c; mostrarCifras(); }
-const mesmaCara = (a, b) => a.r === b.r && (ajuste.cheios ? a.q === b.q : a.r < 0 || simples(a.q) === simples(b.q));
-function trocarCifra(r, q) {
-  const a = cifSel, v = atual.cifras, m = atual; if (!a) return; const alvo = $('ctodos').checked ? v.filter(c => mesmaCara(c, a)) : trechoDe(a), novo = c => ({ t: c.t, r, q }), n = v.map(c => { if (!alvo.includes(c)) return c; const x = novo(c); if (c === a) cifSel = x; return x; });
+const mesmaCara = (a, b) => a.r === b.r && (a.r < 0 || (ajuste.simples ? simples(a.q) === simples(b.q) : igualC(a, b)));
+const igualC = (a, b) => a.r === b.r && a.q === b.q && (a.b ?? -1) === (b.b ?? -1);
+function trocarCifra(r, q, b) {
+  const a = cifSel, v = atual.cifras, m = atual; if (!a) return; const alvo = $('ctodos').checked ? v.filter(c => mesmaCara(c, a)) : trechoDe(a), novo = c => ({ t: c.t, r, q, ...(b != null && b !== r ? { b } : {}) }), n = v.map(c => { if (!alvo.includes(c)) return c; const x = novo(c); if (c === a) cifSel = x; return x; });
   mudarCifras(() => n); if (alvo.length > 1 && $('ctodos').checked) avisar(`${alvo.length} acordes trocados.`, 6000, ['Desfazer', () => { if (m === atual) mudarCifras(() => v); }]);
 }
 // Um bloco na tela pode juntar vários acordes guardados (C e C7, no modo simples).
 const trechoDe = a => { const v = atual.cifras, i = v.indexOf(a), o = [a]; for (let j = i + 1; j < v.length && mesmaCara(v[j], a); j++) o.push(v[j]); return o; };
 function mostrarEdicao() {
-  const tem = !!cifSel, ns = nomes(), us = [], vistos = new Set(); for (const c of atual?.cifras || []) { const n = nomeCifra(c, ajuste.cheios, ns); if (c.r >= 0 && !vistos.has(n)) { vistos.add(n); us.push([n, c]); } }
-  $('cdica').hidden = tem; $('ctroca').hidden = !tem; $('ctipos').hidden = !tem; if (tem) $('gtitulo').textContent = 'Trocar o acorde ' + nomeCifra(cifSel); else $('gtitulo').textContent = 'Cifras';
-  if (tem) { $('cusados').replaceChildren(...us.slice(0, 14).map(([n, c]) => { const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-pressed', mesmaCara(c, cifSel)); b.className = 'liga'; b.onclick = () => trocarCifra(c.r, c.q); return b; })); $('craiz').replaceChildren(...ns.map((n, i) => new Option(n, i))); $('craiz').value = mod12(Math.max(0, cifSel.r) + desvio()); $('ctipo').value = cifSel.q; }
-  $('ccapo').textContent = ajuste.capo ? ajuste.capo + 'ª casa' : 'sem'; $('ccheios').checked = !!ajuste.cheios;
+  const tem = !!cifSel, ns = nomes(), us = [], vistos = new Set(); for (const c of atual?.cifras || []) { const n = nomeCifra(c, ns); if (c.r >= 0 && !vistos.has(n)) { vistos.add(n); us.push([n, c]); } }
+  $('cdica').textContent = tem ? 'Arraste o acorde escolhido para mudar a hora dele, ou use os botões.' : 'Toque num acorde da linha para trocar, mover ou apagar. Arraste a linha para andar na música.'; $('cmover').hidden = !tem; $('ctroca').hidden = !tem; $('ctipos').hidden = !tem; if (tem) $('gtitulo').textContent = 'Trocar o acorde ' + nomeCifra(cifSel); else $('gtitulo').textContent = 'Cifras';
+  if (tem) { $('cusados').replaceChildren(...us.slice(0, 18).map(([n, c]) => { const b = document.createElement('button'); b.textContent = n; b.setAttribute('aria-pressed', mesmaCara(c, cifSel)); b.className = 'liga'; b.onclick = () => trocarCifra(c.r, c.q, c.b); return b; })); $('craiz').replaceChildren(...ns.map((n, i) => new Option(n, i))); $('craiz').value = mod12(Math.max(0, cifSel.r) + desvio()); $('ctipo').value = cifSel.q; $('cbaixo').replaceChildren(new Option('baixo na própria nota', ''), ...ns.map((n, i) => new Option('baixo em ' + n, i))); $('cbaixo').value = cifSel.b == null ? '' : mod12(cifSel.b + desvio()); $('cbaixo').hidden = !!ajuste.simples; }
+  $('ccapo').textContent = ajuste.capo ? ajuste.capo + 'ª casa' : 'sem'; $('csimples').checked = !!ajuste.simples;
 }
 $('ctipo').replaceChildren(...Object.entries({ maj: 'maior', min: 'menor (m)', 7: 'com sétima (7)', maj7: 'sétima maior (7M)', min7: 'menor com sétima (m7)', sus4: 'sus4', sus2: 'sus2', maj6: 'sexta (6)', min6: 'menor com sexta (m6)', dim: 'diminuto (°)', dim7: 'diminuto com sétima (°7)', hdim7: 'meio diminuto, m7(b5)', aug: 'quinta aumentada (#5)', minmaj7: 'menor com sétima maior' }).map(([k, t]) => new Option(t, k)));
 $('cachar').onclick = () => acharCifras(); $('crefaz').onclick = () => acharCifras();
-$('craiz').onchange = $('ctipo').onchange = () => trocarCifra(mod12(+$('craiz').value - desvio()), $('ctipo').value);
-$('cpor').onclick = () => { const p = posicao(), t = grade.length ? grade.reduce((a, x) => Math.abs(x.t - p) < Math.abs(a - p) ? x.t : a, grade[0].t) : p, v = atual.cifras || [], ja = v.find(c => Math.abs(c.t - t) < .08); if (ja) return escolherCifra(ja); const d = v.findLast(c => c.t < t) || { r: 0, q: 'maj' }; cifSel = { t, r: d.r, q: d.q }; const novo = cifSel; mudarCifras(v => [...v, novo]); escolherCifra(novo, true); avisar('Agora escolha o acorde que entra aqui.', 5000); };
+$('craiz').onchange = $('ctipo').onchange = $('cbaixo').onchange = () => { const b = $('cbaixo').value; trocarCifra(mod12(+$('craiz').value - desvio()), $('ctipo').value, b === '' ? null : mod12(+b - desvio())); };
+$('cpor').onclick = () => { const p = posicao(), t = grade.length ? grade.reduce((a, x) => Math.abs(x.t - p) < Math.abs(a - p) ? x.t : a, grade[0].t) : p, v = atual.cifras || [], ja = v.find(c => Math.abs(c.t - t) < .08); if (ja) return escolherCifra(ja); const d = v.findLast(c => c.t < t) || { r: 0, q: 'maj' }; cifSel = { ...d, t }; const novo = cifSel; mudarCifras(v => [...v, novo]); escolherCifra(novo, true); avisar('Agora escolha o acorde que entra aqui.', 5000); };
 $('capaga').onclick = () => { const v = atual.cifras, m = atual, fora = trechoDe(cifSel); cifSel = null; mudarCifras(() => { const n = v.filter(c => !fora.includes(c)); if (n.length && fora[0] === v[0]) n[0] = { ...n[0], t: v[0].t }; return n; }); avisar('Acorde apagado. O anterior continua no lugar dele.', 6000, ['Desfazer', () => { if (m === atual) mudarCifras(() => v); }]); };
-const capo = d => { ajuste.capo = Math.max(0, Math.min(11, (ajuste.capo || 0) + d)); guardarAjuste(); mostrarCifras(); }; $('cmenos').onclick = () => capo(-1); $('cmais').onclick = () => capo(1); $('ccheios').onchange = e => { ajuste.cheios = e.target.checked; guardarAjuste(); mostrarCifras(); };
-// Arrastar a linha das cifras anda na música.
-let arrastou = false; { const j = $('cjan'); let x0 = null, p0; j.onpointerdown = e => { if (e.button) return; x0 = e.clientX; p0 = posicao(); arrastou = false; }; j.onpointermove = e => { if (x0 == null || !cifV.length) return; const d = e.clientX - x0; if (!arrastou && Math.abs(d) < 6) return; if (!arrastou) { arrastou = true; try { j.setPointerCapture(e.pointerId); } catch {} } ir(p0 - d / cifPx); }; j.onpointerup = j.onpointercancel = () => { x0 = null; setTimeout(() => arrastou = false); }; }
+const capo = d => { ajuste.capo = Math.max(0, Math.min(11, (ajuste.capo || 0) + d)); guardarAjuste(); mostrarCifras(); }; $('cmenos').onclick = () => capo(-1); $('cmais').onclick = () => capo(1); $('csimples').onchange = e => { ajuste.simples = e.target.checked; guardarAjuste(); mostrarCifras(); };
+// Muda a hora em que o acorde entra, sempre numa batida e sem atropelar os vizinhos.
+function moverCifra(t) {
+  const v = atual.cifras, m = atual, a = cifSel, i = v.indexOf(a); if (i < 0) return; if (grade.length) t = grade.reduce((x, g) => Math.abs(g.t - t) < Math.abs(x - t) ? g.t : x, grade[0].t); const bl = trechoDe(a), min = i ? v[i - 1].t + .05 : 0, max = (v[i + bl.length]?.t ?? dur) - .05; t = Math.max(min, Math.min(max, t)); if (Math.abs(t - a.t) < .02) return mostrarCifras();
+  const n = v.filter(c => !(bl.includes(c) && c !== a && c.t <= t)).map(c => c === a ? cifSel = { ...a, t } : c); mudarCifras(() => n); ir(t); avisar('Acorde mudado de lugar.', 6000, ['Desfazer', () => { if (m === atual) { cifSel = null; mudarCifras(() => v); } }]);
+}
+$('caqui').onclick = () => moverCifra(ouvidoAgora()); const batidaDe = d => { const i = grade.reduce((x, g, k) => Math.abs(g.t - cifSel.t) < Math.abs(grade[x].t - cifSel.t) ? k : x, 0); moverCifra(grade[i + d]?.t ?? cifSel.t + d * .5); }; $('cantes').onclick = () => batidaDe(-1); $('cdepois').onclick = () => batidaDe(1);
+// Arrastar a linha das cifras anda na música. Arrastar o acorde ou a linha da letra que está escolhida muda a hora dela.
+let arrastou = false; {
+  const j = $('cjan'); let x0 = null, p0, alvo = null, esq = 0;
+  j.onpointerdown = e => { if (e.button) return; x0 = e.clientX; p0 = posicao(); arrastou = false; const b = e.target.closest?.('button[aria-current=true]'); alvo = b?.dataset.l != null || b?.dataset.c != null ? b : null; esq = alvo ? parseFloat(alvo.style.left) : 0; };
+  j.onpointermove = e => { if (x0 == null || !cifV.length && !linEls.length) return; const d = e.clientX - x0; if (!arrastou && Math.abs(d) < 6) return; if (!arrastou) { arrastou = true; try { j.setPointerCapture(e.pointerId); } catch {} } if (alvo) { alvo.style.left = esq + d + 'px'; alvo.classList.add('levando'); } else ir(p0 - d / cifPx); };
+  j.onpointerup = j.onpointercancel = e => { const d = x0 == null ? 0 : e.clientX - x0, a = alvo; x0 = alvo = null; if (a && arrastou) { if (e.type === 'pointercancel') mostrarCifras(); else if (a.dataset.l != null) { const i = +a.dataset.l; ancorar(i, !$('ljunto').checked, Math.max(0, atual.letra[i].t + d / cifPx)); if (!tocando) ir(linSel.t); } else moverCifra(cifSel.t + d / cifPx); } setTimeout(() => arrastou = false); };
+}
 new ResizeObserver(() => { if (cifV.length && cifA !== ($('cjan').clientWidth < 520 ? 76 : 140)) mostrarCifras(); }).observe($('cjan'));
 // ---------- letra com cifra ----------
+// O que está saindo do alto-falante agora: fone sem fio atrasa o som, e a tela espera por ele.
+const ouvidoAgora = () => Math.max(0, posicao() - (tocando ? ((comFx() && fxT?.atraso || 0) + Math.min(.7, ctx.outputLatency || 0)) * ajuste.vel / 100 : 0));
 let letraAberta = false, itens = [], itemAgora = -1, acAgora = null, segue = true, sincro = null, telaAcesa = null;
 const palavras = s => s.trim().split(/\s+/).filter(Boolean), limpa = w => w.toLowerCase().normalize('NFD').replace(/[^\p{L}\d]/gu, '');
 // Vem do separador como [início, fim, palavra]; no projeto, como linhas prontas.
-const letraDe = v => { if (!Array.isArray(v)) return null; const o = v.slice(0, 600).map(l => { const ws = (Array.isArray(l) ? l.map(w => [w?.[0], w?.[2], w?.[1]]) : (l?.p || []).map(w => [w?.[0], w?.[1]])).filter(w => typeof w[1] === 'string' && w[1].trim()).slice(0, 80).map(w => [Number.isFinite(w[0]) ? w[0] : null, w[1].trim().slice(0, 60), w[2]]); if (!ws.length) return null; const t = ws[0][0], f = Array.isArray(l) ? ws.at(-1)[2] : l.f; return { t, f: Number.isFinite(f) ? f : t == null ? null : ws.at(-1)[0] + .5, p: ws.map(w => [w[0], w[1]]) }; }).filter(Boolean); return o.length ? o : null; };
+const letraDe = v => { if (!Array.isArray(v)) return null; const o = v.slice(0, 600).map(l => { const ws = (Array.isArray(l) ? l.map(w => [w?.[0], w?.[2], w?.[1]]) : (l?.p || []).map(w => [w?.[0], w?.[1]])).filter(w => typeof w[1] === 'string' && w[1].trim()).slice(0, 80).map(w => [Number.isFinite(w[0]) ? w[0] : null, w[1].trim().slice(0, 60), w[2]]); if (!ws.length) return null; const t = ws[0][0], f = Array.isArray(l) ? ws.at(-1)[2] : l.f; return { t, f: Number.isFinite(f) ? f : t == null ? null : ws.at(-1)[0] + .5, p: ws.map(w => [w[0], w[1]]), ...(l.x ? { x: 1 } : {}) }; }).filter(Boolean); return o.length ? o : null; };
 const comTempo = () => !!atual?.letra?.length && atual.letra.every(l => l.t != null);
-function abrirLetra() { if (letraAberta) return fecharLetra(); if (!atual) return; fecharGaveta(); letraAberta = true; segue = true; $('letra').hidden = false; document.body.classList.add('lendo'); for (const e of document.querySelectorAll('body>header,main,#base')) e.inert = true; $('laviso').append($('aviso')); modoLetra('ler'); montarLetra(); $('lfecha').focus({ preventScroll: true }); try { navigator.wakeLock?.request('screen').then(w => letraAberta ? telaAcesa = w : w.release()).catch(() => {}); } catch {} }
-function fecharLetra() { if (sincro) pararSincro(false); letraAberta = false; $('letra').hidden = true; document.body.classList.remove('lendo'); for (const e of document.querySelectorAll('body>header,main,#base')) e.inert = false; $('mesa').before($('aviso')); telaAcesa?.release().catch(() => {}); telaAcesa = null; $('letrab').focus({ preventScroll: true }); }
-function modoLetra(m) { $('letra').dataset.modo = m; $('lcorpo').hidden = m === 'editar'; $('leditor').hidden = m !== 'editar'; $('lsincro').hidden = m !== 'sincro'; $('lpe').hidden = m === 'editar'; }
+function abrirLetra() { if (letraAberta) return fecharLetra(); if (!atual) return; fecharGaveta(); letraAberta = true; segue = true; $('letra').hidden = false; document.body.classList.add('lendo'); for (const e of document.querySelectorAll('body>header,main,#base')) e.inert = true; $('laviso').append($('aviso')); modoLetra('ler'); acertarTempos(); montarLetra(); if (!atual.cifras && pistas.length) acharCifras(true); $('lfecha').focus({ preventScroll: true }); try { navigator.wakeLock?.request('screen').then(w => letraAberta ? telaAcesa = w : w.release()).catch(() => {}); } catch {} }
+function fecharLetra() { if (sincro) pararSincro(false); if (acertando) modoAcerto(false); letraAberta = false; $('letra').hidden = true; document.body.classList.remove('lendo'); for (const e of document.querySelectorAll('body>header,main,#base')) e.inert = false; $('mesa').before($('aviso')); telaAcesa?.release().catch(() => {}); telaAcesa = null; $('letrab').focus({ preventScroll: true }); }
+function modoLetra(m) { $('letra').dataset.modo = m; if (acertando && m !== 'ler') modoAcerto(false); $('lacerta').hidden = $('leditat').hidden = m !== 'ler'; $('lcorpo').hidden = m === 'editar'; $('leditor').hidden = m !== 'editar'; $('lsincro').hidden = m !== 'sincro'; $('lpe').hidden = m === 'editar'; }
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
 function montarLetra() {
   const c = $('lcorpo'), topo = c.scrollTop, L = atual.letra || [], pronta = comTempo(), V = atual.cifras?.length ? vistas() : [], ps = (atual.partes || []).filter(p => p.k !== 'fim'), comp = passo(0) * (ajuste.met.comp > 1 ? ajuste.met.comp : 4);
-  $('ltit').textContent = atual.titulo; itens = []; itemAgora = -1; acAgora = null; c.replaceChildren(); $('ledita').textContent = L.length ? 'Corrigir letra' : 'Colar a letra'; $('lfim').max = dur; $('lcapo').hidden = !ajuste.capo || !V.length; $('lcapo').textContent = `Capotraste na ${ajuste.capo}ª casa`;
+  $('ltit').textContent = atual.titulo; $('lacerta').hidden = $('leditat').hidden = !pronta || !!sincro; itens = []; itemAgora = -1; acAgora = null; c.replaceChildren(); $('ledita').textContent = L.length ? 'Corrigir letra' : 'Colar a letra'; $('lfim').max = dur; $('lcapo').hidden = !ajuste.capo || !V.length; $('lcapo').textContent = `Capotraste na ${ajuste.capo}ª casa`;
   const linha = (t, f, ws) => { const x = { t, f, ws, ini: [] }; itens.push(x); return x; };
   const soCifras = (a, b) => { const m = V.filter(v => v.t >= a && v.t < b && v.n !== '–'); let x = null, pa = -2; for (const v of m) { const p = ps.findLastIndex(q => q.t <= v.t + .1); if (!x || p !== pa || x.ini.length >= 8) { x = linha(v.t, v.f, []); pa = p; } x.ini.push(v); x.f = Math.min(b, v.f); } };
   if (pronta) {
     soCifras(0, L[0].t - .35);
     L.forEach((l, i) => {
-      const x = linha(l.t, l.f, l.p.map(w => ({ t: w[0], w: w[1], ac: [] }))), prox = L[i + 1]?.t ?? dur, vao = prox - l.f > comp * 1.9, fim = vao ? l.f + .2 : prox - .35; x.sobra = [];
+      const x = linha(l.t, l.f, l.p.map(w => ({ t: w[0], w: w[1], ac: [] }))), _ = x.li = i, prox = L[i + 1]?.t ?? dur, vao = prox - l.f > comp * 1.9, fim = vao ? l.f + .2 : prox - .35; x.sobra = [];
       for (const v of V) { if (v.n === '–' || v.t < l.t - .35 || v.t >= fim) continue; if (v.t > l.f + .15) { x.sobra.push(v); continue; } let k = x.ws.findLastIndex(w => w.t <= v.t + .02); const p = x.ws[k + 1]; if (k < 0 || p && p.t - v.t < Math.min(.3, v.t - x.ws[k].t)) k++; x.ws[Math.min(k, x.ws.length - 1)].ac.push(v); }
       if (vao) soCifras(fim, prox - .35);
     });
   } else { soCifras(0, dur); if (L.length) for (const l of L) itens.push({ t: null, ws: l.p.map(w => ({ w: w[1], ac: [] })), ini: [] }); }
-  if (!L.length || !pronta) { const d = el('div', 'lvazia'); d.append(el('p', '', L.length ? 'A letra está aqui, mas ainda não sabe a hora de cada linha.' : 'Esta música ainda não tem letra.')); const b = el('button', 'forte', L.length ? 'Marcar o tempo das linhas' : 'Colar a letra'); b.onclick = L.length ? comecarSincro : editarLetra; d.append(b); if (!L.length) d.append(el('p', 'mini', 'Ou deixe o separador ouvir e escrever: no Colab, deixe marcado escrever_a_letra. Para uma música que você já tem aqui, salve o projeto, envie esse ZIP na célula 2 e abra o que ele devolver.')); c.append(d); if (L.length && V.length) itens = itens.filter(x => x.t == null); }
+  if (!V.length && pistas.length) { const d = el('div', 'lvazia'), b = el('button', '', 'Achar os acordes'); if (ouvindo === atual) { const p = el('p', '', `Achando os acordes… ${Math.round(andamento * 100)}%`); p.id = 'landar'; d.append(p); } else { b.onclick = () => acharCifras(); d.append(b); } c.append(d); }
+  if (pronta && atual.letraAprox) { const d = el('div', 'laprox'), b = el('button', '', 'Marcar todas ouvindo'); d.append(el('p', '', 'O app só estimou o tempo das linhas. Para ficar exato, salve o projeto e envie esse ZIP na célula 2 do separador: ele procura cada palavra na voz. Para mudar uma linha só, use Acertar tempo.')); b.onclick = comecarSincro; d.append(b); c.append(d); }
+  if (!L.length || !pronta) { const d = el('div', 'lvazia'); d.append(el('p', '', L.length ? 'A letra está aqui, mas ainda não sabe a hora de cada linha.' : 'Esta música ainda não tem letra.')); const b = el('button', 'forte', L.length ? 'Marcar o tempo das linhas' : 'Colar a letra'); b.onclick = L.length ? comecarSincro : editarLetra; d.append(b); if (!L.length) d.append(el('p', 'mini', 'O melhor é colar a letra no separador, junto com a música: ele acha a hora exata de cada palavra. Para uma música que você já tem aqui, salve o projeto, envie esse ZIP na célula 2 e abra o que ele devolver.')); c.append(d); if (L.length && V.length) itens = itens.filter(x => x.t == null); }
   let sec = null, ant = -2; itens.forEach((x, i) => {
     const p = x.t == null ? ant : ps.findLastIndex(q => q.t <= x.t + Math.min(1.5, (x.f - x.t) / 2) + .05); if (!sec || p !== ant) { sec = el('section'); if (ps[p] && x.t != null) sec.append(el('h3', '', nomeParte(ps[p])[0])); c.append(sec); ant = p; }
     const d = x.el = el('p', 'lin2'); if (!x.ws.length) d.classList.add('soac'); else if (!x.ws.some(w => w.ac.length) && !x.sobra?.length) d.classList.add('semac'); const cif = (o, vs) => { const e = el('span', 'cf'); vs.forEach(v => { const b = el('b', '', v.n); v.els = [...(v.els || []), b]; e.append(b); }); o.append(e); };
     for (const v of x.ini) { const s = el('span', 'pa'); cif(s, [v]); d.append(s, ' '); }
     for (const w of x.ws) { const s = w.el = el('span', 'pa'); cif(s, w.ac); s.append(el('span', 'pl', w.w)); d.append(s, ' '); }
     for (const v of x.sobra || []) { const s = el('span', 'pa'); cif(s, [v]); s.append(el('span', 'pl', '\u00a0')); d.append(s, ' '); }
-    if (x.t != null) { d.tabIndex = 0; d.setAttribute('role', 'button'); d.onclick = () => { if (sincro) return; segue = true; ir(x.t - .05); }; d.onkeydown = e => { if (e.key === 'Enter') d.onclick(); }; } sec.append(d);
+    if (x.t != null) { d.tabIndex = 0; d.setAttribute('role', 'button'); d.onclick = () => { if (sincro) return; if (acertando) { if (x.li != null) ancorar(x.li); return; } segue = true; ir(x.t - .05); }; d.onkeydown = e => { if (e.key === 'Enter') d.onclick(); }; } sec.append(d);
   });
   itensV = V; c.scrollTop = topo; andarLetra(posicao());
 }
 let itensV = [];
+// ---------- linha da letra na tela principal ----------
+let linSel = null, linAgora = -1, linEls = [];
+function mostrarLinhas() {
+  const L = comTempo() ? atual.letra : []; if (!L.includes(linSel)) linSel = null; $('cifra').classList.toggle('comletra', !!L.length); for (const e of linEls) e.remove(); linAgora = -1;
+  linEls = L.map((l, i) => { const b = el('button', 'll' + (l.x ? ' fixa' : ''), l.p.map(w => w[1]).join(' ')), f = Math.min(L[i + 1]?.t ?? dur, Math.max(l.f, l.t + .5)); b.style.left = l.t * cifPx + 1 + 'px'; b.style.width = Math.max(8, (f - l.t) * cifPx - 2) + 'px'; b.dataset.l = i; b.title = b.textContent; if (l === linSel) b.setAttribute('aria-current', true); b.onclick = () => { if (!arrastou) escolherLinha(i); }; return b; }); $('cfita').append(...linEls);
+  if (painel === 'letra') mostrarEdicaoLetra(); andarCifra(posicao());
+}
+function escolherLinha(i) { const l = atual.letra[i]; if (painel !== 'letra') abrirGaveta('letra'); linSel = l; if (!tocando) ir(l.t); mostrarLinhas(); }
+function mostrarEdicaoLetra() {
+  const L = atual?.letra, tem = !!linSel, pronta = comTempo(); $('gtitulo').textContent = tem ? '“' + linSel.p.map(w => w[1]).join(' ').slice(0, 60) + '”' : 'Letra';
+  $('ledsel').hidden = !tem; $('leddica').textContent = !L ? 'Esta música ainda não tem letra.' : !pronta ? 'A letra ainda não tem a hora das linhas.' : tem ? 'Arraste a linha branca na faixa da letra, ou ouça e toque em Começa aqui quando ela for cantada.' : 'Ponha a agulha onde a voz entra e toque em A letra começa aqui. Para mexer numa linha só, toque nela na faixa da letra.';
+  $('lprimeira').hidden = $('lrefaz').hidden = !pronta; $('ltextoab').textContent = L ? 'Corrigir palavras' : 'Colar a letra'; $('lsolta').hidden = !linSel?.x;
+}
+function desenharVoz(p) {
+  const c = $('cvoz'); if (!$('cifra').classList.contains('comletra')) return; const z = forcaDaVoz(), w = c.clientWidth, h = c.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); } const g = c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); if (!z?.forte) return; g.fillStyle = '#f7694d';
+  const t0 = p - cifA / cifPx; for (let x = 0; x < w; x += 3) { const a = Math.floor((t0 + x / cifPx) / PULO), b = Math.max(a + 1, Math.floor((t0 + (x + 3) / cifPx) / PULO)); let m = 0; for (let i = a; i < b; i++) m = Math.max(m, z.e[i] || 0); const y = Math.min(1, m / z.forte) * (h - 2); if (y > .8) g.fillRect(x, h - y, 2, y); }
+}
+function andarLinha(p) { const L = linEls.length ? atual.letra : null; if (!L) return; const i = L.findLastIndex(l => l.t <= p + .02); if (i !== linAgora) { linEls[linAgora]?.classList.remove('agora'); linEls[i]?.classList.add('agora'); linAgora = i; } desenharVoz(p); }
+$('lcomeca').onclick = () => { const i = atual.letra.indexOf(linSel); if (i >= 0) ancorar(i, !$('ljunto').checked); }; const mexeLinha = d => { const i = atual.letra.indexOf(linSel); if (i >= 0) ancorar(i, !$('ljunto').checked, Math.max(0, linSel.t + d)); }; $('lantes').onclick = () => mexeLinha(-.1); $('ldepois').onclick = () => mexeLinha(.1);
+$('lprimeira').onclick = () => ancorar(0); $('lsolta').onclick = () => { const i = atual.letra.indexOf(linSel); atual.letra = atual.letra.map((l, k) => k === i ? { ...l, x: undefined } : l); linSel = atual.letra[i]; letraMudou(); avisar('Linha solta. Ela volta a seguir o cálculo.', 4000); };
+$('lrefaz').onclick = () => { const m = atual, v = m.letra, a = m.letraAprox, e = recalcular(v); if (!e) return avisar('Não consegui recalcular.', 4000); m.letra = e; m.letraAprox = true; letraMudou(); avisar('Tempos recalculados pela voz e pelas partes. As linhas fixadas ficaram.', 7000, ['Desfazer', () => { if (m === atual) { m.letra = v; m.letraAprox = a; letraMudou(); } }]); };
+$('ltextoab').onclick = () => { abrirLetra(); editarLetra(); }; $('labre').onclick = abrirLetra; $('leditat').onclick = () => { const i = itens[itemAgora]?.li; fecharLetra(); abrirGaveta('letra'); if (i != null) escolherLinha(i); };
 function andarLetra(p) {
   if (!letraAberta) return; $('lhora').textContent = `${mm(p)} / ${mm(dur)}`; if (document.activeElement !== $('lfim') || !$('lfim').matches(':active')) $('lfim').value = p; $('lplay').setAttribute('aria-label', tocando ? 'Pausar' : 'Tocar'); $('licone').setAttribute('d', $('icone').getAttribute('d'));
-  if (sincro) return; const i = itens.findLastIndex(x => x.t != null && x.t <= p + .08), x = itens[i];
+  if (sincro) return; const i = itens.findLastIndex(x => x.t != null && x.t <= p + .02), x = itens[i];
   if (i !== itemAgora) { itens[itemAgora]?.el.classList.remove('agora'); itens[itemAgora]?.el.parentNode.classList.remove('agora'); for (const w of itens[itemAgora]?.ws || []) w.el.classList.remove('foi'); itemAgora = i; if (x) { x.el.classList.add('agora'); x.el.parentNode.classList.add('agora'); } if (segue) centrar(x?.el); }
-  if (x) for (const w of x.ws) w.el.classList.toggle('foi', w.t <= p + .05);
+  if (x) for (const w of x.ws) w.el.classList.toggle('foi', w.t <= p + .02);
   const v = itensV.findLast(v => v.t <= p + .04); if (v !== acAgora) { acAgora?.els?.forEach(b => b.classList.remove('toca')); v?.els?.forEach(b => b.classList.add('toca')); acAgora = v; }
 }
 function centrar(e) { const c = $('lcorpo'), y = e ? e.getBoundingClientRect().top - c.getBoundingClientRect().top + c.scrollTop - c.clientHeight * .36 : 0; c.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); $('lvolta').hidden = true; }
 const soltou = () => { if (!sincro && itens[itemAgora]) { segue = false; $('lvolta').hidden = false; } };
 $('lcorpo').addEventListener('wheel', soltou, { passive: true }); $('lcorpo').addEventListener('touchmove', soltou, { passive: true }); $('lvolta').onclick = () => { segue = true; centrar(itens[itemAgora]?.el); };
+// ---------- tempo das linhas pela voz ----------
+// Letra colada não traz a hora de nada. Aqui o app vê onde há voz e reparte as linhas pelos trechos cantados, comparando tamanhos.
+const silabas = w => Math.max(1, (w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[aeiouy]+/g) || []).length);
+const PULO = .02; let vozCache = null;
+// Força da voz a cada 20 ms, já sem os restos de instrumento que sobram na faixa separada.
+function forcaDaVoz() {
+  if (vozCache?.m === atual && vozCache.n === pistas.length && vozCache.d === dur) return vozCache;
+  const sr = ctx.sampleRate, h = Math.round(sr * PULO), n = Math.floor(dur * sr / h), eVoz = p => tipo(p.pai || p.nome) === 'voz' && !/apoio|back/i.test(p.nome), vz = pistas.filter(eVoz).flatMap(canais); if (!vz.length) return null;
+  const medir = cs => { const e = new Float32Array(n); for (let i = 0; i < n; i++) { let s = 0; for (const c of cs) for (let k = i * h; k < i * h + h; k += 5) s += (c[k] || 0) ** 2; e[i] = Math.sqrt(s / cs.length); } return e; }, pct = (v, q) => v.length ? v.sort()[Math.min(v.length - 1, Math.floor(v.length * q))] : 0;
+  const e = medir(vz), outras = pistas.filter(p => !eVoz(p) && tipo(p.pai || p.nome) !== 'voz').map(p => medir(canais(p))), o = new Float32Array(n); for (const x of outras) for (let i = 0; i < n; i++) o[i] = Math.hypot(o[i], x[i]);
+  // O resto acompanha os instrumentos: onde a voz é mais fraca em relação a eles, só há resto.
+  const alto = pct(o.slice(), .9), rel = Float32Array.from({ length: n }, (_, i) => o[i] > alto * .1 ? e[i] / o[i] : -1).filter(v => v >= 0), beta = rel.length > 50 ? Math.min(.35, pct(rel, .12)) : 0; for (let i = 0; i < n; i++) { const r = 2.6 * beta * o[i]; e[i] = Math.sqrt(Math.max(0, e[i] ** 2 - r * r)); }
+  const liso = Float32Array.from(e, (v, i) => (v * 2 + (e[i - 1] || 0) + (e[i + 1] || 0)) / 4), forte = pct(liso.slice(), .95); return vozCache = { m: atual, n: pistas.length, d: dur, e: liso, forte };
+}
+function trechosCantados(minimo, de = 0, ate = dur) {
+  const z = forcaDaVoz(); if (!z?.forte) return null; const { e, forte } = z, n = Math.min(e.length, Math.round(ate / PULO)), lim = forte * .11;
+  let u = [], a = -1; for (let i = Math.round(de / PULO); i <= n; i++) { const on = i < n && e[i] > lim; if (on && a < 0) a = i; if (!on && a >= 0) { if (u.length && a - u.at(-1)[1] < 6) u.at(-1)[1] = i; else u.push([a, i]); a = -1; } }
+  // Respiração e estalo não são canto: exige duração e um pico de verdade. A entrada conta de quando a voz firma.
+  u = u.filter(x => x[1] - x[0] > 8 && Math.max(...e.subarray(x[0], x[1])) > forte * .28).map(([a, b]) => { const p = Math.max(...e.subarray(a, b)) * .2; while (a < b - 8 && e[a] < p) a++; return [a, b]; });
+  const parte = (x, mx) => { const L = x[1] - x[0]; if (L < mx / .02) return [x]; let m = 1e9, k = 0; const c = (x[0] + x[1]) / 2; for (let i = x[0] + Math.round(L * .22); i < x[1] - L * .22; i++) { const v = (e[i - 1] + e[i] + e[i + 1]) / 3 + forte * .12 * Math.abs(i - c) / L; if (v < m) { m = v; k = i; } } return k ? [...parte([x[0], k], mx), ...parte([k, x[1]], mx)] : [x]; };
+  for (const mx of [3.2, 2, 1.2, .7]) { const v = u.flatMap(x => parte(x, mx)); if (v.length >= minimo || mx === .7) return v.map(x => [x[0] * .02, x[1] * .02]); }
+}
+// Os marcos mandam: na introdução, no solo e no interlúdio a letra não anda. Vale uma folga para quem entra cantando um pouco antes.
+const semCanto = () => { const v = atual?.partes || []; return v.map((p, i) => ['introducao', 'instrumental', 'solo', 'interludio', 'fim'].includes(p.k) ? [p.t - .3, (v[i + 1]?.t ?? dur + 1) - 1] : null).filter(Boolean); };
+// "fixo": a primeira linha começa exatamente em "de", porque a pessoa marcou.
+function estimarTempos(linhas, de = 0, ate = dur, fixo = false) {
+  const L = linhas.length; if (!L || !pistas.length || ate - de < .5) return null; let U = trechosCantados(L * 1.6, de, ate); { const z = semCanto(), V = U?.filter(u => fixo && u[0] < de + .4 || !z.some(([a, b]) => (u[0] + u[1]) / 2 > a && u[0] < b)); if (V?.length >= L) U = V; }
+  if (!U || U.length < L) { const a = fixo ? de : de + (ate - de) * .06, b = Math.min(ate - (ate - de) * .06, fixo ? a + L * 4 : 1e9), n = Math.max(L * 2, 8); U = Array.from({ length: n }, (_, i) => [a + (b - a) * i / n, a + (b - a) * (i + 1) / n]); }
+  const n = U.length, S = linhas.map(l => l.reduce((s, w) => s + silabas(w), 0)), d = U.map(x => x[1] - x[0]), ja = d.map((_, j) => d.slice(0, j).reduce((a, b) => a + b, 0)), V = d.reduce((a, b) => a + b), G = 14, ABRE = 1.5; let melhor = null;
+  for (const k of [.4, .5, .6, .7, .8, .9, 1, 1.1]) {
+    // Pular um pedaço cantado custa caro para começar e barato para continuar: some uma estrofe inteira, não uma palavra aqui e outra ali.
+    const r = V / S.reduce((a, b) => a + b) * k, novo = () => Array.from({ length: L + 1 }, () => new Float64Array(n + 1).fill(1e9)), C = novo(), P = novo(), De = novo(), Dp = novo(); C[0][0] = 0;
+    for (let i = 0; i <= L; i++) for (let j = 0; j <= n; j++) {
+      if (P[i][j] < C[i][j]) { C[i][j] = P[i][j]; De[i][j] = -1; } const c = C[i][j]; if (c > 1e8 || j === n) continue;
+      const x = .3 * d[j], lead = (U[j][1] - de < 45 && ja[j] < 5 ? .12 : .45) * d[j], abre = i === 0 ? fixo ? 1e9 : c + .3 + lead : c + ABRE + 1.2 * (1 - j / n) + x, segueP = P[i][j] + (i ? x : lead); if (segueP <= abre) { P[i][j + 1] = segueP; Dp[i][j + 1] = 1; } else { P[i][j + 1] = abre; Dp[i][j + 1] = 0; }
+      if (i === L) continue; let s = 0, vao = 0; const antes = j ? Math.min(1.2, U[j][0] - U[j - 1][1]) : 1;
+      for (let q = j; q < n && q < j + G; q++) { s += d[q]; if (q > j) vao += Math.max(0, U[q][0] - U[q - 1][1] - .2); const p = c + 3 * Math.log(s / (S[i] * r)) ** 2 + .3 * Math.min(4, vao) - .8 * antes; if (p < C[i + 1][q + 1]) { C[i + 1][q + 1] = p; De[i + 1][q + 1] = q + 1 - j; } }
+    }
+    const nota = C[L][n] + L * .5 * Math.log(r / .27) ** 2; if (C[L][n] < 1e8 && (!melhor || nota < melhor.nota)) melhor = { nota, De, Dp };
+  }
+  if (!melhor) return null; const o = []; let i = L, j = n; while (i > 0 || j > 0) { const q = melhor.De[i][j]; if (q === -1) { let mais; do { mais = melhor.Dp[i][j]; j--; } while (mais && j > 0); } else { o.unshift([j - q, j]); j -= q; i--; } }
+  return linhas.map((ws, i) => { const [a, b] = o[i], g = U.slice(a, b), T = g.reduce((s, x) => s + x[1] - x[0], 0), em = p => { for (const x of g) { if (p <= x[1] - x[0] + 1e-6) return x[0] + p; p -= x[1] - x[0]; } return g.at(-1)[1]; }; let c = 0; const p = ws.map(w => { const t = +em(T * c / S[i]).toFixed(3); c += silabas(w); return [t, w.slice(0, 60)]; }); if (fixo && !i) p[0][0] = +de.toFixed(3); return { t: p[0][0], f: +g.at(-1)[1].toFixed(3), p }; });
+}
+// O transcritor às vezes dá a hora da palavra antes de a voz entrar. Aqui cada palavra que cai no silêncio espera a voz.
+function prenderAoCanto(letra) {
+  const z = forcaDaVoz(); if (!z?.forte) return letra; const { e, forte } = z, lim = forte * .11, soa = (a, b) => { for (let i = Math.max(0, Math.round(a / PULO)); i <= b / PULO && i < e.length; i++) if (e[i] > lim && e[i + 2] > lim) return i * PULO; return null; };
+  return letra.map((l, i) => {
+    const p = l.p.map(w => [...w]), fim = Math.min(letra[i + 1]?.t ?? dur, l.f + 1.5);
+    // Primeira palavra muito longe da segunda, com silêncio no meio: ela começa depois do silêncio, não antes.
+    if (!l.x && p[1] && p[1][0] - p[0][0] > 1.2) { let q = Math.round(p[1][0] / PULO) - 3, mudo = 0; const a = Math.round(p[0][0] / PULO); while (q > a && mudo < 7) { mudo = e[q] > lim ? 0 : mudo + 1; q--; } if (mudo >= 7) p[0][0] = +Math.min(p[1][0] - .12, (q + 8) * PULO).toFixed(3); }
+    if (!l.x) for (let k = 0; k < p.length; k++) { if (soa(p[k][0] - .04, p[k][0] + .12) != null) { if (!k) break; continue; } const v = soa(p[k][0], k ? Math.min(fim, p[k + 1]?.[0] ?? l.f) : fim); if (v == null) { if (!k) break; continue; } p[k][0] = +v.toFixed(3); if (!k) break; }
+    for (let k = 1; k < p.length; k++) if (p[k][0] < p[k - 1][0] + .06) p[k][0] = +(p[k - 1][0] + .06).toFixed(3); return { ...l, t: p[0][0], f: Math.max(l.f, p.at(-1)[0] + .15), p };
+  });
+}
+const textoDe = L => L.map(l => l.p.map(w => w[1]));
+function acertarTempos() {
+  const m = atual; if (!m?.letra?.length || !pistas.length) return; const sem = !comTempo(); if (!sem && m.letraV === 3) return;
+  if (sem || m.letraAprox) { const e = recalcular(m.letra); if (e) { m.letra = e; m.letraAprox = true; } } else m.letra = prenderAoCanto(m.letra); m.letraV = 3; guardarAjuste(); mostrarLinhas();
+}
+// Refaz a hora das linhas, sem mexer nas que a pessoa fixou.
+function recalcular(L) {
+  const fx = L.map((l, i) => l.x && l.t != null ? i : -1).filter(i => i >= 0), o = L.slice(); let ok = false; if (fx[0] !== 0) fx.unshift(-1);
+  fx.forEach((h, k) => { const a = Math.max(0, h), j = fx[k + 1] ?? L.length; if (j <= a) return; const e = estimarTempos(textoDe(L.slice(a, j)), h >= 0 ? L[h].t : 0, L[j]?.t ?? dur, h >= 0); if (e) { ok = true; e.forEach((l, q) => o[a + q] = h >= 0 && !q ? { ...l, x: 1 } : l); } }); return ok ? o : null;
+}
+function letraMudou() { guardarAjuste(); mostrarLinhas(); if (letraAberta) montarLetra(); }
+// ---------- acertar uma linha ----------
+let acertando = false;
+function modoAcerto(on) { acertando = on; $('letra').classList.toggle('acertando', on); $('lacerta').textContent = on ? 'Concluir' : 'Acertar tempo'; if (on) avisar('Deixe tocar e toque na linha no instante em que ela começar a ser cantada. As outras se ajustam.', 0); else avisar(''); }
+function ancorar(i, so, em) {
+  const m = atual, v = m.letra, t = em ?? Math.max(0, ouvidoAgora() - (tocando ? .12 * ajuste.vel / 100 : 0)), n = v.length, qual = v.indexOf(linSel); let j = v.findIndex((l, k) => k > i && l.x), h = v.findLastIndex((l, k) => k < i && l.x); if (j < 0) j = n; if (j < n && v[j].t <= t + .3 || h >= 0 && v[h].t >= t - .3) { const L = v.map(l => ({ ...l, x: undefined })); m.letra = L; j = n; h = -1; }
+  let L = m.letra.slice(); const marca = l => ({ ...l, x: 1 }), empurra = (l, d) => ({ ...l, t: l.t + d, f: l.f + d, p: l.p.map(w => [+(w[0] + d).toFixed(3), w[1]]) });
+  if (so) L[i] = marca(empurra(L[i], t - L[i].t)); else if (m.letraAprox && em == null) {
+    const dep = estimarTempos(textoDe(L.slice(i, j)), t, L[j]?.t ?? dur, true), a = Math.max(0, h), ant = i > a ? estimarTempos(textoDe(L.slice(a, i)), h >= 0 ? L[h].t : 0, t, h >= 0) : []; if (dep) dep.forEach((l, k) => L[i + k] = k ? l : marca(l)); else L[i] = marca(empurra(L[i], t - L[i].t)); if (ant) ant.forEach((l, k) => L[a + k] = h >= 0 && !k ? marca(l) : l);
+  } else { const d = t - L[i].t, lim = L[j]?.t ?? dur; for (let k = i; k < j; k++) { const x = empurra(L[k], d); L[k] = k === i ? marca(x) : x.t < lim - .1 ? x : L[k]; } }
+  for (let k = i - 1; k >= 0; k--) { if (L[k].t >= L[k + 1].t - .05) L[k] = empurra(L[k], L[k + 1].t - .3 - L[k].t); L[k] = { ...L[k], f: Math.min(L[k].f, L[k + 1].t) }; }
+  for (let k = i + 1; so && k < n; k++) if (L[k].t <= L[k - 1].t + .1) L[k] = empurra(L[k], L[k - 1].t + .3 - L[k].t); L[i].f = Math.max(L[i].t + .2, Math.min(L[i].f, L[i + 1]?.t ?? dur));
+  m.letra = L; if (qual >= 0) linSel = L[qual]; letraMudou(); avisar(acertando ? 'Linha acertada. Se precisar, toque em outra na hora dela.' : 'Tempo da letra mudado.', acertando ? 0 : 6000, ['Desfazer', () => { if (m === atual) { m.letra = v; if (qual >= 0) linSel = v[qual]; letraMudou(); } }]);
+}
 // ---------- colar e corrigir ----------
 const ehCifra = l => { const p = palavras(l.replace(/[|()\[\]]/g, ' ')); return p.length > 0 && p.every(w => /^[A-G][#b]?(m|maj|min|dim|aug|sus|°|º|\+|M|add|\d|\/|[#b]|-|[A-G])*$/.test(w)); };
 const lerTexto = s => s.split(/\r?\n/).map(l => l.trim()).filter(l => l && !/^\[.*\]$/.test(l) && !ehCifra(l)).map(palavras).slice(0, 600);
 function editarLetra() { if (tocando) pausar(); modoLetra('editar'); $('ltexto').value = (atual.letra || []).map(l => l.p.map(w => w[1]).join(' ')).join('\n'); $('lsem').hidden = !atual.letra; $('ltempo').hidden = !atual.letra; $('ltexto').focus(); }
 // Casa o texto novo com as palavras antigas, para a correção não perder os tempos.
 function realinhar(novo, velha) {
-  const a = novo.flatMap((l, i) => l.map(w => ({ w, i }))), b = velha.flatMap(l => l.p.map((w, k) => ({ t: w[0], w: w[1], f: k === l.p.length - 1 ? l.f : null }))), n = a.length, m = b.length, A = a.map(x => limpa(x.w)), B = b.map(x => limpa(x.w)); if (!m || b.some(x => x.t == null)) return null;
+  const a = novo.flatMap((l, i) => l.map(w => ({ w, i }))), b = velha.flatMap(l => l.p.map((w, k) => ({ t: w[0], w: w[1], f: k === l.p.length - 1 ? l.f : null, x: k ? 0 : l.x }))), n = a.length, m = b.length, A = a.map(x => limpa(x.w)), B = b.map(x => limpa(x.w)); if (!m || b.some(x => x.t == null)) return null;
   const D = new Uint16Array((n + 1) * (m + 1)), q = m + 1; for (let i = 0; i <= n; i++) D[i * q] = i * 2; for (let j = 0; j <= m; j++) D[j] = j * 2; const custo = (x, y) => x === y ? 0 : x && y && (x.startsWith(y.slice(0, 3)) || y.startsWith(x.slice(0, 3))) ? 1 : 3;
   for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) D[i * q + j] = Math.min(D[(i - 1) * q + j] + 2, D[i * q + j - 1] + 2, D[(i - 1) * q + j - 1] + custo(A[i - 1], B[j - 1]));
-  let i = n, j = m, iguais = 0; while (i && j) { const d = D[i * q + j]; if (d === D[(i - 1) * q + j - 1] + custo(A[i - 1], B[j - 1])) { i--; j--; a[i].t = b[j].t; a[i].f = b[j].f; if (custo(A[i], B[j]) < 2) iguais++; } else if (d === D[(i - 1) * q + j] + 2) i--; else j--; }
+  let i = n, j = m, iguais = 0; while (i && j) { const d = D[i * q + j]; if (d === D[(i - 1) * q + j - 1] + custo(A[i - 1], B[j - 1])) { i--; j--; a[i].t = b[j].t; a[i].f = b[j].f; a[i].x = b[j].x; if (custo(A[i], B[j]) < 2) iguais++; } else if (d === D[(i - 1) * q + j] + 2) i--; else j--; }
   if (iguais < Math.min(n, m) * .3) return null; for (let i = 0; i < n; i++) if (a[i].t == null) { const p = a[i - 1]?.t, k = a.findIndex((x, y) => y > i && x.t != null), s = k < 0 ? null : a[k].t; a[i].t = p == null ? Math.max(0, (s ?? 1) - .3 * (k - i)) : s == null ? p + .35 : p + (s - p) / (k - i + 1); }
-  return novo.map((_, l) => { const ws = a.filter(x => x.i === l), u = ws.at(-1), s = a[a.indexOf(u) + 1]?.t ?? dur; return { t: ws[0].t, f: Math.max(u.t + .2, Math.min(s, u.f ?? u.t + .6)), p: ws.map(x => [+x.t.toFixed(3), x.w]) }; });
+  return novo.map((_, l) => { const ws = a.filter(x => x.i === l), u = ws.at(-1), s = a[a.indexOf(u) + 1]?.t ?? dur; return { t: ws[0].t, f: Math.max(u.t + .2, Math.min(s, u.f ?? u.t + .6)), p: ws.map(x => [+x.t.toFixed(3), x.w]), ...(ws[0].x ? { x: 1 } : {}) }; });
 }
-const guardarLetra = l => { atual.letra = l; guardarAjuste(); modoLetra('ler'); montarLetra(); };
-$('lguarda').onclick = () => { const n = lerTexto($('ltexto').value), v = atual.letra; if (!n.length) return avisar('Escreva ou cole a letra primeiro.', 4000); if (n.reduce((s, l) => s + l.length, 0) > 4000) return avisar('A letra está grande demais.', 4000); const r = v && realinhar(n, v); guardarLetra(r || n.map(l => ({ t: null, f: null, p: l.map(w => [null, w.slice(0, 60)]) }))); if (!r) avisar('Letra guardada. Falta marcar a hora de cada linha.', 6000, ['Marcar', comecarSincro]); };
+const guardarLetra = l => { atual.letra = l; guardarAjuste(); mostrarLinhas(); modoLetra('ler'); montarLetra(); };
+$('lguarda').onclick = () => { const n = lerTexto($('ltexto').value), v = atual.letra; if (!n.length) return avisar('Escreva ou cole a letra primeiro.', 4000); if (n.reduce((s, l) => s + l.length, 0) > 4000) return avisar('A letra está grande demais.', 4000); const velho = v && realinhar(n, v), r = velho && atual.letraAprox ? recalcular(velho) || velho : velho, x = r || estimarTempos(n); if (!r) { atual.letraAprox = !!x; atual.letraV = 3; } guardarLetra(x || n.map(l => ({ t: null, f: null, p: l.map(w => [null, w.slice(0, 60)]) }))); if (!x) avisar('Letra guardada. Falta marcar a hora de cada linha.', 6000, ['Marcar', comecarSincro]); };
 $('lcancela').onclick = () => { modoLetra('ler'); montarLetra(); }; $('lsem').onclick = () => { const v = atual.letra, m = atual; guardarLetra(null); avisar('Letra apagada.', 7000, ['Desfazer', () => { if (m === atual) guardarLetra(v); }]); }; $('ltempo').onclick = () => comecarSincro();
 // ---------- marcar o tempo ouvindo ----------
 function comecarSincro() { avisar(''); if (!atual.letra) return; modoLetra('sincro'); if (ajuste.a != null) mudar({ a: null, b: null }); sincro = { k: 0, t: [], v: atual.letra }; const c = $('lcorpo'); c.replaceChildren(...atual.letra.map(l => el('p', 'lin2 semac', l.p.map(w => w[1]).join(' ')))); pintarSincro(); pausar(0); ir(0); tocar(); $('lbate').focus(); }
 function pintarSincro() { const e = $('lcorpo').children; [...e].forEach((x, i) => { x.classList.toggle('agora', i === sincro.k); x.classList.toggle('foi', i < sincro.k); }); $('lbate').textContent = sincro.k < e.length ? 'A linha destacada começou' : 'Pronto'; $('ldesf').disabled = !sincro.k; const c = $('lcorpo'), a = e[Math.min(sincro.k, e.length - 1)]; c.scrollTo({ top: a.offsetTop - c.offsetTop - c.clientHeight * .4, behavior: 'smooth' }); }
-function baterLinha() { if (!sincro) return; if (sincro.k >= sincro.v.length) return pararSincro(true); const p = Math.max(0, posicao() - .12 * ajuste.vel / 100); if (sincro.k && p <= sincro.t[sincro.k - 1] + .2) return; sincro.t[sincro.k++] = p; if (sincro.k === sincro.v.length) return pararSincro(true); pintarSincro(); }
+function baterLinha() { if (!sincro) return; if (sincro.k >= sincro.v.length) return pararSincro(true); const p = Math.max(0, ouvidoAgora() - .12 * ajuste.vel / 100); if (sincro.k && p <= sincro.t[sincro.k - 1] + .2) return; sincro.t[sincro.k++] = p; if (sincro.k === sincro.v.length) return pararSincro(true); pintarSincro(); }
 function pararSincro(salvar) {
   const s = sincro; sincro = null; if (!s) return; if (!salvar) { modoLetra('ler'); if (letraAberta) montarLetra(); return; }
-  guardarLetra(s.v.map((l, i) => { const t = s.t[i], ws = l.p.map(w => w[1]), n = ws.join(' ').length, f = Math.min((s.t[i + 1] ?? dur) - .1, t + Math.max(1, n * .11)), d = Math.max(.2, f - t); let c = 0; return { t: +t.toFixed(3), f: +(t + d).toFixed(3), p: ws.map(w => { const x = [+(t + d * c / (n + 1)).toFixed(3), w]; c += w.length + 1; return x; }) }; })); avisar('Pronto. A letra agora acompanha a música.', 5000);
+  atual.letraAprox = false; atual.letraV = 3; guardarLetra(s.v.map((l, i) => { const t = s.t[i], ws = l.p.map(w => w[1]), n = ws.join(' ').length, f = Math.min((s.t[i + 1] ?? dur) - .1, t + Math.max(1, n * .11)), d = Math.max(.2, f - t); let c = 0; return { t: +t.toFixed(3), f: +(t + d).toFixed(3), p: ws.map(w => { const x = [+(t + d * c / (n + 1)).toFixed(3), w]; c += w.length + 1; return x; }) }; })); avisar('Pronto. A letra agora acompanha a música.', 5000);
 }
 $('lbate').onclick = baterLinha; $('ldesf').onclick = () => { if (sincro?.k) { sincro.k--; ir(Math.max(0, (sincro.t[sincro.k - 1] ?? 0) - 1)); pintarSincro(); } }; $('lpara').onclick = () => { pausar(); pararSincro(false); };
 // ---------- controles da tela ----------
 let corpoL = 22; try { corpoL = +localStorage.getItem('multipista-letra') || (innerWidth < 600 ? 20 : 26); } catch {} const tamL = d => { corpoL = Math.max(15, Math.min(48, corpoL + d)); $('letra').style.setProperty('--fl', corpoL + 'px'); try { localStorage.setItem('multipista-letra', corpoL); } catch {} }; tamL(0);
-$('letrab').onclick = abrirLetra; $('lfecha').onclick = fecharLetra; $('lmenor').onclick = () => tamL(-2); $('lmaior').onclick = () => tamL(2); $('ledita').onclick = editarLetra; $('lplay').onclick = () => { segue = true; $('tocar').click(); }; $('lfim').oninput = e => { segue = true; ir(+e.target.value); };
+$('lacerta').onclick = () => modoAcerto(!acertando); $('letrab').onclick = abrirLetra; $('lfecha').onclick = fecharLetra; $('lmenor').onclick = () => tamL(-2); $('lmaior').onclick = () => tamL(2); $('ledita').onclick = editarLetra; $('lplay').onclick = () => { segue = true; $('tocar').click(); }; $('lfim').oninput = e => { segue = true; ir(+e.target.value); };
 // ---------- pistas ----------
 const obs = new ResizeObserver(es => { for (const e of es) { const p = pistas.find(q => q.onda === e.target); if (p) desenharOnda(p); } });
 function picos(buf, n = 1600) {
@@ -867,9 +1016,9 @@ function abrirGaveta(nome, titulo) {
   if (painel === nome && nome !== 'faixa') return fecharGaveta(); fecharGaveta(); painel = nome; $('gaveta').hidden = false; $('gaveta').scrollTop = 0;
   for (const d of document.querySelectorAll('.painel')) { d.hidden = d.dataset.p !== nome; if (!d.hidden) $('gtitulo').textContent = titulo || d.dataset.t; }
   for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-expanded', b.dataset.g === nome);
-  if (nome === 'baixar') listarFaixas(); if (nome === 'projeto') $('ppronto').hidden = true; if (nome === 'cifras') mostrarEdicao();
+  if (nome === 'baixar') listarFaixas(); if (nome === 'projeto') $('ppronto').hidden = true; if (nome === 'cifras') mostrarEdicao(); if (nome === 'letra') mostrarEdicaoLetra();
 }
-function fecharGaveta() { painel = null; $('gaveta').hidden = true; for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-expanded', false); menuDe?.el?.querySelector('.mais').setAttribute('aria-expanded', false); menuDe = null; if (cifSel) { cifSel = null; mostrarCifras(); } }
+function fecharGaveta() { painel = null; $('gaveta').hidden = true; for (const b of document.querySelectorAll('[data-g]')) b.setAttribute('aria-expanded', false); menuDe?.el?.querySelector('.mais').setAttribute('aria-expanded', false); menuDe = null; if (cifSel || linSel) { cifSel = linSel = null; mostrarCifras(); } }
 const fecharMenu = () => { if (painel === 'faixa') fecharGaveta(); };
 // Controles deslizantes de som, os mesmos para uma faixa e para o som geral.
 const db = v => (v > 0 ? '+' : '') + v + ' dB', pc = v => v + '%', FADERS = { geral: ['Volume', 0, 120, pc, 100], g: ['Grave', -12, 12, db, 0], m: ['Médio', -12, 12, db, 0], a: ['Agudo', -12, 12, db, 0], rev: ['Reverb', 0, 100, pc, 0], eco: ['Eco', 0, 100, pc, 0], pan: ['Lado', -100, 100, v => v ? (v < 0 ? 'Esq. ' : 'Dir. ') + Math.abs(v) : 'Centro', 0] };
@@ -1031,8 +1180,8 @@ async function carregar(m) {
   }
   if (!novas.length && !m.manual) { $('dados').textContent = 'Nenhuma faixa de áudio pôde ser aberta.'; return; }
   grade = []; env = null; toques = []; pistas = novas; atual = m; dur = Math.max(0, ...novas.map(p => p.buf.duration)); pos = 0;
-  ajuste = { vel: 100, tom: 0, a: null, b: null, ...m.ajuste, met: { ...MET, ...m.ajuste?.met }, guia: { ...GUIA, ...m.ajuste?.guia }, geral: m.ajuste?.geral ?? 100, som: { ...GERAL0, ...m.ajuste?.som }, capo: m.ajuste?.capo || 0, cheios: !!m.ajuste?.cheios }; mestre.gain.value = (ajuste.geral / 100) ** 2; parteSel = null; montarGrade(); if (ajuste.guia.on) carregarVoz(); $('tocar').disabled = !novas.length; mostrarManual(); $('total').textContent = '/ ' + mm(dur);
-  montar(); ganhos(); aplicarSom(); largarOperario(); ouvindo = cifSel = null; mostrarAjuste(); desenharAgulha(); if (fxT?.saida) aplicarFx(); if (!m.cifras && !m.manual && novas.length && window.Worker) setTimeout(() => { if (g === geracao && atual === m) acharCifras(true); }, 1500); if (ajuste.met.on && !grade.length) acharBatidas();
+  ajuste = { vel: 100, tom: 0, a: null, b: null, ...m.ajuste, met: { ...MET, ...m.ajuste?.met }, guia: { ...GUIA, ...m.ajuste?.guia }, geral: m.ajuste?.geral ?? 100, som: { ...GERAL0, ...m.ajuste?.som }, capo: m.ajuste?.capo || 0, simples: !!m.ajuste?.simples }; mestre.gain.value = (ajuste.geral / 100) ** 2; parteSel = null; montarGrade(); if (ajuste.guia.on) carregarVoz(); $('tocar').disabled = !novas.length; mostrarManual(); $('total').textContent = '/ ' + mm(dur);
+  montar(); ganhos(); aplicarSom(); largarOperario(); ouvindo = cifSel = null; if (m.letra && novas.length) setTimeout(() => { if (g === geracao && atual === m) acertarTempos(); }, 400); mostrarAjuste(); desenharAgulha(); if (fxT?.saida) aplicarFx(); if (!m.cifras && !m.manual && novas.length && window.Worker) setTimeout(() => { if (g === geracao && atual === m) acharCifras(true); }, 1500); else if (m.cifras?.length && !m.baixos) setTimeout(() => { if (g === geracao && atual === m) porBaixos(); }, 600); if (ajuste.met.on && !grade.length) acharBatidas();
   $('apagar').hidden = !m.id; try { localStorage.setItem('multipista-ultima', m.id || ''); } catch {}
 }
 async function abrirArquivos(lista) {
@@ -1143,7 +1292,7 @@ const salvarProjeto = leve => comTrava('o projeto', async () => {
     if (leve && ext !== 'mp3' && ext !== 'm4a') { const b = await ctx.decodeAudioData(await blob.arrayBuffer()), L = b.getChannelData(0), R = b.numberOfChannels > 1 ? b.getChannelData(1) : L; blob = await mp3(L, R, b.sampleRate, diz, 192, 1); ext = 'mp3'; }
     const arquivo = unico(nomeArq(f.nome), usados) + '.' + ext; arqs.push({ nome: arquivo, blob }); faixas.push({ nome: f.nome, arquivo, extra: !!f.extra });
   }
-  const p = { app: 'InfinitTracks', versao: 1, titulo: m.titulo, info: m.info || {}, manual: !!m.manual, faixas, mix: m.mix, ajuste: m.ajuste, partes: m.partes, cifras: m.cifras, letra: m.letra, batidas: m.batidas, cortes: m.cortes, rotulos: m.rotulos }, js = o => new Blob([JSON.stringify(o)], { type: 'application/json' });
+  const p = { app: 'InfinitTracks', versao: 1, titulo: m.titulo, info: m.info || {}, manual: !!m.manual, faixas, mix: m.mix, ajuste: m.ajuste, partes: m.partes, cifras: m.cifras, baixos: m.baixos, letra: m.letra, letraAprox: m.letraAprox, letraV: m.letraV, batidas: m.batidas, cortes: m.cortes, rotulos: m.rotulos }, js = o => new Blob([JSON.stringify(o)], { type: 'application/json' });
   if (vozAtual() === 'minha') for (const [k, b] of Object.entries(minha)) arqs.push({ nome: `minha voz ${k}.wav`, blob: wav(b) });
   avisar('Fechando o arquivo…'); const zip = await zipar([{ nome: 'projeto.json', blob: js(p) }, { nome: 'info.json', blob: js({ titulo: m.titulo, ...m.info }) }, ...arqs]); avisar('');
   pronto = { nome: `${nomeArq(m.titulo)} - projeto.zip`, blob: zip }; $('pnome').textContent = `Pronto, ${Math.max(1, Math.round(zip.size / 1e6))} MB`; $('ppronto').hidden = false; let envia = false; try { envia = !!navigator.canShare?.({ files: [new File([zip], pronto.nome, { type: 'application/zip' })] }); } catch {} $('penvia').hidden = !envia; $('ppronto').scrollIntoView({ block: 'nearest' });
@@ -1155,9 +1304,9 @@ async function lerProjeto(arq, arqs, tit) {
   const a = p.ajuste || {}, usados = new Set([...$('musicas').options].map(o => o.text)), t = p.info?.tom, mix = {}, rot = {}, cor = {}, met = a.met || {}, g = a.guia || {}; for (const [k, v] of Object.entries(p.mix || {})) mix[k] = { vol: num(v?.vol, 0, 120, 100), mudo: !!v?.mudo, solo: !!v?.solo, som: somDe(v?.som, SOM0) };
   for (const [k, v] of Object.entries(p.rotulos || {})) rot[k] = String(v).slice(0, 40); for (const [k, v] of Object.entries(p.cortes || {})) if (v === 'lr' || v === 'lcr') cor[k] = v;
   const proprias = {}; for (const x of arqs) { const k = x.nome.match(/^minha voz (.+)\.wav$/)?.[1]; if (k && !minha[k]) try { proprias[k] = await motor().decodeAudioData(await x.blob.arrayBuffer()); } catch {} } if (Object.keys(proprias).length) { Object.assign(minha, proprias); await guardarMinha(); }
-  return { id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), titulo: unico(String(p.titulo || tit).slice(0, 120), usados), manual: !!p.manual, faixas, mix, rotulos: rot, cortes: cor, partes: partesDe(p.partes), cifras: cifrasDe(p.cifras), letra: letraDe(p.letra), batidas: Array.isArray(p.batidas) && p.batidas.length > 2 && p.batidas.every(Number.isFinite) ? p.batidas : null,
+  return { id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), titulo: unico(String(p.titulo || tit).slice(0, 120), usados), manual: !!p.manual, faixas, mix, rotulos: rot, cortes: cor, partes: partesDe(p.partes), cifras: cifrasDe(p.cifras), letra: letraDe(p.letra), baixos: !!p.baixos, letraAprox: !!p.letraAprox, letraV: p.letraV === 3 ? 3 : 0, batidas: Array.isArray(p.batidas) && p.batidas.length > 2 && p.batidas.every(Number.isFinite) ? p.batidas : null,
     info: { bpm: num(p.info?.bpm, 0, 400, 0), tom: t && Number.isInteger(t.tonica) ? { tonica: t.tonica, menor: !!t.menor } : null, partes: partesDe(p.info?.partes), uns: Array.isArray(p.info?.uns) ? p.info.uns.filter(Number.isFinite) : undefined, compasso: p.info?.compasso },
-    ajuste: { vel: num(a.vel, 50, 125, 100), tom: Math.round(num(a.tom, -12, 12, 0)), a: Number.isFinite(a.a) ? a.a : null, b: Number.isFinite(a.b) ? a.b : null, geral: num(a.geral, 0, 120, 100), som: somDe(a.som, GERAL0), capo: Math.round(num(a.capo, 0, 11, 0)), cheios: !!a.cheios, met: { on: !!met.on, vol: num(met.vol, 0, 120, 80), comp: [1, 2, 3, 4, 6].includes(met.comp) ? met.comp : 4, um: Number.isFinite(met.um) ? met.um : null, umMeu: !!met.umMeu, mult: [.5, 1, 2].includes(met.mult) ? met.mult : 1, cont: !!met.cont }, guia: { on: !!g.on, vol: num(g.vol, 0, 120, 100), voz: String(g.voz || '') } } };
+    ajuste: { vel: num(a.vel, 50, 125, 100), tom: Math.round(num(a.tom, -12, 12, 0)), a: Number.isFinite(a.a) ? a.a : null, b: Number.isFinite(a.b) ? a.b : null, geral: num(a.geral, 0, 120, 100), som: somDe(a.som, GERAL0), capo: Math.round(num(a.capo, 0, 11, 0)), simples: !!a.simples, met: { on: !!met.on, vol: num(met.vol, 0, 120, 80), comp: [1, 2, 3, 4, 6].includes(met.comp) ? met.comp : 4, um: Number.isFinite(met.um) ? met.um : null, umMeu: !!met.umMeu, mult: [.5, 1, 2].includes(met.mult) ? met.mult : 1, cont: !!met.cont }, guia: { on: !!g.on, vol: num(g.vol, 0, 120, 100), voz: String(g.voz || '') } } };
 }
 // ---------- minha voz ----------
 function wav(b) { const x = b.getChannelData(0), d = new DataView(new ArrayBuffer(44 + x.length * 2)), t = (p, s) => { for (let i = 0; i < 4; i++) d.setUint8(p + i, s.charCodeAt(i)); }; t(0, 'RIFF'); d.setUint32(4, 36 + x.length * 2, true); t(8, 'WAVE'); t(12, 'fmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true); d.setUint32(24, b.sampleRate, true); d.setUint32(28, b.sampleRate * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); t(36, 'data'); d.setUint32(40, x.length * 2, true); for (let i = 0; i < x.length; i++) d.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x[i])) * 32767, true); return new Blob([d.buffer], { type: 'audio/wav' }); }
